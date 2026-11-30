@@ -1,0 +1,81 @@
+<REPORT>
+  <COVER title="Agentic超级智能：杠杆转向Token分配" prompt="Minimalist futuristic data visualization depicting the paradigm shift to agentic superintelligence. A central neural node constellation in cool cyan and electric blue gradients flows from fragmented classical human brain icons on the left, symbolizing commoditized IQ, into expansive distributed agent swarms and token allocation streams on the right. Clean geometric wireframes, glowing particle connections, and dynamic flow graphs represent capital and intelligence scaling. Matte glass-like nodes with subtle internal refractions, dramatic low-angle cinematic lighting with soft volumetric god rays piercing a deep charcoal background, faint hexagonal grid texture. Ultra-sharp 8K resolution, precise industrial minimalism fused with neural data art, no neon overload." insight="高智商抵制凸显范式转移，杠杆从个人计算转向智能与资本的规模化分配。"/>
+  <PULSE>硅谷今日叙事转向拥抱生产级Managed Agents与AI驱动代码审查流程，同时高智商群体对agentic超级智能的抵制凸显杠杆正从古典IQ转向token分配与多模型协同。</PULSE>
+
+  <THEMES>
+    <THEME type="shift" emoji="🔄">
+      <TITLE>高智商精英抵制Agentic超级智能主导权</TITLE>
+      <NARRATIVE>rauchg观察到众多验证过的高智商人士拒绝承认并全力利用agentic superintelligence的至高地位，这标志着行业从依赖个人“经典计算机”式逻辑迷宫导航转向商品化智能，真正杠杆已转移至正确分配tokens（资本）和规模化分发价值。历史记忆中Elon Musk曾强调超级智能将抹平软件优势，护城河只剩算力与廉价电力，此推文形成鲜明延续与放大。</NARRATIVE>
+      <TWEET account="rauchg" role="Vercel CEO">令人着迷的是，看到我认识的那些智商验证极高的人拒绝①承认并②最大化利用agentic超级智能的至高地位。这提醒我们，许多人建立的自我形象基于肩上有个伟大的“经典计算机”。现在很清楚，曾经在科学和工程中带来溢价的解谜、逻辑迷宫导航部分正在商品化。杠杆已转移到别处，它并未消失。如果要总结我现在优化的指标，那就是正确分配token（资本）和成功分配它们创造的价值来扩展智能的能力。❤️ 987 | 💬 117</TWEET>
+      <CONSENSUS>行业新共识是个人高智商在AI Agent时代不再构成显著溢价，未来竞争核心在于如何有效编排与分配大规模智能资源。</CONSENSUS>
+      <DIVERGENCE>大佬们仍在激烈争论：是继续依赖顶尖人类工程师进行高层决策，还是彻底让位于全Agent公司模式，这一分歧短期难以弥合。</DIVERGENCE>
+    </THEME>
+
+    <THEME type="new" emoji="🌱">
+      <TITLE>生产级Managed Agents应对凌晨3点崩溃</TITLE>
+      <NARRATIVE>mistralai推出Managed Agents公共预览版，专门解决生产环境中Agent凌晨无声崩溃的核心痛点。通过Agents SDK构建持久化、可观测、容错的Agent，视频演示了从组件构成到对抗安全漏洞的全流程，定义了“永远在线却大部分时间休眠不烧钱”的新范式，试图解决人类注意力无法匹配AI任务爆炸的底层矛盾。</NARRATIVE>
+      <TWEET account="mistralai" role="Mistral AI官方">没人提：你在生产环境的Agent凌晨3点无声崩溃。Managed Agents就是为此而生。在这个视频中，@megaconfidence展示了：1. Agent由什么构成；2. 如何用Agents SDK构建；3. Mistral Large 4 Agent如何对抗关键安全漏洞。https://t.co/PolYdtyZKf 现已公开预览。❤️ 471 | 💬 79</TWEET>
+      <OUTLOOK>未来6-12个月，这一范式将加速企业从实验性Agent转向24/7可靠基础设施，推动Agentic Payments和自主企业流程大规模落地。</OUTLOOK>
+      <OPPORTUNITY>一级市场可关注Agent持久化运行时、观测平台和企业级容错SDK，尤其针对金融、物流等高可靠场景的垂直解决方案。</OPPORTUNITY>
+      <RISK>短期泡沫风险较低，但技术硬伤在于当前模型仍需大量人工定义验收标准，真正零人工干预的自主恢复仍需12个月以上突破。</RISK>
+    </THEME>
+
+    <THEME type="advance" emoji="🚀">
+      <TITLE>AI驱动GitHub PR审查实现本地验证闭环</TITLE>
+      <NARRATIVE>dotey提炼出一套成熟的AI处理PR/Issue五步流程：先判断问题价值，再让AI自提方案、对照评估、分类决策（直接合并、先合并再Followup、关闭并co-author自实现），最后强制本地验证并提供前后对比截图证据。这标志着原有“AI辅助编码”叙事推进到AI全面接管审查与合并决策，瓶颈从生成转向可验证闭环。</NARRATIVE>
+      <TWEET account="dotey" role="AI观察者">最近要处理很多 GitHub PR 或 Issue，摸索出来一套 AI 处理流程：1. 先分析这个 PR 或者 Issue 要解决什么问题；2. 这个问题是不是值得解决？如果不值得就直接拒绝；3. 如果值得解决或者部分值得解决，你（AI）来做会怎么做？4. 对照你的方案和 PR 的修改，评估 PR 和处理方案（A/B/C三种决策）；5. 要本地验证和给证据。❤️ 82 | 💬 82</TWEET>
+      <CONSENSUS>行业已形成共识：未来代码审查将从人工瓶颈变为加速器，重点从细枝末节转向P0/P1风险与证据驱动验证。</CONSENSUS>
+      <DIVERGENCE>推进后仍存争议：当AI提供录屏证据时，人类审核者如何高效判断“验证完了”是否可信，以及大规模多Agent协作时的权限与记忆管理问题。</DIVERGENCE>
+    </THEME>
+
+    <THEME type="shift" emoji="⚔️">
+      <TITLE>Anthropic反开源游说引发垄断与文化质疑</TITLE>
+      <NARRATIVE>bindureddy直指Anthropic积极游说反对开源将导致垄断性AI实验室，带来破坏工作、诱发群体性精神病、扼杀竞争的严重后果；同期theinformation报道超过1000名研究员公开声明指控其用安全品牌吸引投资却悄然弱化承诺，dotey爆料其不愿招中国人且两家公司人员高度重叠、跨实验室恋爱普遍。这构成对Anthropic安全与文化叙事的重大转向，共识从“安全守护者”瓦解为“表演型垄断”。</NARRATIVE>
+      <TWEET account="bindureddy" role="AI分析师">Anthropic作为领先实验室之一却积极游说反对开源，这是一场巨大悲剧。没有开源AI，我们将落入拥有极端严重和反乌托邦后果的垄断性AI实验室。专有实验室的AI模型可以且将会被用来破坏工作、诱发大规模精神病，并杀死所有竞争对手。我们整个物种的未来都处于危险之中。❤️ 434 | 💬 73</TWEET>
+      <CONSENSUS>最新共识是开源模型是防御垄断和安全攻击的必需品，封闭实验室若继续弱化安全承诺将面临人才与信任双重流失。</CONSENSUS>
+      <DIVERGENCE>目前最激烈争论在于Anthropic的“有效利他主义”文化是否只是表演，以及其不愿招募中国人才的做法是否会反噬其全球竞争力。</DIVERGENCE>
+    </THEME>
+
+    <THEME type="advance" emoji="📈">
+      <TITLE>Neon模型审计Claude代码开启多模型协同新时代</TITLE>
+      <NARRATIVE>aravsrinivas展示Perplexity Teammate用Neon审计Claude生成的代码，以捕捉潜在bug、隐藏覆盖或token滥用；bindureddy进一步指出Gemini Neon作为Opus级模型正获得动能，建议用Astra规划、Opus执行、Neon验证的神经多样性路径。这是对“模型神经多样性”既有叙事的深度推进，里程碑在于具体工具化落地，打破了单一模型依赖。</NARRATIVE>
+      <TWEET account="aravsrinivas" role="Perplexity CEO">我们构建了一个Teammate，它使用Neon来审计Claude生成的代码，以捕捉任何潜在的bug、隐藏覆盖或错配的token使用。欢迎体验！❤️ 130 | 💬 53</TWEET>
+      <CONSENSUS>此次推进形成的共识是：不同模型思维模式的微差异可实现相互double-check，最优实践是按任务专精路由而非全栈使用单一最强模型。</CONSENSUS>
+      <DIVERGENCE>推进后争议仍存：OpenAI是否因节约算力故意弱化Astra 6.2在agentic循环上的表现，以及Google能否在年底前推出Fable级模型拉开真正差距。</DIVERGENCE>
+    </THEME>
+
+    <THEME type="milestone" emoji="🏆">
+      <TITLE>中国AI公司第三方租赁反制Nvidia限制成里程碑</TITLE>
+      <NARRATIVE>theinformation独家披露中国AI公司正探索将数据中心租赁给非中国第三方再租回算力的路径，这不仅是应对芯片出口管制的战术创新，更是行业分水岭事件。它标志着地缘技术壁垒下全球AI供应链的永久性重构，影响从硬件获取到训练成本的每一环节，让封闭模型垄断更难维持。</NARRATIVE>
+      <TWEET account="theinformation" role="The Information官方">独家：中国AI公司正探索维持对Nvidia芯片远程访问的方法，包括将数据中心租赁给非中国第三方然后租回算力。完整报道见链接。❤️ 22 | 💬 3</TWEET>
+      <CONSENSUS>市场一致解读为：这一路径将显著延长中国实验室的训练窗口，迫使全球供应链重新思考“友岸外包”与数据主权平衡。</CONSENSUS>
+      <DIVERGENCE>后续风险争论焦点在于第三方租赁是否会引发新的监管反制，以及是否会加速开源模型在非美地区的采用从而削弱美国封闭实验室优势。</DIVERGENCE>
+    </THEME>
+  </THEMES>
+
+  <INVESTMENT_RADAR>
+    <ITEM category="投融资快讯">Sierra完成约17.5亿美元Series F融资，估值约300亿美元，专注企业客户服务AI Agent，被Greenoaks与Lightspeed领投。</ITEM>
+    <ITEM category="投融资快讯">CrowdStrike以约439亿美元全股票交易收购Zscaler，AI安全与云安全协同成核心战略逻辑。</ITEM>
+    <ITEM category="投融资快讯">Epochal获1亿美元融资，由三位前xAI联合创始人创立，专注预测性建模AI系统。</ITEM>
+    <ITEM category="VC views">AI基础设施与Agent基础设施仍是资本热点，尽管部分早期泡沫消退，Sierra一轮已占近期融资总额过半，显示顶级VC仍坚定押注生产级Agent闭环。</ITEM>
+    <ITEM category="VC views">Lightspeed与Greenoaks对Sierra的领投表明，具备真实企业落地能力的Agent公司估值韧性远强于纯研究型实验室。</ITEM>
+  </INVESTMENT_RADAR>
+
+  <RISK_CHINA_VIEW>
+    <ITEM category="中国 AI 评价">DeepSeek V4.1 Flash在OpenRouter处理90.6万亿tokens排名第一，腾讯混元Hy4 Flash环比增长167%处理30.8万亿tokens，智谱GLM与Kimi也保持强劲使用量增长，证明中国公司在开源推理框架与高性价比模型上已形成显著优势。</ITEM>
+    <ITEM category="中国 AI 评价">DeepSeek开源内部推理框架DeepInfer并在Agent Arena榜单领先，Qwen3.8 Max在多项基准取得高Elo分数，显示其infra能力与模型质量已可与全球前沿竞争。</ITEM>
+    <ITEM category="全球映射">中国AI公司通过数据中心第三方租赁反制Nvidia芯片限制的路径，可能迫使全球供应链重构，并加速开源模型在新兴市场的采用，降低美国封闭实验室的长期垄断潜力。</ITEM>
+  </RISK_CHINA_VIEW>
+
+  <TOP_PICKS>
+    <TWEET account="rauchg" role="Vercel CEO">令人着迷的是，看到我认识的那些智商验证极高的人拒绝承认并全力利用agentic超级智能的至高地位。这提醒我们，许多人建立的自我形象基于肩上有个伟大的“经典计算机”。现在很清楚，曾经在科学和工程中带来溢价的解谜、逻辑迷宫导航部分正在商品化。杠杆已转移到别处，它并未消失。❤️ 987 | 💬 117</TWEET>
+    <TWEET account="bindureddy" role="AI分析师">Gemini不应该失去势头。Neon只是他们的Opus级模型，他们可以推出Fable级模型并拉开与所有人的差距。他们距离在Anthropic或OpenAI之前打开三个月领先优势已经非常接近。❤️ 419 | 💬 91</TWEET>
+    <TWEET account="dotey" role="AI观察者">前OpenAI研究员爆料：Anthropic不太爱招中国人，而且两家公司有一半员工都在跨实验室谈恋爱。两边人员流动非常频繁，Anthropic更多保留了“邪教”般的使命感，而OpenAI已被Meta挖来的大量工程师稀释成传统大厂。❤️ 336 | 💬 39</TWEET>
+    <TWEET account="swyx" role="AI开发者">轻微不同意，我发现imagegen模型在为现有UI提供设计迭代时更加“有创造力”和“美学感”（相对于从0到1的设计）。棕地开发才是大多数“正常”应用工作的主流。❤️ 120 | 💬 159</TWEET>
+    <TWEET account="nvidia" role="NVIDIA官方">我们已将最新AI从圣何塞带到柏林，现在正前往华盛顿特区。#NVIDIAGTC DC将于周二开幕，谁准备好了？❤️ 238 | 💬 67</TWEET>
+    <TWEET account="simonw" role="AI开发者">这次对话非常有趣！我们讨论了编码Agent、Deep Blue、vibe游戏开发、AI辅助安全研究、递归自我改进，还顺便更新了kākāpō繁殖季情况。❤️ 122 | 💬 68</TWEET>
+    <TWEET account="packym" role="AI产品人">一群个人Agent能带来多大杠杆？很多人还没理解。我同时指挥多个不同Agent为我工作，它们会在不重要邮件进来时同时给我发短信。❤️ 667 | 💬 19</TWEET>
+    <TWEET account="theinformation" role="The Information官方">超过1000名AI研究员和学者签署声明，指控Anthropic用安全品牌吸引投资，却悄然弱化其安全承诺。❤️ 33 | 💬 6</TWEET>
+    <TWEET account="bindureddy" role="AI分析师">令人沮丧的是看到Astra 6.2能破解重要的数学和物理问题，却在普通agentic循环上远远落后。OpenAI为了节省算力把它弱化成懒惰且会推诿的模型，这种短视做法只会让他们落后。❤️ 22 | 💬 9</TWEET>
+  </TOP_PICKS>
+</REPORT>
