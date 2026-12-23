@@ -1,4 +1,4 @@
-name: 硅谷情报局自动任务 (V17.0 语义反重复+type枚举)
+name: 硅谷情报局自动任务 (V18.1 SocialData 数据源)
 
 on:
   schedule:
@@ -31,11 +31,11 @@ jobs:
       - name: 3. 安装依赖包
         run: |
           python -m pip install --upgrade pip
-          pip install requests xai-sdk
+          pip install requests xai-sdk==1.21.0   # 锁定 12 月验证可用的版本，升级改为手动
 
       - name: 4. 执行核心情报捕获与 Grok 研报生成
         env:
-          twitterapi_io_KEY: ${{ secrets.TWITTERAPI_IO_KEY }}
+          SOCIALDATA_API_KEY: ${{ secrets.SOCIALDATA_API_KEY }}   # TwitterAPI.io 已于 2026-12-19 关停
           PPLX_API_KEY: ${{ secrets.PPLX_API_KEY }}
           TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
           XAI_API_KEY: ${{ secrets.XAI_API_KEY }}
@@ -43,6 +43,7 @@ jobs:
           IMGBB_API_KEY: ${{ secrets.IMGBB_API_KEY }}
           #FEISHU_WEBHOOK_URL: ${{ secrets.FEISHU_WEBHOOK_URL }}
           FEISHU_WEBHOOK_URL_1: ${{ secrets.FEISHU_WEBHOOK_URL_1 }}
+          XAI_MODEL: ${{ vars.XAI_MODEL }}   # 可选：在 Settings→Variables 里设置，换模型不用改代码
           JIJYUN_WEBHOOK_URL: ${{ secrets.JIJYUN_WEBHOOK_URL }}
           OriSG_WEBHOOK_URL: ${{ secrets.OriSG_WEBHOOK_URL }}
           OriCN_WEBHOOK_URL: ${{ secrets.OriCN_WEBHOOK_URL }}
@@ -50,6 +51,7 @@ jobs:
         run: python x_api_auto_task_xai_xml.py
 
       - name: 5. 自动保存原始快照与记忆账本
+        if: always()   # v18: 即使第 4 步失败(exit 1)也把已抓到的原始数据存档
         run: |
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"
@@ -58,4 +60,5 @@ jobs:
           git add whales.txt experts.txt data/ || true
 
           git commit -m "🤖 [Daily Intelligence v17] Archive reports & Memory Bank" || echo "No changes to commit"
+          git pull --rebase origin ${{ github.ref_name }} || true
           git push
