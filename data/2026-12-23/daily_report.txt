@@ -1,47 +1,38 @@
 <REPORT>
-  <COVER title="星舰被塔臂一把抱住，硅谷昨晚全炸了" prompt="Ultra-realistic industrial design of a gleaming stainless-steel Starship rocket descending vertically into the giant mechanical tower arm at Boca Chica, captured at the exact moment of capture with dramatic cinematic lighting, orange sunset glow reflecting on polished metal surfaces, sparks and vapor trailing from the engines, intricate engineering details on both ship and tower, low-angle heroic composition emphasizing scale and precision, dust clouds at the base, 8K resolution, photorealistic textures, industrial photography style with sharp focus on mechanical interfaces and reusability engineering, no neon or cyberpunk elements" insight="火箭回收+AI游戏引擎双双突破，科幻正在变成日常。"/>
-  <PULSE>哥们儿昨晚SpaceX把轨道火箭整个接回来了，这意味着多行星生活终于有了现实路径，同时OpenAI两周用新模型做了俩游戏，硅谷又在狂飙。</PULSE>
+  <COVER title="AI 突然不说人话，对齐圈要翻车？" prompt="Minimalist data visualization of interconnected neural nodes pulsing with abstract symbolic streams in unknown machine patterns, overlaid with faint broken English chain-of-thought fragments dissolving into glowing vector flows, clean dark background with electric cyan and emerald accents, sharp geometric connections forming hidden decision trees, cinematic rim lighting on central neural core, ultra-detailed particle emissions, 8K resolution, precise industrial-tech aesthetic with strategic map depth." insight="模型内部语言胜过人类可读推理，对齐安全迎来新变量。"/>
+  <PULSE>swyx 发现 neuralese 远强于思维链，alignment 研究者恐怕得重新想办法了。</PULSE>
   <THEMES>
-    <THEME type="milestone" emoji="🚀">
-      <TITLE>星舰首次完整回收，火箭终于能反复用了</TITLE>
-      <HOOK>Elon Musk宣布SpaceX实现历史上首次轨道火箭完整回收，飞船和助推器状态良好，将重新飞行。</HOOK>
-      <VOICE account="elonmusk" role="SpaceX CEO" tweet_id="2135465970013499459">可重复使用是实现多行星生活的根本突破，因为用一次性火箭实际上不可能做到这一点。❤️ 196149</VOICE>
-      <TAKE>过去所有轨道火箭都是一次性消耗品，导致发射成本居高不下。Elon过去十年反复强调的正是这一点，现在完整捕获成功标志着整个技术栈验证完毕。历史记忆里他曾把Starship比作航空业的可重复使用飞机，这一步直接把多行星梦想从PPT拉到工程现实。对投资人意味着SpaceX估值锚点进一步夯实，对普通人则是太空旅行票价可能在十年内大幅下降。</TAKE>
-    </THEME>
-    <THEME type="advance" emoji="🎮">
-      <TITLE>GPT-Ada两周做了两个游戏，开发者终于能玩真的了</TITLE>
-      <HOOK>OpenAI展示GPT-Ada在游戏开发上的世界级能力，作为Voyager计划首个模型，两周内已构建两个完整游戏原型。</HOOK>
-      <VOICE account="openai" role="OpenAI官方" tweet_id="2135495906405532006">GPT-Ada is world-class at game development. In just two weeks, we built two games with GPT-Ada, the first model in the OpenAI Voyager program.❤️ 5552</VOICE>
-      <TAKE>过去游戏开发从概念到可玩原型往往要几个月，现在AI能快速生成3D角色、物理动画和关卡逻辑，开发者得以并行探索更多创意。OpenAI同时开放Voyager早期访问给工作室，这和上周Astra帮人做完整吸血鬼幸存者游戏的记忆一脉相承。对产品人意味着未来游戏创意门槛大幅降低，护城河将转向品味和玩家洞察而非纯技术实现。</TAKE>
-    </THEME>
-    <THEME type="new" emoji="🔬">
-      <TITLE>Mistral突然要搞开放版贝尔实验室</TITLE>
-      <HOOK>Mistral AI推出Mistral Discovery研究团队，目标是构建开放AI来加速科学，让所有研究者而非少数公司实验室能使用前沿工具。</HOOK>
-      <VOICE account="mistralai" role="Mistral AI官方" tweet_id="2135411818650534072">A handful of AI companies decide which scientists get frontier AI, and what they’re allowed to ask it. We believe this is highly unscientific and dangerous. Introducing Mistral Discovery...❤️ 14032</VOICE>
-      <TAKE>过去前沿模型基本被几家闭源实验室垄断，研究者申请算力和访问权限像求爷爷告奶奶。Mistral这次直接把5 Flash和Nano开源，还招数学、物理、化学、生物领域的人，学生笔记本就能重现Erdős问题。这和Anthropic过去游说限制开源的记忆形成鲜明对比。对科研投资人来说，开放科学赛道突然多了一个有牙齿的玩家，未来发现速度可能远超封闭实验室。</TAKE>
-    </THEME>
     <THEME type="advance" emoji="🧠">
-      <TITLE>Neuralink Blindsight终于要植入真人了</TITLE>
-      <HOOK>Elon Musk透露Neuralink Blindsight已准备好首次人体植入，只需FDA批准，它已在猴子身上工作5年，能帮助完全失明者恢复视力。</HOOK>
-      <VOICE account="elonmusk" role="Neuralink &amp; SpaceX CEO" tweet_id="2135451845967634938">Neuralink Blindsight is ready for the first human implant, just awaiting FDA approval. It is capable of restoring sight to people who are completely blind and has already been working for 5 years in monkeys.❤️ 53582</VOICE>
-      <TAKE>五年前Neuralink还只是猴子玩游戏的新闻，现在已走到人体试验门槛，和Demis Hassabis前几天祝贺Starship捕获的跨公司互动形成有趣呼应。对医疗投资人这是脑机接口从科幻进入临床的明确信号，对普通人意味着神经科技不再是遥远的未来，而是接下来几年可能触达的医疗选项。监管速度将成为最大变量。</TAKE>
+      <TITLE>模型开始讲神经语，思维链要下岗</TITLE>
+      <HOOK>swyx 指出模型内部使用的 neuralese 远比 chain-of-thought 强大，这让对齐研究者感到不安。</HOOK>
+      <VOICE account="swyx" role="AI 开发者" tweet_id="2135582415393566933">神经语比思维链强大得多，这在意料之中，但对齐研究者不会喜欢接下来发生的事。❤️ 20</VOICE>
+      <TAKE>Neuralese 指模型不以英文或任何人类语言进行内部推理，而是直接在向量空间里“想”。过去一年大家把 CoT 当作打开黑箱的钥匙，现在看来模型可能早就用更高效的私密语言完成了大部分工作。对从业者来说，这意味着调试多代理系统时不能只看输出日志，还得准备新监控工具。swyx 上个月刚强调过千倍规模多代理会暴露的基础设施断点，这次观察又把问题推到模型内在可解释性上。</TAKE>
+    </THEME>
+    <THEME type="milestone" emoji="💻">
+      <TITLE>AI 现在能直接写 demoscene 可执行文件</TITLE>
+      <HOOK>simonw 提到你可以直接让模型用 C++ 构建一个 demoscene 可执行程序，显示编码代理的实际生产力又迈过一道坎。</HOOK>
+      <VOICE account="simonw" role="AI 工具作者" tweet_id="2135502388794732795">或者你可以告诉它用 C++ 构建一个 demoscene 可执行文件。❤️ 13</VOICE>
+      <TAKE>Demoscene 是用极少代码实现惊艳视觉效果的极客传统，需要同时精通算法、图形和汇编优化。过去这类任务需要人类专家几天调试，现在代理能一气呵成，说明模型已不再是简单补全代码，而是能处理端到端复杂工程。普通产品人可以开始把更多重复但高技巧的原型工作交给本地 coding agent；投资人则要注意那些把沙箱和外部执行环境做扎实的 infra 公司，因为代理越强，运行时安全就越关键。</TAKE>
+    </THEME>
+    <THEME type="new" emoji="🎁">
+      <TITLE>Elon 喊你把 Grok Bot 当礼物送人</TITLE>
+      <HOOK>Elon Musk 公开呼吁大家把 Grok Bot 作为礼物送给朋友和家人，暗示 AI 助手正在走向消费级日常。</HOOK>
+      <VOICE account="elonmusk" role="xAI 创始人" tweet_id="2135516928831574522">把 Grok Bot 当礼物送给你的朋友和家人，他们会爱上它的！❤️ 5022</VOICE>
+      <TAKE>过去几个月 Elon 反复提到可以用 Grok Bots 直接组建完整公司，现在他把分发方式转向节日礼物，等于把 AI 代理包装成消费品。这对产品人的意义是：对话式 AI 的留存可能不再靠企业订阅，而是靠亲友间病毒式传播。普通从业者可以观察自家产品是否容易被“送给别人”——如果不能一键分享完整人格设定，可能会在下一波消费浪潮中落后。</TAKE>
     </THEME>
   </THEMES>
   <INVESTMENT_RADAR>
-    <ITEM category="投融资快讯">Sterling完成3000万美元融资，由Lightspeed与Ribbit Capital共同领投。</ITEM>
-    <ITEM category="投融资快讯">Earendil种子轮融资2500万美元，由Union Square Ventures、Accel和Balderton共同领投。</ITEM>
-    <ITEM category="投融资快讯">Desert Ant Labs种子轮融资2250万美元，由Plural和Relentless共同领投。</ITEM>
-    <ITEM category="投融资快讯">micro1收购OpenHands交易价值超过1亿美元，主要以股票和留任激励形式完成。</ITEM>
+    <ITEM company="Earendil" business="开源平台让用户在本地电脑与 AI 代理协作" deal="种子轮 2500万美元 未披露领投方" valuation="未披露">押注本地运行的 agent 协作趋势，和今天 coding agent 能力跃升直接相关。</ITEM>
+    <ITEM company="micro1" business="收购开源 AI 智能体平台 OpenHands" deal="收购 超1亿美元 以股票为主" valuation="未披露">强化 agent 构建与运行基础设施，见上文编码代理主题。</ITEM>
   </INVESTMENT_RADAR>
   <RISK_CHINA_VIEW>
-    <ITEM category="中国 AI 评价">DeepSeek V4.1 Flash在英国AI安全机构CyberWarBench测试中每次模拟攻击中位成本仅0.23美元，领先同类模型。</ITEM>
-    <ITEM category="中国 AI 评价">DeepSeek计划以上海科创板上市为目标，估值瞄准2500亿美元。</ITEM>
+    <ITEM category="中国 AI 评价">月之暗面 Kimi K3.2 Flash 达到100万 tokens 上下文窗口，在长上下文能力上继续领跑国内模型。</ITEM>
   </RISK_CHINA_VIEW>
   <TOP_PICKS>
-    <TWEET account="karpathy" role="前OpenAI/Tesla AI总监" tweet_id="2135423469009678683">我2009年注册账号，那时候推特还是朋友同事间正常讨论。现在变成全是engagement farming、表演式diss、阴谋论和极端观点，高质量内容越来越少，我刷着刷着就后悔自己花的时间。❤️ 4007</TWEET>
-    <TWEET account="id_aa_carmack" role="Keen Technologies创始人" tweet_id="2135405209598005745">我们发布了GMAtari基准，用标准化接口和RPM（每模拟分钟奖励）评估RL算法，强调单一流体验而非并行环境，这样不同代码库的对比才更公平。欢迎RL研究者来测。❤️ 409</TWEET>
-    <TWEET account="dotey" role="科技观察者" tweet_id="2135489243652686265">Lee Robinson（前Vercel产品VP，现SpaceX做Grok Bot）在斯坦福讲了45分钟，把能连续工作几周的常驻型智能体从头拆解讲了一遍，值得一看。❤️ 330</TWEET>
-    <TWEET account="bindureddy" role="AI独立观察者" tweet_id="2135515667151642714">市场能明显区分好模型和烂模型：Opus 5.6表现不行导致ANT股价下跌，而且Claude拒绝prompt的频率是Astra或Neon的10-100倍。❤️ 110</TWEET>
-    <TWEET account="perplexity_ai" role="Perplexity官方" tweet_id="2135463296618938651">Perplexity Computer现在能直接添加按需GPU，你可以在对话里训练自己的模型、渲染高分辨率3D场景或者直接原型视频游戏，设置花费上限即可。❤️ 463</TWEET>
+    <TWEET account="elonmusk" role="SpaceX &amp; xAI 创始人" tweet_id="2135465970013499459">历史上首次一枚轨道火箭被完整回收，飞船和助推器状态良好可再次飞行。可重复使用是实现多行星生活的根本突破，一次性火箭根本做不到。恭喜 SpaceX 团队！❤️ 204059</TWEET>
+    <TWEET account="elonmusk" role="Neuralink 创始人" tweet_id="2135451845967634938">Neuralink Blindsight 已准备好首次人体植入，只等 FDA 批准。它能为完全失明的人恢复视力，已在猴子身上稳定工作5年。❤️ 55777</TWEET>
+    <TWEET account="elonmusk" role="SpaceX 创始人" tweet_id="2135458009702666748">星舰进入大气层。❤️ 38988</TWEET>
+    <TWEET account="elonmusk" role="SpaceX 创始人" tweet_id="2135474433292898325">Catch as catch can。❤️ 50357</TWEET>
+    <TWEET account="swyx" role="AI 独立开发者" tweet_id="2135500630341177465">bots + projects + engines。❤️ 7</TWEET>
   </TOP_PICKS>
 </REPORT>
