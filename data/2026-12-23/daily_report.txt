@@ -1,0 +1,47 @@
+<REPORT>
+  <COVER title="星舰被塔臂一把抱住，硅谷昨晚全炸了" prompt="Ultra-realistic industrial design of a gleaming stainless-steel Starship rocket descending vertically into the giant mechanical tower arm at Boca Chica, captured at the exact moment of capture with dramatic cinematic lighting, orange sunset glow reflecting on polished metal surfaces, sparks and vapor trailing from the engines, intricate engineering details on both ship and tower, low-angle heroic composition emphasizing scale and precision, dust clouds at the base, 8K resolution, photorealistic textures, industrial photography style with sharp focus on mechanical interfaces and reusability engineering, no neon or cyberpunk elements" insight="火箭回收+AI游戏引擎双双突破，科幻正在变成日常。"/>
+  <PULSE>哥们儿昨晚SpaceX把轨道火箭整个接回来了，这意味着多行星生活终于有了现实路径，同时OpenAI两周用新模型做了俩游戏，硅谷又在狂飙。</PULSE>
+  <THEMES>
+    <THEME type="milestone" emoji="🚀">
+      <TITLE>星舰首次完整回收，火箭终于能反复用了</TITLE>
+      <HOOK>Elon Musk宣布SpaceX实现历史上首次轨道火箭完整回收，飞船和助推器状态良好，将重新飞行。</HOOK>
+      <VOICE account="elonmusk" role="SpaceX CEO" tweet_id="2135465970013499459">可重复使用是实现多行星生活的根本突破，因为用一次性火箭实际上不可能做到这一点。❤️ 196149</VOICE>
+      <TAKE>过去所有轨道火箭都是一次性消耗品，导致发射成本居高不下。Elon过去十年反复强调的正是这一点，现在完整捕获成功标志着整个技术栈验证完毕。历史记忆里他曾把Starship比作航空业的可重复使用飞机，这一步直接把多行星梦想从PPT拉到工程现实。对投资人意味着SpaceX估值锚点进一步夯实，对普通人则是太空旅行票价可能在十年内大幅下降。</TAKE>
+    </THEME>
+    <THEME type="advance" emoji="🎮">
+      <TITLE>GPT-Ada两周做了两个游戏，开发者终于能玩真的了</TITLE>
+      <HOOK>OpenAI展示GPT-Ada在游戏开发上的世界级能力，作为Voyager计划首个模型，两周内已构建两个完整游戏原型。</HOOK>
+      <VOICE account="openai" role="OpenAI官方" tweet_id="2135495906405532006">GPT-Ada is world-class at game development. In just two weeks, we built two games with GPT-Ada, the first model in the OpenAI Voyager program.❤️ 5552</VOICE>
+      <TAKE>过去游戏开发从概念到可玩原型往往要几个月，现在AI能快速生成3D角色、物理动画和关卡逻辑，开发者得以并行探索更多创意。OpenAI同时开放Voyager早期访问给工作室，这和上周Astra帮人做完整吸血鬼幸存者游戏的记忆一脉相承。对产品人意味着未来游戏创意门槛大幅降低，护城河将转向品味和玩家洞察而非纯技术实现。</TAKE>
+    </THEME>
+    <THEME type="new" emoji="🔬">
+      <TITLE>Mistral突然要搞开放版贝尔实验室</TITLE>
+      <HOOK>Mistral AI推出Mistral Discovery研究团队，目标是构建开放AI来加速科学，让所有研究者而非少数公司实验室能使用前沿工具。</HOOK>
+      <VOICE account="mistralai" role="Mistral AI官方" tweet_id="2135411818650534072">A handful of AI companies decide which scientists get frontier AI, and what they’re allowed to ask it. We believe this is highly unscientific and dangerous. Introducing Mistral Discovery...❤️ 14032</VOICE>
+      <TAKE>过去前沿模型基本被几家闭源实验室垄断，研究者申请算力和访问权限像求爷爷告奶奶。Mistral这次直接把5 Flash和Nano开源，还招数学、物理、化学、生物领域的人，学生笔记本就能重现Erdős问题。这和Anthropic过去游说限制开源的记忆形成鲜明对比。对科研投资人来说，开放科学赛道突然多了一个有牙齿的玩家，未来发现速度可能远超封闭实验室。</TAKE>
+    </THEME>
+    <THEME type="advance" emoji="🧠">
+      <TITLE>Neuralink Blindsight终于要植入真人了</TITLE>
+      <HOOK>Elon Musk透露Neuralink Blindsight已准备好首次人体植入，只需FDA批准，它已在猴子身上工作5年，能帮助完全失明者恢复视力。</HOOK>
+      <VOICE account="elonmusk" role="Neuralink &amp; SpaceX CEO" tweet_id="2135451845967634938">Neuralink Blindsight is ready for the first human implant, just awaiting FDA approval. It is capable of restoring sight to people who are completely blind and has already been working for 5 years in monkeys.❤️ 53582</VOICE>
+      <TAKE>五年前Neuralink还只是猴子玩游戏的新闻，现在已走到人体试验门槛，和Demis Hassabis前几天祝贺Starship捕获的跨公司互动形成有趣呼应。对医疗投资人这是脑机接口从科幻进入临床的明确信号，对普通人意味着神经科技不再是遥远的未来，而是接下来几年可能触达的医疗选项。监管速度将成为最大变量。</TAKE>
+    </THEME>
+  </THEMES>
+  <INVESTMENT_RADAR>
+    <ITEM category="投融资快讯">Sterling完成3000万美元融资，由Lightspeed与Ribbit Capital共同领投。</ITEM>
+    <ITEM category="投融资快讯">Earendil种子轮融资2500万美元，由Union Square Ventures、Accel和Balderton共同领投。</ITEM>
+    <ITEM category="投融资快讯">Desert Ant Labs种子轮融资2250万美元，由Plural和Relentless共同领投。</ITEM>
+    <ITEM category="投融资快讯">micro1收购OpenHands交易价值超过1亿美元，主要以股票和留任激励形式完成。</ITEM>
+  </INVESTMENT_RADAR>
+  <RISK_CHINA_VIEW>
+    <ITEM category="中国 AI 评价">DeepSeek V4.1 Flash在英国AI安全机构CyberWarBench测试中每次模拟攻击中位成本仅0.23美元，领先同类模型。</ITEM>
+    <ITEM category="中国 AI 评价">DeepSeek计划以上海科创板上市为目标，估值瞄准2500亿美元。</ITEM>
+  </RISK_CHINA_VIEW>
+  <TOP_PICKS>
+    <TWEET account="karpathy" role="前OpenAI/Tesla AI总监" tweet_id="2135423469009678683">我2009年注册账号，那时候推特还是朋友同事间正常讨论。现在变成全是engagement farming、表演式diss、阴谋论和极端观点，高质量内容越来越少，我刷着刷着就后悔自己花的时间。❤️ 4007</TWEET>
+    <TWEET account="id_aa_carmack" role="Keen Technologies创始人" tweet_id="2135405209598005745">我们发布了GMAtari基准，用标准化接口和RPM（每模拟分钟奖励）评估RL算法，强调单一流体验而非并行环境，这样不同代码库的对比才更公平。欢迎RL研究者来测。❤️ 409</TWEET>
+    <TWEET account="dotey" role="科技观察者" tweet_id="2135489243652686265">Lee Robinson（前Vercel产品VP，现SpaceX做Grok Bot）在斯坦福讲了45分钟，把能连续工作几周的常驻型智能体从头拆解讲了一遍，值得一看。❤️ 330</TWEET>
+    <TWEET account="bindureddy" role="AI独立观察者" tweet_id="2135515667151642714">市场能明显区分好模型和烂模型：Opus 5.6表现不行导致ANT股价下跌，而且Claude拒绝prompt的频率是Astra或Neon的10-100倍。❤️ 110</TWEET>
+    <TWEET account="perplexity_ai" role="Perplexity官方" tweet_id="2135463296618938651">Perplexity Computer现在能直接添加按需GPU，你可以在对话里训练自己的模型、渲染高分辨率3D场景或者直接原型视频游戏，设置花费上限即可。❤️ 463</TWEET>
+  </TOP_PICKS>
+</REPORT>
