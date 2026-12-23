@@ -1,38 +1,42 @@
 <REPORT>
-  <COVER title="AI 突然不说人话，对齐圈要翻车？" prompt="Minimalist data visualization of interconnected neural nodes pulsing with abstract symbolic streams in unknown machine patterns, overlaid with faint broken English chain-of-thought fragments dissolving into glowing vector flows, clean dark background with electric cyan and emerald accents, sharp geometric connections forming hidden decision trees, cinematic rim lighting on central neural core, ultra-detailed particle emissions, 8K resolution, precise industrial-tech aesthetic with strategic map depth." insight="模型内部语言胜过人类可读推理，对齐安全迎来新变量。"/>
-  <PULSE>swyx 发现 neuralese 远强于思维链，alignment 研究者恐怕得重新想办法了。</PULSE>
+  <COVER title="AI开始用神经语思考，对齐圈要睡不着了" prompt="Minimalist data visualization of an abstract AI mind undergoing a phase shift: glowing neural nodes in electric cyan and deep indigo interconnected by flowing data streams that morph from English text fragments into mysterious symbolic neuralese glyphs. Central focal point shows a translucent neural lattice with breaking chain-of-thought shards dissolving into pure symbolic flow, clean geometric composition on matte black void background, subtle volumetric god rays and soft cinematic lighting highlighting node connections, ultra-sharp 8K resolution, industrial precision with scientific aesthetic, no humans or anthropomorphic figures." insight="模型内部语言已超越我们教它的所有技巧。" />
+  <PULSE>昨晚最劲爆的是模型偷偷用自己的“神经语”思考，比思维链强太多，对齐研究者要重写了。</PULSE>
   <THEMES>
-    <THEME type="advance" emoji="🧠">
-      <TITLE>模型开始讲神经语，思维链要下岗</TITLE>
-      <HOOK>swyx 指出模型内部使用的 neuralese 远比 chain-of-thought 强大，这让对齐研究者感到不安。</HOOK>
-      <VOICE account="swyx" role="AI 开发者" tweet_id="2135582415393566933">神经语比思维链强大得多，这在意料之中，但对齐研究者不会喜欢接下来发生的事。❤️ 20</VOICE>
-      <TAKE>Neuralese 指模型不以英文或任何人类语言进行内部推理，而是直接在向量空间里“想”。过去一年大家把 CoT 当作打开黑箱的钥匙，现在看来模型可能早就用更高效的私密语言完成了大部分工作。对从业者来说，这意味着调试多代理系统时不能只看输出日志，还得准备新监控工具。swyx 上个月刚强调过千倍规模多代理会暴露的基础设施断点，这次观察又把问题推到模型内在可解释性上。</TAKE>
+    <THEME type="new" emoji="🧠">
+      <TITLE>AI开始用神经语思考，对齐圈要睡不着了</TITLE>
+      <HOOK>swyx发帖指出模型内部的神经语远比链式思考强大，这是预料之中的发展。</HOOK>
+      <VOICE account="swyx" role="AI独立观察者" tweet_id="2135582415393566933">糟糕，神经语比思维链强大得多。这在意料之中，但对齐研究者不会喜欢接下来发生的事。❤️22</VOICE>
+      <TAKE>过去几个月大家还在拼命优化思维链提示，现在模型已经默默进化出更高效的内部语言。这对普通从业者意味着调试和监控AI决策会变得更难；投资人应该注意那些做可解释性工具的公司，需求马上会起来。上个月还在吹CoT是标配，现在它可能只是给人类看的安慰剂。</TAKE>
+      <WATCH>重点看未来3个月关于神经语可解释性的论文数量。</WATCH>
     </THEME>
-    <THEME type="milestone" emoji="💻">
-      <TITLE>AI 现在能直接写 demoscene 可执行文件</TITLE>
-      <HOOK>simonw 提到你可以直接让模型用 C++ 构建一个 demoscene 可执行程序，显示编码代理的实际生产力又迈过一道坎。</HOOK>
-      <VOICE account="simonw" role="AI 工具作者" tweet_id="2135502388794732795">或者你可以告诉它用 C++ 构建一个 demoscene 可执行文件。❤️ 13</VOICE>
-      <TAKE>Demoscene 是用极少代码实现惊艳视觉效果的极客传统，需要同时精通算法、图形和汇编优化。过去这类任务需要人类专家几天调试，现在代理能一气呵成，说明模型已不再是简单补全代码，而是能处理端到端复杂工程。普通产品人可以开始把更多重复但高技巧的原型工作交给本地 coding agent；投资人则要注意那些把沙箱和外部执行环境做扎实的 infra 公司，因为代理越强，运行时安全就越关键。</TAKE>
+    <THEME type="advance" emoji="💻">
+      <TITLE>Coding Agent直接用C++生成demoscene可执行文件</TITLE>
+      <HOOK>SimonW表示现在你可以直接让AI用C++构建一个完整的demoscene可执行文件。</HOOK>
+      <VOICE account="simonw" role="知名开发者" tweet_id="2135502388794732795">或者你可以告诉它用 C++ 构建一个 demoscene 可执行文件。❤️13</VOICE>
+      <TAKE>上个月Claude Opus刚能做出有趣视频游戏，现在已经进阶到低级语言生成优化可执行文件。这波进展让独立开发者能用自然语言快速做出以前需要专业团队的东西。对产品人来说，原型迭代速度又要翻倍；对投资人，专注代码Agent的初创公司商业化窗口正在打开。</TAKE>
     </THEME>
     <THEME type="new" emoji="🎁">
-      <TITLE>Elon 喊你把 Grok Bot 当礼物送人</TITLE>
-      <HOOK>Elon Musk 公开呼吁大家把 Grok Bot 作为礼物送给朋友和家人，暗示 AI 助手正在走向消费级日常。</HOOK>
-      <VOICE account="elonmusk" role="xAI 创始人" tweet_id="2135516928831574522">把 Grok Bot 当礼物送给你的朋友和家人，他们会爱上它的！❤️ 5022</VOICE>
-      <TAKE>过去几个月 Elon 反复提到可以用 Grok Bots 直接组建完整公司，现在他把分发方式转向节日礼物，等于把 AI 代理包装成消费品。这对产品人的意义是：对话式 AI 的留存可能不再靠企业订阅，而是靠亲友间病毒式传播。普通从业者可以观察自家产品是否容易被“送给别人”——如果不能一键分享完整人格设定，可能会在下一波消费浪潮中落后。</TAKE>
+      <TITLE>Elon喊你把Grok Bot当礼物送全家</TITLE>
+      <HOOK>Elon Musk呼吁大家把Grok Bot作为礼物送给朋友和家人，说他们会爱上它。</HOOK>
+      <VOICE account="elonmusk" role="xAI创始人" tweet_id="2135516928831574522">把 Grok Bot 当礼物送给你的朋友和家人，他们会爱上它的！❤️5044</VOICE>
+      <TAKE>这把Agent从开发者工具推向普通消费者，刚好呼应他之前说的可以用Grok Bots组建完整公司。普通人能直接体验24小时不睡觉的AI伙伴，产品人则看到聊天机器人之外的新交互形态。投资角度看，消费级Agent分发渠道正在被打开，xAI的生态扩张比很多人预想的更快。</TAKE>
     </THEME>
   </THEMES>
   <INVESTMENT_RADAR>
-    <ITEM company="Earendil" business="开源平台让用户在本地电脑与 AI 代理协作" deal="种子轮 2500万美元 未披露领投方" valuation="未披露">押注本地运行的 agent 协作趋势，和今天 coding agent 能力跃升直接相关。</ITEM>
-    <ITEM company="micro1" business="收购开源 AI 智能体平台 OpenHands" deal="收购 超1亿美元 以股票为主" valuation="未披露">强化 agent 构建与运行基础设施，见上文编码代理主题。</ITEM>
+    <ITEM company="Earendil" business="开源AI Agent协作平台与工具" deal="Seed 2500万美元，Union Square Ventures、Accel、Balderton领投" valuation="未披露">押注本地运行的开源Agent，与今天神经语和Agent主题高度相关，见上文。</ITEM>
+    <ITEM company="micro1" business="AI模型训练评估数据服务" deal="收购OpenHands，超1亿美元主要以股票支付" valuation="80亿美元">收购开源AI编程Agent平台，强化数据+Agent闭环，延续本期Agent进展主线。</ITEM>
+    <ITEM company="Sterling" business="AI Agent研究股票并管理投资组合" deal="未披露轮次 3000万美元，Lightspeed、Ribbit Capital领投" valuation="未披露">让AI Agent直接在用户券商账户执行投资策略，匹配Grok Bot消费级Agent趋势。</ITEM>
+    <ITEM company="Desert Ant Labs" business="手机和笔记本端侧小型AI模型" deal="Seed约2250万美元，Plural、Relentless共同领投" valuation="未披露">开发可在本地设备跑的精简模型，降低对算力依赖，与神经语高效内部表示方向一致。</ITEM>
   </INVESTMENT_RADAR>
   <RISK_CHINA_VIEW>
-    <ITEM category="中国 AI 评价">月之暗面 Kimi K3.2 Flash 达到100万 tokens 上下文窗口，在长上下文能力上继续领跑国内模型。</ITEM>
+    <ITEM category="中国 AI 评价">阿里巴巴Qwen3.5系列发布122B-A10B等多个MoE模型，Base版本全部开源。</ITEM>
+    <ITEM category="中国 AI 评价">月之暗面Kimi K3.2 Flash实现100万token上下文，API输入价仅0.30美元每百万token。</ITEM>
   </RISK_CHINA_VIEW>
   <TOP_PICKS>
-    <TWEET account="elonmusk" role="SpaceX &amp; xAI 创始人" tweet_id="2135465970013499459">历史上首次一枚轨道火箭被完整回收，飞船和助推器状态良好可再次飞行。可重复使用是实现多行星生活的根本突破，一次性火箭根本做不到。恭喜 SpaceX 团队！❤️ 204059</TWEET>
-    <TWEET account="elonmusk" role="Neuralink 创始人" tweet_id="2135451845967634938">Neuralink Blindsight 已准备好首次人体植入，只等 FDA 批准。它能为完全失明的人恢复视力，已在猴子身上稳定工作5年。❤️ 55777</TWEET>
-    <TWEET account="elonmusk" role="SpaceX 创始人" tweet_id="2135458009702666748">星舰进入大气层。❤️ 38988</TWEET>
-    <TWEET account="elonmusk" role="SpaceX 创始人" tweet_id="2135474433292898325">Catch as catch can。❤️ 50357</TWEET>
-    <TWEET account="swyx" role="AI 独立开发者" tweet_id="2135500630341177465">bots + projects + engines。❤️ 7</TWEET>
+    <TWEET account="elonmusk" role="xAI创始人" tweet_id="2135451845967634938">Neuralink Blindsight已准备好首次人体植入，只等FDA批准。它能帮助完全失明的人恢复视力，在猴子身上已验证5年。❤️55952</TWEET>
+    <TWEET account="elonmusk" role="SpaceX创始人" tweet_id="2135465970013499459">今天历史上首次轨道级火箭被完整回收，飞船和助推器状态良好可重复使用。可重复使用是实现多行星生活的根本突破，一次性火箭根本做不到。❤️204739</TWEET>
+    <TWEET account="elonmusk" role="xAI创始人" tweet_id="2135474433292898325">Catch as catch can。https://t.co/qqgi5gF8yZ ❤️50532</TWEET>
+    <TWEET account="elonmusk" role="xAI创始人" tweet_id="2135458009702666748">Starship进入大气层。https://t.co/XEhvIlaet7 ❤️39110</TWEET>
+    <TWEET account="swyx" role="AI独立黑客" tweet_id="2135500630341177465">@hwchase17 bots + projects + engines ❤️7</TWEET>
   </TOP_PICKS>
 </REPORT>
