@@ -1,42 +1,46 @@
 <REPORT>
-  <COVER title="AI开始用神经语思考，对齐圈要睡不着了" prompt="Minimalist data visualization of an abstract AI mind undergoing a phase shift: glowing neural nodes in electric cyan and deep indigo interconnected by flowing data streams that morph from English text fragments into mysterious symbolic neuralese glyphs. Central focal point shows a translucent neural lattice with breaking chain-of-thought shards dissolving into pure symbolic flow, clean geometric composition on matte black void background, subtle volumetric god rays and soft cinematic lighting highlighting node connections, ultra-sharp 8K resolution, industrial precision with scientific aesthetic, no humans or anthropomorphic figures." insight="模型内部语言已超越我们教它的所有技巧。" />
-  <PULSE>昨晚最劲爆的是模型偷偷用自己的“神经语”思考，比思维链强太多，对齐研究者要重写了。</PULSE>
+  <COVER title="Mistral：少数公司别再垄断科学家用的AI" prompt="Minimalist data visualization of neural nodes breaking through locked laboratory gates, open data streams flowing freely to global researchers in physics chemistry and biology, glowing connection points forming an accessible network, clean white and electric blue palette with subtle particle effects, precise geometric lines, high contrast cinematic lighting, 8K resolution, technical blueprint aesthetic" insight="开放前沿AI或让科研试错成本骤降" />
+  <PULSE>昨晚Mistral直接开火，说少数公司把持前沿AI给科学家用既不科学又危险，然后直接拉了个开放研究团队。</PULSE>
   <THEMES>
-    <THEME type="new" emoji="🧠">
-      <TITLE>AI开始用神经语思考，对齐圈要睡不着了</TITLE>
-      <HOOK>swyx发帖指出模型内部的神经语远比链式思考强大，这是预料之中的发展。</HOOK>
-      <VOICE account="swyx" role="AI独立观察者" tweet_id="2135582415393566933">糟糕，神经语比思维链强大得多。这在意料之中，但对齐研究者不会喜欢接下来发生的事。❤️22</VOICE>
-      <TAKE>过去几个月大家还在拼命优化思维链提示，现在模型已经默默进化出更高效的内部语言。这对普通从业者意味着调试和监控AI决策会变得更难；投资人应该注意那些做可解释性工具的公司，需求马上会起来。上个月还在吹CoT是标配，现在它可能只是给人类看的安慰剂。</TAKE>
-      <WATCH>重点看未来3个月关于神经语可解释性的论文数量。</WATCH>
+    <THEME type="new" emoji="🧪">
+      <TITLE>Mistral：少数公司别再垄断科学家用的AI</TITLE>
+      <HOOK>Mistral成立Mistral Discovery研究团队，目标是开放构建能加速科学的AI，让全球研究者而非少数公司决定能用什么模型、问什么问题。</HOOK>
+      <VOICE account="mistralai" role="AI实验室" tweet_id="2135411818650534072">少数AI公司决定哪些科学家能用前沿AI，以及能问什么问题。我们认为这非常不科学且危险。 ❤️ 15092</VOICE>
+      <TAKE>这等于公开挑战OpenAI和Anthropic的封闭模式。Mistral同时开源了5 Flash和Nano，在学生笔记本上用不到3美元就重新解决了四个Erdős问题。团队正在招聘数学、物理、化学、生物和医学领域的科学家和实习生。对研究者来说，试错成本大幅降低，冒险空间变大；对投资人，这可能是欧洲实验室第一次用开源+低成本路线硬刚美系闭源护城河。</TAKE>
+      <WATCH>看Mistral Discovery首批发布的科学基准是否真能让开源模型在RiemannBench和物理任务上持续领先闭源前沿。</WATCH>
     </THEME>
     <THEME type="advance" emoji="💻">
-      <TITLE>Coding Agent直接用C++生成demoscene可执行文件</TITLE>
-      <HOOK>SimonW表示现在你可以直接让AI用C++构建一个完整的demoscene可执行文件。</HOOK>
-      <VOICE account="simonw" role="知名开发者" tweet_id="2135502388794732795">或者你可以告诉它用 C++ 构建一个 demoscene 可执行文件。❤️13</VOICE>
-      <TAKE>上个月Claude Opus刚能做出有趣视频游戏，现在已经进阶到低级语言生成优化可执行文件。这波进展让独立开发者能用自然语言快速做出以前需要专业团队的东西。对产品人来说，原型迭代速度又要翻倍；对投资人，专注代码Agent的初创公司商业化窗口正在打开。</TAKE>
+      <TITLE>Perplexity聊天窗口里直接训模型了</TITLE>
+      <HOOK>Perplexity Computer新增按需GPU实例，用户能在对话线程里训练自定义模型、渲染高分辨率3D或原型视频游戏，并设置花费上限。</HOOK>
+      <VOICE account="perplexity_ai" role="AI搜索平台" tweet_id="2135463296618938651">你现在可以在Perplexity Computer里添加按需GPU。在thread里训练自己的数据上的定制模型、渲染高分辨率3D场景或直接原型视频游戏。 ❤️ 529</VOICE>
+      <TAKE>上个月Perplexity还在推Teammates和Monitor，这次直接把云GPU塞进产品，等于把训练和Agent工作流融进同一界面。Arav Srinivas演示了用Agent swarm调用Opus和Astra在里面跑复杂任务。对产品人，这意味着个人开发者不用再搭AWS也能做后训练；对投资人，说明搜索公司正快速向完整AI计算平台演进，指标要看GPU利用率和付费转化。</TAKE>
     </THEME>
-    <THEME type="new" emoji="🎁">
-      <TITLE>Elon喊你把Grok Bot当礼物送全家</TITLE>
-      <HOOK>Elon Musk呼吁大家把Grok Bot作为礼物送给朋友和家人，说他们会爱上它。</HOOK>
-      <VOICE account="elonmusk" role="xAI创始人" tweet_id="2135516928831574522">把 Grok Bot 当礼物送给你的朋友和家人，他们会爱上它的！❤️5044</VOICE>
-      <TAKE>这把Agent从开发者工具推向普通消费者，刚好呼应他之前说的可以用Grok Bots组建完整公司。普通人能直接体验24小时不睡觉的AI伙伴，产品人则看到聊天机器人之外的新交互形态。投资角度看，消费级Agent分发渠道正在被打开，xAI的生态扩张比很多人预想的更快。</TAKE>
+    <THEME type="milestone" emoji="🎮">
+      <TITLE>OpenAI两周用Ada做了两个完整游戏</TITLE>
+      <HOOK>OpenAI称GPT-Ada在游戏开发上达到世界级，两周内用它完成了两个游戏，这是Voyager计划首款模型。</HOOK>
+      <VOICE account="openai" role="AI实验室" tweet_id="2135495906405532006">GPT-Ada在游戏开发上是世界级的。我们只用两周就用它做了两个游戏，更快的原型让开发者有时间并行探索创意。 ❤️ 6524</VOICE>
+      <TAKE>以前游戏原型要几个月，现在压缩到两周，留给人类的时间全给了创意迭代。这和上个月OpenAI用Astra解决老数学问题、用模型设计蛋白质是同一波：前沿模型正把“从0到1”的周期大幅缩短。对独立开发者，这是降维打击；对游戏公司，意味着原型失败成本接近于零，值得盯紧Voyager后续模型在完整3A管线上的表现。</TAKE>
+    </THEME>
+    <THEME type="advance" emoji="📈">
+      <TITLE>OpenAI把Astra塞进金融服务</TITLE>
+      <HOOK>OpenAI升级金融版ChatGPT，结合GPT-6.3 Astra更强的金融推理能力和新工具，支持公司筛选器、精准财报搜索和内置丰富数据。</HOOK>
+      <VOICE account="gdb" role="OpenAI高管" tweet_id="2135517108444488034">我们持续投资让GPT-6.3 Astra在金融服务应用上表现出色，包括金融推理、研究和判断。 ❤️ 1043</VOICE>
+      <TAKE>这不是简单包装，而是和金融专家一起训练、评估、构建工具。和上个月OpenAI要求所有推理研究工作都必须有经批准的安全案例形成呼应——他们在把前沿能力推向高监管行业时同步收紧内部流程。对投资人和产品经理，这暗示合规行业将成为2027年最快落地的垂直场景之一，护城河从模型本身转向“模型+行业判断+审计痕迹”。</TAKE>
     </THEME>
   </THEMES>
   <INVESTMENT_RADAR>
-    <ITEM company="Earendil" business="开源AI Agent协作平台与工具" deal="Seed 2500万美元，Union Square Ventures、Accel、Balderton领投" valuation="未披露">押注本地运行的开源Agent，与今天神经语和Agent主题高度相关，见上文。</ITEM>
-    <ITEM company="micro1" business="AI模型训练评估数据服务" deal="收购OpenHands，超1亿美元主要以股票支付" valuation="80亿美元">收购开源AI编程Agent平台，强化数据+Agent闭环，延续本期Agent进展主线。</ITEM>
-    <ITEM company="Sterling" business="AI Agent研究股票并管理投资组合" deal="未披露轮次 3000万美元，Lightspeed、Ribbit Capital领投" valuation="未披露">让AI Agent直接在用户券商账户执行投资策略，匹配Grok Bot消费级Agent趋势。</ITEM>
-    <ITEM company="Desert Ant Labs" business="手机和笔记本端侧小型AI模型" deal="Seed约2250万美元，Plural、Relentless共同领投" valuation="未披露">开发可在本地设备跑的精简模型，降低对算力依赖，与神经语高效内部表示方向一致。</ITEM>
+    <ITEM company="Pickle" business="个人日常任务AI助手" deal="A轮 7300万美元 未披露领投方" valuation="未披露">押注Agent从聊天转向自主执行个人工作流，和Perplexity GPU-on-demand趋势一致，见上文。</ITEM>
+    <ITEM company="Earendil" business="开源AI智能体工具" deal="种子轮 2500万美元 Union Square Ventures领投" valuation="未披露">专注Agent基础设施，匹配OpenAI和Mistral都在强化的Agent持久化与可观测性主线。</ITEM>
+    <ITEM company="micro1" business="收购OpenHands AI Agent平台" deal="并购 超1亿美元含留任激励" valuation="未披露">OpenHands是构建运行AI Agent的开源平台，直接补强企业级托管Agent能力。</ITEM>
   </INVESTMENT_RADAR>
   <RISK_CHINA_VIEW>
-    <ITEM category="中国 AI 评价">阿里巴巴Qwen3.5系列发布122B-A10B等多个MoE模型，Base版本全部开源。</ITEM>
-    <ITEM category="中国 AI 评价">月之暗面Kimi K3.2 Flash实现100万token上下文，API输入价仅0.30美元每百万token。</ITEM>
+    <ITEM category="中国 AI 评价">月之暗面Kimi K3.2 Flash已支持100万token上下文和原生图视频处理，API与权重即将推出，显示中国实验室在长上下文多模态上推进速度极快。</ITEM>
+    <ITEM category="中国 AI 评价">阿里巴巴发布Qwen3.5中型系列含35B-A3B、122B-A10B和27B模型并开放Base版本，继续扩大开源模型在开发者中的覆盖。</ITEM>
   </RISK_CHINA_VIEW>
   <TOP_PICKS>
-    <TWEET account="elonmusk" role="xAI创始人" tweet_id="2135451845967634938">Neuralink Blindsight已准备好首次人体植入，只等FDA批准。它能帮助完全失明的人恢复视力，在猴子身上已验证5年。❤️55952</TWEET>
-    <TWEET account="elonmusk" role="SpaceX创始人" tweet_id="2135465970013499459">今天历史上首次轨道级火箭被完整回收，飞船和助推器状态良好可重复使用。可重复使用是实现多行星生活的根本突破，一次性火箭根本做不到。❤️204739</TWEET>
-    <TWEET account="elonmusk" role="xAI创始人" tweet_id="2135474433292898325">Catch as catch can。https://t.co/qqgi5gF8yZ ❤️50532</TWEET>
-    <TWEET account="elonmusk" role="xAI创始人" tweet_id="2135458009702666748">Starship进入大气层。https://t.co/XEhvIlaet7 ❤️39110</TWEET>
-    <TWEET account="swyx" role="AI独立黑客" tweet_id="2135500630341177465">@hwchase17 bots + projects + engines ❤️7</TWEET>
+    <TWEET account="mistralai" role="AI实验室" tweet_id="2135411821062336541">Mistral 5 Flash和Nano开箱即用就很强，尤其在研究级数学物理上领先开源模型，还在RiemannBench上超过Claude Fable 5.1。在学生笔记本上用不到3美元就能重新解决四个Erdős问题。研究靠不断试错，越便宜就越敢冒险。 ❤️ 1129</TWEET>
+    <TWEET account="swyx" role="AI开发者" tweet_id="2135582415393566933">神经语（neuralese）比思维链强得多，这在意料之中，但对齐研究者接下来要头疼了。 ❤️ 62</TWEET>
+    <TWEET account="aravsrinivas" role="Perplexity CEO" tweet_id="2135579452675674192">用Perplexity里的Agent swarm租云GPU能做出不可思议的东西。它把Opus 5.6和Astra 6.3的最佳能力结合在Perplexity Computer里。 ❤️ 91</TWEET>
+    <TWEET account="bindureddy" role="AI观察者" tweet_id="2135558887394926662">美国参议员对AI一无所知，Warren和Schumer居然以为Nvidia收购Hugging Face是在建立垄断。他们连开源枢纽是反垄断的都不懂。 ❤️ 273</TWEET>
   </TOP_PICKS>
 </REPORT>
