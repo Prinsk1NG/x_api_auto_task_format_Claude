@@ -8,7 +8,7 @@ from collections import defaultdict
 from pathlib import Path
 
 """
-hr_manager.py v4.0 — 适配 v17.0 架构（拆解淘汰-晋升 + 45 天僵尸清理）
+hr_manager.py v4.1 — 适配 v17.0 架构（拆解淘汰-晋升 + 45 天僵尸清理）
 
 v4.0 变更（基于 v16 两个月 60 天回测发现的死锁）:
 - 修复 v3 逻辑漏洞：`dropped_names = to_drop[:len(to_promote)]` 导致淘汰绑晋升
@@ -124,13 +124,25 @@ def main():
     stats = json.loads(stats_file.read_text(encoding="utf-8"))
     today = datetime.now(timezone.utc)
 
-    # ─────────── ① 45 天僵尸清理（无条件，不占淘汰配额）──────────
+    # ─────────── ⓪ v4.1 数据新鲜度保护 ──────────
+    # 日报管道停摆时 last_active 会整体冻结，45 天后全体 experts 都会被判"僵尸"一次性清空。
+    # 若 account_stats 最近一次活跃距今 > 3 天，说明是管道问题而非账号问题 → 本期跳过所有淘汰。
+    latest_active = max((v.get("last_active", "") for v in stats.values()), default="")
+    stale_days = days_since_active(latest_active, today) if latest_active else 999
+    if stale_days > 3:
+        msg = (f"⛔ HR 名单维护已跳过：account_stats 最近更新于 {latest_active or '未知'}（{stale_days} 天前），"
+               f"日报管道疑似停摆。为避免误杀，本期不做任何淘汰/晋升，请先修复日报任务。")
+        print(msg); push_to_channels(msg)
+        return
+
+    # ─────────── ① 45 天僵尸清理（不占低分淘汰配额，但同样受单次上限保护）──────────
     zombies = []
     for exp in experts:
         s = stats.get(exp, {})
         idle_days = days_since_active(s.get("last_active", ""), today)
         if idle_days >= ZOMBIE_DAYS:
             zombies.append((exp, idle_days, s.get("last_active", "?")))
+    zombies = sorted(zombies, key=lambda z: -z[1])[:MAX_DROP_PER_RUN]   # v4.1 雪崩保护
 
     # ─────────── ② 低分淘汰（score < 5, 排除已被僵尸清理的）──────────
     zombie_set = {z[0] for z in zombies}
