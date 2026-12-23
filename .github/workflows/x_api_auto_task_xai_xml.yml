@@ -43,9 +43,8 @@ jobs:
           IMGBB_API_KEY: ${{ secrets.IMGBB_API_KEY }}
           #FEISHU_WEBHOOK_URL: ${{ secrets.FEISHU_WEBHOOK_URL }}
           FEISHU_WEBHOOK_URL_1: ${{ secrets.FEISHU_WEBHOOK_URL_1 }}
+          FEISHU_ADMIN_WEBHOOK: ${{ secrets.FEISHU_ADMIN_WEBHOOK }}   # 管理员告警 / 名单维护 / 质量周报
           XAI_MODEL: ${{ vars.XAI_MODEL }}   # 可选：在 Settings→Variables 里设置，换模型不用改代码
-          JIJYUN_WEBHOOK_URL: ${{ secrets.JIJYUN_WEBHOOK_URL }}
-          OriSG_WEBHOOK_URL: ${{ secrets.OriSG_WEBHOOK_URL }}
           OriCN_WEBHOOK_URL: ${{ secrets.OriCN_WEBHOOK_URL }}
           TEST_MODE_ENV: ${{ github.event.inputs.test_mode == 'true' && 'true' || 'false' }}
         run: python x_api_auto_task_xai_xml.py
