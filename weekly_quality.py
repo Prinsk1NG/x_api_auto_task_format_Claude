@@ -19,7 +19,7 @@ from pathlib import Path
 from collections import Counter, defaultdict
 from datetime import datetime, timezone, timedelta
 
-FEISHU_URL = os.getenv("FEISHU_WEBHOOK_URL_1") or os.getenv("FEISHU_WEBHOOK_URL", "")
+FEISHU_URL = os.getenv("FEISHU_ADMIN_WEBHOOK", "")   # 质量周报只发管理员专用飞书机器人
 DATA_DIR = Path("data")
 
 # 关键词警戒清单（任一关键词出现 >= THRESHOLD 天数触发告警）
