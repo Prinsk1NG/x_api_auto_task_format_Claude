@@ -26,7 +26,6 @@ v4.0 变更（基于 v16 两个月 60 天回测发现的死锁）:
 # ==========================================
 FEISHU_MAIN_URL = os.getenv("FEISHU_WEBHOOK_URL_1")
 FEISHU_TEST_URL = os.getenv("FEISHU_WEBHOOK_URL")
-JIJYUN_URL = os.getenv("JIJYUN_WEBHOOK_URL")
 TEST_MODE = os.getenv("TEST_MODE_ENV", "false").lower() == "true"
 
 # v4 参数
@@ -43,7 +42,8 @@ def normalize(name):
 
 def push_to_channels(content):
     if not content.strip(): return
-    webhook_url = FEISHU_TEST_URL if TEST_MODE else FEISHU_MAIN_URL
+    # v4.1：名单维护报告只发管理员专用飞书机器人，不再进读者群
+    webhook_url = os.getenv("FEISHU_ADMIN_WEBHOOK", "")
     if webhook_url:
         payload = {"msg_type": "post", "content": {"post": {"zh_cn": {
             "title": "⚖️ 硅谷情报局：半月度名单自动换血报告 v4",
@@ -53,9 +53,6 @@ def push_to_channels(content):
             requests.post(webhook_url, json=payload, timeout=15)
         except Exception as e:
             print(f"⚠️ 飞书推送失败: {e}")
-    if JIJYUN_URL:
-        try: requests.post(JIJYUN_URL, json={"content": content}, timeout=15)
-        except: pass
 
 
 # ==========================================
