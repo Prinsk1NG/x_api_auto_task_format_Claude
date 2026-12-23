@@ -39,18 +39,29 @@ TEST_MODE = os.getenv("TEST_MODE_ENV", "false").lower() == "true"
 XAI_MODEL = os.getenv("XAI_MODEL") or "grok-4.20-0309-reasoning"   # v18: 模型名可由 Secret/Env 覆盖，换模型不用改代码
 RUN_ERRORS = []   # v18: 收集上游报错，失败时一并推送告警
 
+def _alert(text: str):
+    """v18.2：告警只发管理员专用飞书机器人（FEISHU_ADMIN_WEBHOOK），不再进读者群。
+    未配置时只打印到日志；运行失败时 GitHub 仍会按账号通知设置发邮件。"""
+    url = os.getenv("FEISHU_ADMIN_WEBHOOK", "")
+    if not url:
+        print("ℹ️ 未配置 FEISHU_ADMIN_WEBHOOK，告警仅写入日志", flush=True)
+        return
+    try: requests.post(url, json={"msg_type": "text", "content": {"text": text[:3000]}}, timeout=15)
+    except Exception: pass
+
+def warn_only(msg: str):
+    detail = "\n".join(RUN_ERRORS[-8:])
+    text = f"⚠️ 昨晚硅谷在聊啥 运行告警\n{msg}\n\n最近报错:\n{detail or '(无)'}"
+    print(text, flush=True)
+    _alert(text)
+
 def fail_loudly(msg: str):
     """v18: 失败必须"响"——推飞书告警 + 非 0 退出，让 GitHub Actions 标红并发邮件。
     旧版所有失败都是 print + return，Actions 永远显示绿色，这正是断供一个多月没人发现的原因。"""
     detail = "\n".join(RUN_ERRORS[-8:])
     text = f"🚨 昨晚硅谷在聊啥 运行失败\n{msg}\n\n最近报错:\n{detail or '(无)'}"
     print(text, flush=True)
-    for key in ["FEISHU_WEBHOOK_URL", "FEISHU_WEBHOOK_URL_1"]:   # 优先发测试群
-        url = os.getenv(key, "")
-        if url:
-            try: requests.post(url, json={"msg_type": "text", "content": {"text": text[:3000]}}, timeout=15)
-            except Exception: pass
-            break
+    _alert(text)
     sys.exit(1)
 
 # ── 环境变量配置 ──────────────────────────────
@@ -153,12 +164,9 @@ def load_account_stats_safe() -> dict:
 def get_feishu_webhooks() -> list:
     urls = []
     if TEST_MODE:
-        # 测试模式：优先读无后缀，fallback 到 _1
-        for key in ["FEISHU_WEBHOOK_URL", "FEISHU_WEBHOOK_URL_1"]:
-            url = os.getenv(key, "")
-            if url:
-                urls.append(url)
-                break
+        # v18.2：测试模式只发管理员机器人，绝不进读者群（原逻辑在测试群未配置时会落到正式群）
+        url = os.getenv("FEISHU_ADMIN_WEBHOOK", "")
+        return [url] if url else []
     else:
         for suffix in ["", "_1", "_2", "_3"]:
             url = os.getenv(f"FEISHU_WEBHOOK_URL{suffix}", "")
@@ -166,8 +174,9 @@ def get_feishu_webhooks() -> list:
     return urls
 
 def get_wechat_webhooks() -> list:
+    if TEST_MODE: return []   # v18.2：测试模式不推公众号
     urls = []
-    for key in ["JIJYUN_WEBHOOK_URL", "OriSG_WEBHOOK_URL", "OriCN_WEBHOOK_URL"]:
+    for key in ["OriCN_WEBHOOK_URL"]:   # v18.2：JIJYUN(403) 与 OriSG(服务器下线) 已于 2026-12-23 停用
         url = os.getenv(key, "")
         if url: urls.append(url)
     return urls
@@ -183,15 +192,21 @@ def get_dates() -> tuple:
 # 🎯 V15.0 对数打分引擎
 # ==============================================================================
 AI_KEYWORDS = [
-    "ai", "llm", "agent", "model", "gpt", "release", "inference",
+    "ai", "llm", "agent", "gpt",   # v18.2：去掉裸词 "model"（会命中 Tesla "Model Y"），改用下面的组合词
+    "language model", "foundation model", "frontier model", "open model", "open-weight", "ai model", "release", "inference",
     "open-source", "agi", "claude", "openai", "anthropic", "gemini",
     "reasoning", "transformer", "fine-tune", "rlhf", "mcp", "context window",
-    "scaling", "benchmark", "frontier", "safety", "alignment"
+    "scaling", "benchmark", "frontier", "safety", "alignment",
+    # v18.2 补充：公司 / 产品 / 算力 / 中文词
+    "deepseek", "qwen", "kimi", "grok", "mistral", "llama", "codex", "cursor", "copilot",
+    "nvidia", "gpu", "chip", "compute", "datacenter", "data center", "token", "prompt",
+    "chatbot", "robot", "robotics", "neural network", "deep learning", "machine learning",
+    "大模型", "模型", "智能体", "人工智能", "提示词", "算力", "芯片", "开源", "机器人"
 ]
 
 # v18.1 修复：原来用 `kw in text` 做子串匹配，"ai" 会命中 said / again / maintain，
 # 导致几乎所有推文都拿到 +80 的 AI 加分。改为按单词边界匹配。
-_AI_KW_RE = re.compile(r'(?<![a-z0-9])(' + '|'.join(re.escape(k) for k in AI_KEYWORDS) + r')(?![a-z0-9])')
+_AI_KW_RE = re.compile(r'(?<![a-z0-9])(' + '|'.join(re.escape(k) for k in AI_KEYWORDS) + r')(?:s|es)?(?![a-z0-9])')
 
 def is_ai_related(text_lower: str) -> bool:
     return bool(_AI_KW_RE.search(text_lower))
@@ -258,17 +273,17 @@ def score_and_filter(tweets):
         # 只是主题偏 SpaceX/政治。改为：只有该推文本身"不含 AI 关键词"时才对已高频账号衰减
         text_ai_relevant = is_ai_related(text_lower)
 
+        # v18.2：身份加分只给 AI 相关推文。12-23 首跑发现，马斯克 40 条推文里大量是星舰/特斯拉/表情回复，
+        # 靠 +200 身份分挤占了 4 个主题里的 2 个，真正的 AI 热点（Anthropic 风波、芯片法案）反而落选。
         if author in WHALE_ACCOUNTS:
-            base_w = 200
-            if recent_used.get(author, 0) >= 2 and not text_ai_relevant:
-                base_w = 100   # 只有 AI 无关的推文才衰减，保留高价值 AI 推文
-                print(f"  ⚖️ [新鲜度衰减] @{author} 近 7 日引用 {recent_used[author]} 次+推文非 AI 主题，WHALE 权重 200→100", flush=True)
+            base_w = 200 if text_ai_relevant else 0
+            if text_ai_relevant and recent_used.get(author, 0) >= 2:
+                base_w = 150
             score += base_w
         elif author in EXPERT_ACCOUNTS:
-            base_w = 50
-            if recent_used.get(author, 0) >= 2 and not text_ai_relevant:
-                base_w = 25
-            score += base_w
+            score += 50 if text_ai_relevant else 0
+        if not text_ai_relevant:
+            score *= 0.4   # 与 AI 无关的推文只作背景，基本进不了前 15
 
         # AI 关键词加权
         if text_ai_relevant:
@@ -351,13 +366,13 @@ def fetch_macro_with_perplexity() -> str:
     """v16: 24h 命中空 → 自动降级到 72h 硬数据兜底"""
     if not PPLX_API_KEY: return ""
     print("\n🕵️ [Perplexity] 24h 硬数据查询...", flush=True)
-    primary_prompt = """你是顶级 AI 行业分析师。请仅检索过去 24 小时内 AI 行业的【硬核客观数据】。只抓取：1. 具体的融资金额与并购案（必须带美元金额）。2. GitHub上刚发布的AI开源项目或硬件（带 stars / 模型尺寸）。绝对禁止将Perplexity作为来源。如确实无数据请明确回答"24 小时内无具体融资披露"。"""
+    primary_prompt = """你是顶级 AI 行业分析师。请仅检索过去 24 小时内 AI 行业的【硬核客观数据】。只抓取：1. 具体的 AI 融资与并购案，每条必须给出：公司名、一句话主营业务、轮次、金额（美元）、领投方、投后估值（如披露）。2. GitHub上刚发布的AI开源项目或硬件（带 stars / 模型尺寸）。绝对禁止将Perplexity作为来源。如确实无数据请明确回答"24 小时内无具体融资披露"。"""
     primary = _pplx_query(primary_prompt)
     print(f"  ✅ Perplexity 24h 收集完毕 ({len(primary)} 字)", flush=True)
 
     if _is_data_thin(primary):
         print("  ⚠️ [硬数据空窗] 24h 数据不足，降级到 72h 兜底查询...", flush=True)
-        fallback_prompt = """你是顶级 AI 行业分析师。过去 24 小时没有重大事件。请改为列出【过去 72 小时】影响最大的 3-5 起 AI 融资/并购，必须每条都给出具体美元金额、投资方、估值。如仍无，则列举过去一周 GitHub 趋势 AI 项目（含 stars 数）。绝对禁止把 Perplexity 作为来源。"""
+        fallback_prompt = """你是顶级 AI 行业分析师。过去 24 小时没有重大事件。请改为列出【过去 72 小时】影响最大的 3-5 起 AI 融资/并购，必须每条都给出：公司名、一句话主营业务、轮次、美元金额、领投方、投后估值（如披露）。如仍无，则列举过去一周 GitHub 趋势 AI 项目（含 stars 数）。绝对禁止把 Perplexity 作为来源。"""
         fb = _pplx_query(fallback_prompt)
         if fb:
             primary = (primary + "\n\n### [72h 兜底]\n" + fb) if primary else fb
@@ -491,11 +506,14 @@ def _build_xml_prompt(combined_jsonl: str, today_str: str, macro_info: str,
 3. 允许有态度、有梗：每个主题最多一个类比或一句轻吐槽，但事实必须准确，不夸大、不编造。
 4. 标题像朋友圈标题，不像论文标题：✅"Mistral：你的 AI 助手凌晨三点挂了，你都不知道" ❌"生产级 Managed Agents 应对凌晨 3 点崩溃"。
 5. 短句优先，一句话只讲一件事。
+6. 口语但不油腻：禁止"哥们儿""家人们""绝绝子"这类称呼和网络梗；像懂行的同事，不像主播。
+7. 只写 AI：THEME 必须与 AI 直接相关（模型、算力、AI 产品、AI 政策、AI 公司）。火箭、汽车、脑机接口等非 AI 新闻即使很热也不写成 THEME，最多放进 TOP_PICKS。
+8. 读者看不到"历史记忆"这个东西：正文严禁出现"历史记忆""记忆里""记忆中"等字样。要做对比，写成"X 上个月还说…"，且只能引用下方记忆里真实存在的内容，不确定就不写。
 
 🚨【信息分工铁律】(本期最重要的规则，违反等于任务失败)
 每个 THEME 由 HOOK / VOICE / TAKE 三块组成，三块之间严禁出现同一条信息：
 - HOOK  = 发生了什么。用你自己的话，1-2 句，≤60 字。只讲事实，不引原话。
-- VOICE = 原话里最有味道的那一句（观点、金句、数字、吐槽），中文精译，≤70 字。不要整条翻译，不要重复 HOOK 已经说过的事实。
+- VOICE = 原话里最有味道的那一句（观点、金句、数字、吐槽），**必须翻译成中文**（严禁直接贴英文原文），≤70 字。不要整条翻译，不要重复 HOOK 已经说过的事实。
 - TAKE  = 推文里没有的东西：前因后果、和谁有关、跟上周/历史记忆的对比、对普通从业者或投资人意味着什么。≤120 字。严禁复述 HOOK 或 VOICE。
 - 自检：遮住 VOICE，HOOK+TAKE 不重复；遮住 HOOK，TAKE 不是在把 VOICE 再说一遍。做不到就删减，宁短勿重。
 - DEBATE（可选）：只有当今天的原始推文里【至少两个不同账号】对同一件事观点相反时才写，格式"A 认为…；B 反驳…"，必须点名。只有一方声音就不要写，严禁凭空编造"共识/分歧"。
@@ -518,7 +536,7 @@ def _build_xml_prompt(combined_jsonl: str, today_str: str, macro_info: str,
 - THEME 3-5 个。信号不足宁可 3 个，严禁凑数。
 - 每个 THEME 的 VOICE 1-2 条（来自不同账号更好）。
 - TOP_PICKS 恰好 5 条。
-- INVESTMENT_RADAR 2-4 条，每条必须带具体金额/数字，一句话写完。
+- INVESTMENT_RADAR 2-4 条，只选与 AI 相关的交易，优先选和今天 THEME 或近期热点相关的；每条按下方格式写全，素材里没有的信息（如估值）写"未披露"，严禁编造业务或估值。
 - RISK_CHINA_VIEW 1-3 条，"中国 AI 评价"必须出现具体中国公司名和具体数字。
 
 【THEME type 枚举】只能取 new / shift / advance / milestone 之一（严格小写）：
@@ -539,7 +557,7 @@ new=今日首次出现的新东西；shift=大佬改口/风向掉头；advance=�
     </THEME>
   </THEMES>
   <INVESTMENT_RADAR>
-    <ITEM category="投融资快讯">一句话，带金额</ITEM>
+    <ITEM company="公司名" business="一句话说清它做什么（≤25字）" deal="轮次 + 金额 + 领投方" valuation="投后估值或未披露">投资逻辑：它押注的是哪个趋势，和今天哪个话题或哪条行业主线有关（≤40字）</ITEM>
   </INVESTMENT_RADAR>
   <RISK_CHINA_VIEW>
     <ITEM category="中国 AI 评价">一句话，带公司名和数字</ITEM>
@@ -682,7 +700,10 @@ def parse_llm_xml(xml_text: str) -> dict:
     def extract_items(tag_name, target_list):
         block = _tag(xml_text, tag_name)
         for item in re.finditer(r'<ITEM(\s[^>]*)>(.*?)</ITEM>', block, re.IGNORECASE | re.DOTALL):
-            target_list.append({"category": _attrs(item.group(1)).get("category", ""), "content": item.group(2).strip()})
+            a = _attrs(item.group(1))
+            a.setdefault("category", "")
+            a["content"] = item.group(2).strip()
+            target_list.append(a)
     extract_items("INVESTMENT_RADAR", data["investment_radar"])
     extract_items("RISK_CHINA_VIEW", data["risk_china_view"])
 
@@ -701,6 +722,14 @@ def parse_llm_xml(xml_text: str) -> dict:
 # ==============================================================================
 # 🚀 渲染与生图模块
 # ==============================================================================
+def _deal_lines(it: dict) -> tuple:
+    """融资条目 → (标题行, 说明行)。新格式带 company/business/deal/valuation 属性；旧格式退化为纯文本。"""
+    if it.get("company"):
+        head = f"{it['company']}（{it.get('business', '')}）" if it.get("business") else it["company"]
+        facts = " ｜ ".join(x for x in [it.get("deal", ""), f"估值：{it['valuation']}" if it.get("valuation") else ""] if x)
+        return head, facts, it.get("content", "")
+    return "", "", it.get("content", "")
+
 _TYPE_LABEL = {"new": "🆕 新鲜事", "shift": "🔄 风向变了", "advance": "📈 有进展", "milestone": "🏆 大事件"}
 
 def _feishu_post(url: str, payload: dict) -> bool:
@@ -727,10 +756,11 @@ def render_feishu_card(parsed_data: dict, today_str: str) -> bool:
     el = [{"tag": "markdown", "content": f"**☕ 一句话版本**\n{parsed_data['pulse']}"}, {"tag": "hr"}]
 
     for idx, th in enumerate(parsed_data["themes"]):
-        md = f"**{th['emoji']} {th['title']}**  <font color='grey'>{_TYPE_LABEL.get(th['type'], '')}</font>\n"
+        # v18.2 版式：类型标签单独一行；引用 = 🗣️ 人名一行 + 原话另起一行（飞书卡片不支持 > 引用块）
+        md = f"**{th['emoji']} {th['title']}**\n<font color='grey'>{_TYPE_LABEL.get(th['type'], '')}</font>\n"
         if th.get("hook"): md += f"{th['hook']}\n"
         for t in th["tweets"]:
-            md += f"\n> **@{t['account']}**（{t['role']}）：{t['content']}\n"
+            md += f"\n🗣️ **@{t['account']}** | {t['role']}\n**“{t['content']}”**\n"
         if th.get("take"): md += f"\n<font color='blue'>**💡 怎么看：**</font>{th['take']}\n"
         if th.get("debate"): md += f"<font color='orange'>**🥊 有人不同意：**</font>{th['debate']}\n"
         if th.get("watch"): md += f"<font color='green'>**👀 投资看点：**</font>{th['watch']}\n"
@@ -740,19 +770,28 @@ def render_feishu_card(parsed_data: dict, today_str: str) -> bool:
     def add_list(title, items):
         if not items: return
         el.append({"tag": "markdown", "content": f"**{title}**\n" + "\n".join(
-            f"· **{i['category']}**：{i['content']}" for i in items)})
+            f"· **{i['category']}**：{i['content']}" if i.get("category") else f"· {i['content']}" for i in items)})
         el.append({"tag": "hr"})
-    add_list("💰 钱往哪儿流", parsed_data["investment_radar"])
+    if parsed_data["investment_radar"]:
+        lines = []
+        for it in parsed_data["investment_radar"]:
+            head, facts, logic = _deal_lines(it)
+            if head:
+                lines.append(f"· **{head}**" + (f"\n  {facts}" if facts else "") + (f"\n  <font color='grey'>{logic}</font>" if logic else ""))
+            else:
+                lines.append(f"· {logic}")
+        el.append({"tag": "markdown", "content": "**💰 钱往哪儿流**\n" + "\n".join(lines)})
+        el.append({"tag": "hr"})
     add_list("🌏 中国视角", parsed_data["risk_china_view"])
 
     if parsed_data["top_picks"]:
         el.append({"tag": "markdown", "content": "**📣 彩蛋：还有这些有意思的**\n" + "\n".join(
-            f"\n**@{t['account']}**（{t['role']}）：{t['content']}" for t in parsed_data["top_picks"])})
+            f"\n🗣️ **@{t['account']}** | {t['role']}\n“{t['content']}”" for t in parsed_data["top_picks"])})
 
     payload = {"msg_type": "interactive", "card": {
         "config": {"wide_screen_mode": True, "enable_forward": True},
         "header": {"title": {"content": f"昨晚硅谷在聊啥 | {today_str}", "tag": "plain_text"}, "template": "blue"},
-        "elements": el + [{"tag": "note", "elements": [{"tag": "plain_text", "content": "Powered by SocialData + xAI | v18.1"}]}]}}
+        "elements": el + [{"tag": "note", "elements": [{"tag": "plain_text", "content": "Powered by SocialData + xAI | v18.2"}]}]}}
     ok = True
     for url in webhooks:
         ok = _feishu_post(url, payload) and ok
@@ -762,8 +801,10 @@ def render_wechat_html(parsed_data: dict, cover_url: str = "") -> str:
     h = []
     if cover_url: h.append(f'<p style="text-align:center;margin:0 0 16px 0;"><img src="{cover_url}" style="max-width:100%;border-radius:8px;" /></p>')
     def h3(t): return f'<h3 style="margin:28px 0 12px 0;font-size:18px;border-left:4px solid #4A90E2;padding-left:10px;color:#2c3e50;">{t}</h3>'
-    def quote(acc, role, c): return (f'<div style="background:#f8f9fa;border-left:3px solid #8c98a4;padding:8px 12px;margin:8px 0;'
-                                     f'font-size:15px;line-height:1.7;color:#444;"><b>@{acc}</b><span style="color:#94a3b8;">（{role}）</span>：{c}</div>')
+    def quote(acc, role, c): return (f'<p style="margin:12px 0 4px 0;font-size:14px;font-weight:bold;color:#2c3e50;">🗣️ @{acc} '
+                                     f'<span style="color:#94a3b8;font-weight:normal;">| {role}</span></p>'
+                                     f'<div style="background:#f8f9fa;border-left:3px solid #8c98a4;padding:8px 12px;margin:0 0 10px 0;'
+                                     f'font-size:15px;line-height:1.7;color:#444;">“{c}”</div>')
     def para(label, color, c): return (f'<p style="margin:8px 0;font-size:15px;line-height:1.75;color:#333;">'
                                        f'<strong style="color:{color};">{label}</strong>{c}</p>')
 
@@ -777,10 +818,20 @@ def render_wechat_html(parsed_data: dict, cover_url: str = "") -> str:
         if th.get("debate"): h.append(para("🥊 有人不同意：", "#ea580c", th["debate"]))
         if th.get("watch"): h.append(para("👀 投资看点：", "#16a34a", th["watch"]))
 
-    for title, items in (("💰 钱往哪儿流", parsed_data["investment_radar"]), ("🌏 中国视角", parsed_data["risk_china_view"])):
-        if not items: continue
-        h.append(h3(title))
-        for it in items: h.append(para(f'· {it["category"]}：', "#2c3e50", it["content"]))
+    if parsed_data["investment_radar"]:
+        h.append(h3("💰 钱往哪儿流"))
+        for it in parsed_data["investment_radar"]:
+            head, facts, logic = _deal_lines(it)
+            if head:
+                h.append(f'<p style="margin:10px 0 2px 0;font-size:15px;line-height:1.7;"><strong style="color:#2c3e50;">{head}</strong></p>')
+                if facts: h.append(f'<p style="margin:0;font-size:14px;color:#475569;">{facts}</p>')
+                if logic: h.append(f'<p style="margin:2px 0 8px 0;font-size:14px;color:#94a3b8;">{logic}</p>')
+            else:
+                h.append(para("· ", "#2c3e50", logic))
+    if parsed_data["risk_china_view"]:
+        h.append(h3("🌏 中国视角"))
+        for it in parsed_data["risk_china_view"]:
+            h.append(para(f'· {it["category"]}：' if it.get("category") else "· ", "#2c3e50", it["content"]))
     if parsed_data["top_picks"]:
         h.append(h3("📣 彩蛋：还有这些有意思的"))
         for t in parsed_data["top_picks"]: h.append(quote(t["account"], t["role"], t["content"]))
@@ -796,6 +847,7 @@ def generate_cover_image(prompt):
             return resp.json().get("images", [{}])[0].get("url") or resp.json().get("data", [{}])[0].get("url")
         else:
             print(f"  ⚠️ [SiliconFlow 生图报错] 状态码: {resp.status_code}, 详情: {resp.text}", flush=True)
+            RUN_ERRORS.append(f"封面生图失败 HTTP {resp.status_code}: {resp.text[:150]}")
     except Exception as e:
         print(f"  ⚠️ [SiliconFlow 网络异常] 生图请求断开: {e}", flush=True)
     return ""
@@ -928,7 +980,7 @@ def search_with_pagination(query: str, max_pages: int = 3) -> list:
 # ==============================================================================
 def main():
     print("=" * 60, flush=True)
-    print(f"昨晚硅谷在聊啥 v18.1 (SocialData 数据源 + 失败告警 + 去重) | model={XAI_MODEL}", flush=True)
+    print(f"昨晚硅谷在聊啥 v18.2 (SocialData + AI 聚焦 + 版式优化) | model={XAI_MODEL}", flush=True)
     print(f"Whales: {len(WHALE_ACCOUNTS)} | Experts: {len(EXPERT_ACCOUNTS)} | Total: {len(TARGET_SET)}", flush=True)
     print("=" * 60, flush=True)
 
@@ -948,7 +1000,7 @@ def main():
     try:
         # Whale 单独抓：最多 3 页（约 60 条），覆盖马斯克这类高产账号
         for whale in WHALE_ACCOUNTS:
-            q = f"from:{whale} since_time:{SINCE_TS} -filter:retweets"
+            q = f"from:{whale} since_time:{SINCE_TS} -filter:retweets -filter:replies"
             tweets = search_with_pagination(q, max_pages=3)
             all_raw.extend(tweets)
             print(f"  🐳 @{whale}: {len(tweets)} 条", flush=True)
@@ -1065,9 +1117,12 @@ def main():
             save_daily_data(today_str, formatted_feed, xml_result)
             update_account_stats(formatted_feed, parsed_data)
 
-            if not (feishu_ok and wechat_ok):
-                fail_loudly(f"报告已生成并存档，但推送失败（飞书={'OK' if feishu_ok else '失败'}，微信={'OK' if wechat_ok else '失败'}）")
-            print("\n🎉 V18.1 全链路执行完毕！", flush=True)
+            if not feishu_ok and not wechat_ok:
+                fail_loudly("报告已生成并存档，但所有渠道都推送失败")
+            elif not (feishu_ok and wechat_ok):
+                # v18.2：部分渠道失败只发告警、不标红（12-23 首跑：飞书和 1 个微信号已送达，另 2 个微信 webhook 失效）
+                warn_only(f"日报已送达，但部分渠道失败（飞书={'OK' if feishu_ok else '失败'}，微信={'全部 OK' if wechat_ok else '有失败'}）")
+            print("\n🎉 V18.2 全链路执行完毕！", flush=True)
         else:
             save_daily_data(today_str, formatted_feed, "")
             update_account_stats(formatted_feed, {})   # 账号活跃度照常记录，避免 HR 误判僵尸
