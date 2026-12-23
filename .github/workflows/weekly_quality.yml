@@ -29,4 +29,5 @@ jobs:
         env:
           FEISHU_WEBHOOK_URL: ${{ secrets.FEISHU_WEBHOOK_URL }}
           FEISHU_WEBHOOK_URL_1: ${{ secrets.FEISHU_WEBHOOK_URL_1 }}
+          FEISHU_ADMIN_WEBHOOK: ${{ secrets.FEISHU_ADMIN_WEBHOOK }}   # 管理员告警 / 名单维护 / 质量周报
         run: python weekly_quality.py
