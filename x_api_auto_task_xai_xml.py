@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """
 x_api_auto_task_xai_xml.py  v17.0 (语义反重复 + type 枚举 + 硬数据校验)
-Architecture: TwitterAPI.io -> PPLX/Tavily -> xAI SDK (Reasoning) + Memory Bank
+Architecture: SocialData (x_source.py) -> PPLX/Tavily -> xAI SDK (Reasoning) + Memory Bank
 
 v17.0 变更（基于 v16 两个月 60 天回测的 7 项新改进）:
 [继承] v16 反重复护栏 / 新鲜度衰减 / 冷门兜底 / 硬数据兜底 / 中国专项 / TOP_PICKS 去重 / 记忆库扩容 / 日 diff
@@ -22,17 +22,36 @@ import time
 import math
 import base64
 import random
+import sys
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
 
 import requests
 from requests.exceptions import ConnectionError, Timeout
 
+import x_source   # v18.1: 推特数据源封装层（SocialData）
+
 # 🚨 引入官方 xAI SDK
 from xai_sdk import Client
 from xai_sdk.chat import user, system
 
 TEST_MODE = os.getenv("TEST_MODE_ENV", "false").lower() == "true"
+XAI_MODEL = os.getenv("XAI_MODEL") or "grok-4.20-0309-reasoning"   # v18: 模型名可由 Secret/Env 覆盖，换模型不用改代码
+RUN_ERRORS = []   # v18: 收集上游报错，失败时一并推送告警
+
+def fail_loudly(msg: str):
+    """v18: 失败必须"响"——推飞书告警 + 非 0 退出，让 GitHub Actions 标红并发邮件。
+    旧版所有失败都是 print + return，Actions 永远显示绿色，这正是断供一个多月没人发现的原因。"""
+    detail = "\n".join(RUN_ERRORS[-8:])
+    text = f"🚨 昨晚硅谷在聊啥 运行失败\n{msg}\n\n最近报错:\n{detail or '(无)'}"
+    print(text, flush=True)
+    for key in ["FEISHU_WEBHOOK_URL", "FEISHU_WEBHOOK_URL_1"]:   # 优先发测试群
+        url = os.getenv(key, "")
+        if url:
+            try: requests.post(url, json={"msg_type": "text", "content": {"text": text[:3000]}}, timeout=15)
+            except Exception: pass
+            break
+    sys.exit(1)
 
 # ── 环境变量配置 ──────────────────────────────
 SF_API_KEY          = os.getenv("SF_API_KEY", "")
@@ -40,7 +59,6 @@ XAI_API_KEY         = os.getenv("XAI_API_KEY", "")
 IMGBB_API_KEY       = os.getenv("IMGBB_API_KEY", "")
 
 PPLX_API_KEY        = os.getenv("PPLX_API_KEY", "")
-TWITTERAPI_IO_KEY   = os.getenv("twitterapi_io_KEY", "")
 
 TAVILY_KEYS = []
 for suffix in ["", "_2", "_3", "_4", "_5"]:
@@ -58,7 +76,6 @@ URL_SF_IMAGE   = D("aHR0cHM6Ly9hcGkuc2lsaWNvbmZsb3cuY24vdjEvaW1hZ2VzL2dlbmVyYXRp
 URL_IMGBB      = D("aHR0cHM6Ly9hcGkuaW1nYmIuY29tLzEvdXBsb2Fk")
 
 # ── 基础配置与时间窗 ──────────────────────────────
-BASE_URL = "https://api.twitterapi.io"
 NOW_UTC = datetime.now(timezone.utc)
 SINCE_24H = NOW_UTC - timedelta(days=1)
 SINCE_TS = int(SINCE_24H.timestamp())
@@ -96,7 +113,7 @@ def load_recent_themes(days: int = 7) -> list:
             for tm in re.finditer(r'<THEME[^>]*>(.*?)</THEME>', txt, re.DOTALL):
                 body = tm.group(1)
                 t_m = re.search(r'<TITLE>(.*?)</TITLE>', body, re.DOTALL)
-                n_m = re.search(r'<NARRATIVE>(.*?)</NARRATIVE>', body, re.DOTALL)
+                n_m = re.search(r'<(?:HOOK|NARRATIVE)>(.*?)</(?:HOOK|NARRATIVE)>', body, re.DOTALL)
                 if not t_m: continue
                 title = t_m.group(1).strip()
                 narr = (n_m.group(1).strip()[:40] + "...") if n_m else ""
@@ -172,6 +189,13 @@ AI_KEYWORDS = [
     "scaling", "benchmark", "frontier", "safety", "alignment"
 ]
 
+# v18.1 修复：原来用 `kw in text` 做子串匹配，"ai" 会命中 said / again / maintain，
+# 导致几乎所有推文都拿到 +80 的 AI 加分。改为按单词边界匹配。
+_AI_KW_RE = re.compile(r'(?<![a-z0-9])(' + '|'.join(re.escape(k) for k in AI_KEYWORDS) + r')(?![a-z0-9])')
+
+def is_ai_related(text_lower: str) -> bool:
+    return bool(_AI_KW_RE.search(text_lower))
+
 def unify_schema(t):
     author_obj = t.get("author", {})
     if isinstance(author_obj, str):
@@ -232,7 +256,7 @@ def score_and_filter(tweets):
         # v17 ① 身份加权 + 按推文 AI 相关性的智能衰减
         # 回测发现：v16 的一刀切衰减把 Musk 6 月直接压到 0% —— 他仍在活跃发推，
         # 只是主题偏 SpaceX/政治。改为：只有该推文本身"不含 AI 关键词"时才对已高频账号衰减
-        text_ai_relevant = any(kw in text_lower for kw in AI_KEYWORDS)
+        text_ai_relevant = is_ai_related(text_lower)
 
         if author in WHALE_ACCOUNTS:
             base_w = 200
@@ -247,7 +271,7 @@ def score_and_filter(tweets):
             score += base_w
 
         # AI 关键词加权
-        if any(kw in text_lower for kw in AI_KEYWORDS):
+        if text_ai_relevant:
             score += 80
 
         # v16 ② 冷门高产账号兜底加分
@@ -445,8 +469,8 @@ def _build_xml_prompt(combined_jsonl: str, today_str: str, macro_info: str,
                      tavily_info: str, memory_context: str,
                      recent_themes_str: str = "") -> str:
     return f"""
-你是一位顶级的 AI 行业一级市场投资分析师及新媒体主编。
-你的任务是基于提供的【一手推特数据】、外部宏观新闻及大佬历史记忆，提炼出今日硅谷的【重大叙事动态】。
+你是一位懂 AI 一级市场、也很会讲故事的科技专栏作者。
+你的任务是基于提供的【一手推特数据】、外部宏观新闻及大佬历史记忆，挑出昨晚硅谷最值得聊的 3-5 件事，用通俗、有趣、不重复的方式讲清楚。
 
 【封面图生成指令】：
 你必须为 <COVER> 标签生成一个高度定制化的 prompt 属性：
@@ -457,112 +481,71 @@ def _build_xml_prompt(combined_jsonl: str, today_str: str, macro_info: str,
    - 若标题涉及【行业并购/商业策略】：风格应为"宏大的未来感建筑或战棋推演感 (Grand architectural metaphors, strategic map)"。
 3. 提示词要求：100字左右的纯英文，包含具体的构图、材质、光影细节。
 
-【核心任务：叙事挖掘】
-不要做推文的搬运工。请像研究员一样，从推文中分析出：
-1. 哪些是正在产生的【新叙事】（从未见过的新观点、新项目或新范式）。
-2. 哪些叙事发生了【重大转向】（大佬打脸、共识瓦解或风向掉头）。
-3. 哪些是原有叙事的【深度推进】（核心瓶颈突破、关键里程碑）。
+【读者是谁】
+聪明、忙、但不刷推特的投资人/产品人。早上通勤 3 分钟读完，读完能在饭桌上跟人聊两句。
+你的角色：一个懂行、会讲故事的朋友，在给他转述"昨晚硅谷在吵什么"。不是写研报，不是写公文。
+
+【写作风格】(决定读者愿不愿意读完)
+1. 说人话：专业术语第一次出现时，顺手用半句大白话解释（如"Managed Agents——简单说就是帮你托管、半夜不会悄悄挂掉的 AI 助手"）。
+2. 禁用套话：TITLE / HOOK / TAKE 里禁止出现"范式""叙事""赋能""杠杆""底层逻辑""闭环""生态位""深度推进""行业新共识是""大佬们仍在激烈争论"。
+3. 允许有态度、有梗：每个主题最多一个类比或一句轻吐槽，但事实必须准确，不夸大、不编造。
+4. 标题像朋友圈标题，不像论文标题：✅"Mistral：你的 AI 助手凌晨三点挂了，你都不知道" ❌"生产级 Managed Agents 应对凌晨 3 点崩溃"。
+5. 短句优先，一句话只讲一件事。
+
+🚨【信息分工铁律】(本期最重要的规则，违反等于任务失败)
+每个 THEME 由 HOOK / VOICE / TAKE 三块组成，三块之间严禁出现同一条信息：
+- HOOK  = 发生了什么。用你自己的话，1-2 句，≤60 字。只讲事实，不引原话。
+- VOICE = 原话里最有味道的那一句（观点、金句、数字、吐槽），中文精译，≤70 字。不要整条翻译，不要重复 HOOK 已经说过的事实。
+- TAKE  = 推文里没有的东西：前因后果、和谁有关、跟上周/历史记忆的对比、对普通从业者或投资人意味着什么。≤120 字。严禁复述 HOOK 或 VOICE。
+- 自检：遮住 VOICE，HOOK+TAKE 不重复；遮住 HOOK，TAKE 不是在把 VOICE 再说一遍。做不到就删减，宁短勿重。
+- DEBATE（可选）：只有当今天的原始推文里【至少两个不同账号】对同一件事观点相反时才写，格式"A 认为…；B 反驳…"，必须点名。只有一方声音就不要写，严禁凭空编造"共识/分歧"。
+- WATCH（可选）：一句话、≤40 字，给投资人的具体看点（公司/赛道/指标），没有就不写。
 
 🚨【防重复铁律 A：素材来源】(违反此规则等于任务失败)
-- <TWEET> 标签里引用的推文必须且只能来自下方"X平台一手原始推文"数据，严禁引用历史记忆中的旧推文。
-- 历史记忆的唯一用途是帮你判断叙事是"新的"还是"转向"或"推进"，以及提供态度对比的背景，绝不能作为引用素材。
-- 如果今天的推文数据中没有某个话题的新内容，就不要写这个话题。宁可少写一个THEME，也不要用旧推文充数。
+- VOICE / TOP_PICKS 引用的推文必须且只能来自下方"X平台一手原始推文"，并原样带上该推文的 tweet_id；严禁引用历史记忆里的旧推文。
+- 历史记忆只用于判断"新/转向/推进"，以及在 TAKE 里做对比，绝不能作为引用素材。
 
-🚨【防重复铁律 B：7 日语义去重】(v17 升级，违反等于任务失败)
-下面是过去 7 天已用主题的【语义指纹】（TITLE — NARRATIVE 前 40 字）。今天写主题时：
-- 🎯 逐一比对：如果你想写的 THEME 与下面某个指纹在【核心论点 + 结论方向】两个维度都高度相似，判定为重复，必须换角度或直接删掉。
-- ✅ 关键词碰巧一致（比如都含 "Agent" / "Codex" / "OpenAI"）不算重复——只要核心论点或立论方向不同即可。
-- ✅ 相反：即使一个关键词都不共享，如果结论方向雷同（如都在讲"AI 让企业裁员"），也算重复。
-- 🔍 输出前请在心里做一次自检："如果读者昨天刚看过报告，今天读这条 THEME 还有新收获吗？" 没有 → 删掉。
-- 📉 第 1 主题严禁与过去 3 天的第 1 主题语义重复。
-- 📊 如果今天信号确实不足以产生 4 个新颖主题，宁可只写 3 个 THEME，也不要凑数。
-
+🚨【防重复铁律 B：7 日语义去重】
+下面是过去 7 天已用主题的【语义指纹】。若今天想写的主题与某指纹在【核心论点 + 结论方向】上高度相似，必须换角度或删掉。关键词碰巧相同不算重复；结论雷同即使措辞不同也算重复。第 1 主题严禁与过去 3 天的第 1 主题重复。
 # 近 7 日主题指纹（按日期倒序）:
 {recent_themes_str if recent_themes_str else "（无历史数据，首次运行）"}
 
-🚨【历史记忆使用规则】(v16 新增)
-- 仅当今天推文与历史记忆形成清晰的【延续 / 转向 / 反差】关系时引用；
-- 单期 6 段 NARRATIVE 中，显式提及"历史记忆"的不得超过 3 段（即 ≤50%）；
-- 严禁为了凑论证而强行拉历史。如不确定关系，不引用即可，留给推文本身说话。
+🚨【跨板块去重】
+- TOP_PICKS 里的推文，tweet_id 不得与任何 THEME 的 VOICE 相同；内容也不能是某个 THEME 已讲过的同一件事。TOP_PICKS 的定位是"没成主题、但单条很有意思"的边角料。
+- INVESTMENT_RADAR / RISK_CHINA_VIEW 不得复述 THEME 已讲的事件；如必须提及，一句话带过并写"见上文"。
 
-【输出规模要求】(必须严格遵守)
-- 必须生成 4 到 6 个 <THEME> 模块（信号充分时 6 个；不充分时宁可 3-4 个高质量）。
-- 必须挑选 6 到 10 条最具代表性的原始推文放入 <TOP_PICKS>。
-- 每个 THEME 必须引用至少 1-2 条相关推文。
-- <INVESTMENT_RADAR> 必须包含 3-5 个 <ITEM>（不再是 2 个），尽可能带具体金额 / 数字。
-- <RISK_CHINA_VIEW> 必须包含 2-3 个 <ITEM>，且 "中国 AI 评价" 类目下必须出现具体中国公司名（DeepSeek/Kimi/Qwen/智谱/字节/腾讯/百度…任意）。
+【输出规模】
+- THEME 3-5 个。信号不足宁可 3 个，严禁凑数。
+- 每个 THEME 的 VOICE 1-2 条（来自不同账号更好）。
+- TOP_PICKS 恰好 5 条。
+- INVESTMENT_RADAR 2-4 条，每条必须带具体金额/数字，一句话写完。
+- RISK_CHINA_VIEW 1-3 条，"中国 AI 评价"必须出现具体中国公司名和具体数字。
 
-🚨【THEME type 枚举约束】(v17 新增，违反等于任务失败)
-每个 <THEME> 的 type 属性只能取以下 4 个值之一（严格小写，不允许任何变体）：
-  - "new"       ：全新叙事（今日首次出现的观点/项目/范式）
-  - "shift"     ：叙事转向（大佬打脸/共识瓦解/风向掉头）
-  - "advance"   ：深度推进（既有叙事的核心突破/关键里程碑）
-  - "milestone" ：重大里程碑（改变行业分水岭的事件、如 GPT-5.5 发布、Anthropic IPO）
+【THEME type 枚举】只能取 new / shift / advance / milestone 之一（严格小写）：
+new=今日首次出现的新东西；shift=大佬改口/风向掉头；advance=老话题有了实质进展；milestone=行业分水岭事件。单期至少 1 个 advance 或 milestone。
 
-⛔ 严禁使用 "deepening" / "advancement" / "depth" / "deep" / "deepen" 等任何变体——parser 会静默降级为 shift 导致读者看到错误标签。
-📊 平衡性要求：单期 5-6 个 THEME 中，至少要有 1 个是 advance 或 milestone 类型（不能全是 new+shift，回测显示 advance/milestone 长期只占 6%，"深度推进"叙事被系统性忽略）。
-
-🚨【TOP_PICKS 去重铁律】(v16 新增)
-本节 6-10 条精选推文必须满足：
-- 至少 50% 的推文是 THEME 中"未被引用"但同样有信息密度的补充信号（如：冷门技术细节、行业八卦、监管动态、个人哲思、产品发布的边角料）；
-- 严禁与某个 THEME 的 <TWEET> 完全重复；引用同一作者时换不同语录；
-- 优先挑选那些"虽然不构成完整 THEME，但单条价值很高"的推文。
-
-【输出结构规范】(必须严格输出纯净XML)
+【输出结构】(必须输出纯净 XML，不要 markdown 代码块)
 <REPORT>
-  <COVER title="10-20字爆款标题" prompt="[基于上述原则生成的定制化英文提示词]" insight="30字核心洞察"/>
-  <PULSE>用一句话总结今日最核心的叙事流向。</PULSE>
-
+  <COVER title="10-20字标题，口语化、有悬念" prompt="[英文生图提示词]" insight="30字以内的一句大白话洞察"/>
+  <PULSE>一句话、≤50 字：如果读者今天只看一句，该看什么。像朋友发微信，不像新闻联播。</PULSE>
   <THEMES>
-    <THEME type="shift" emoji="⚔️">
-      <TITLE>主题标题（如：从算力崇拜转向数据墙突破）</TITLE>
-      <NARRATIVE>解析该叙事的演变逻辑（结合历史记忆点评其态度转变或冲突点）</NARRATIVE>
-      <TWEET account="..." role="...">【严禁纯英文】以中文为主精练原文。🚨末尾附带真实互动数据（如 ❤️ 39190 | 💬 1904）</TWEET>
-      <CONSENSUS>行业内已形成的最新共识</CONSENSUS>
-      <DIVERGENCE>目前大佬们最激烈的争论点或未解之谜</DIVERGENCE>
-    </THEME>
-
     <THEME type="new" emoji="🌱">
-      <TITLE>主题标题（如：AI原生硬件的第三条道路）</TITLE>
-      <NARRATIVE>定义新叙事的内涵及它试图解决的底层问题</NARRATIVE>
-      <TWEET account="..." role="...">...</TWEET>
-      <OUTLOOK>该叙事对未来 6-12 个月行业格局的影响</OUTLOOK>
-      <OPPORTUNITY>一级市场可能的投资机会或应用切入点</OPPORTUNITY>
-      <RISK>该新概念是否为短期泡沫或存在技术硬伤</RISK>
+      <TITLE>口语化标题</TITLE>
+      <HOOK>发生了什么（自己的话，≤60字）</HOOK>
+      <VOICE account="原推作者handle" role="身份" tweet_id="原始数据中的tweet_id">最有味道的那一句原话精译 ❤️ 点赞数</VOICE>
+      <TAKE>为什么值得关心：推文里没有的背景/对比/影响（≤120字）</TAKE>
+      <DEBATE>（可选）A 认为…；B 反驳…</DEBATE>
+      <WATCH>（可选）给投资人的一个具体看点</WATCH>
     </THEME>
-
-    <THEME type="advance" emoji="🚀">
-      <TITLE>主题标题（如：多模态模型突破 1M token 上下文）</TITLE>
-      <NARRATIVE>说明既有叙事的关键突破点：技术瓶颈如何被打破、里程碑数据</NARRATIVE>
-      <TWEET account="..." role="...">...</TWEET>
-      <CONSENSUS>此次推进已形成的行业新共识</CONSENSUS>
-      <DIVERGENCE>推进后还未解决的技术/商业争议</DIVERGENCE>
-    </THEME>
-
-    <THEME type="milestone" emoji="🏆">
-      <TITLE>主题标题（如：Anthropic 首次盈利：AI 商业化拐点）</TITLE>
-      <NARRATIVE>说明为什么这是行业分水岭事件（改变什么、影响谁）</NARRATIVE>
-      <TWEET account="..." role="...">...</TWEET>
-      <CONSENSUS>市场对该里程碑的一致解读</CONSENSUS>
-      <DIVERGENCE>是否有质疑声音或后续风险争论</DIVERGENCE>
-    </THEME>
-
-    </THEMES>
-
+  </THEMES>
   <INVESTMENT_RADAR>
-    <ITEM category="投融资快讯">...</ITEM>
-    <ITEM category="VC views">...</ITEM>
+    <ITEM category="投融资快讯">一句话，带金额</ITEM>
   </INVESTMENT_RADAR>
-
   <RISK_CHINA_VIEW>
-    <ITEM category="中国 AI 评价">...</ITEM>
-    <ITEM category="全球映射">...</ITEM>
+    <ITEM category="中国 AI 评价">一句话，带公司名和数字</ITEM>
   </RISK_CHINA_VIEW>
-
   <TOP_PICKS>
-    <TWEET account="..." role="...">流畅中文精译。🚨末尾附带真实互动数据</TWEET>
-    <TWEET account="..." role="...">...</TWEET>
-    <TWEET account="..." role="...">...</TWEET>
+    <TWEET account="..." role="..." tweet_id="...">流畅中文精译（可完整翻译，≤100字）❤️ 点赞数</TWEET>
   </TOP_PICKS>
 </REPORT>
 
@@ -589,7 +572,7 @@ def llm_call_xai(combined_jsonl: str, today_str: str, macro_info: str, tavily_in
     data = combined_jsonl[:100000] if len(combined_jsonl) > 100000 else combined_jsonl
     prompt = _build_xml_prompt(data, today_str, macro_info, tavily_info, memory_context, recent_themes_str)
 
-    model_name = "grok-4.20-0309-reasoning"
+    model_name = XAI_MODEL
     print(f"\n[xAI] Requesting {model_name} via Official SDK...", flush=True)
     client = Client(api_key=api_key)
 
@@ -609,6 +592,7 @@ def llm_call_xai(combined_jsonl: str, today_str: str, macro_info: str, tavily_in
             return result
         except Exception as e:
             print(f"⚠️ [xAI 异常] Attempt {attempt} failed: {e}", flush=True)
+            RUN_ERRORS.append(f"xAI attempt {attempt}: {type(e).__name__}: {str(e)[:300]}")
             time.sleep(2 ** attempt)
 
     print("❌ [xAI 彻底失败] 所有重试均告失败。", flush=True)
@@ -625,198 +609,182 @@ THEME_TYPE_ALIAS = {
     "pivot": "shift", "turn": "shift", "reversal": "shift",
 }
 
+def _attrs(attr_str: str) -> dict:
+    """顺序无关地解析 XML 属性（兼容中文引号），避免 account/role/tweet_id 顺序变化导致整条丢失"""
+    return {k.lower(): v.strip() for k, v in
+            re.findall(r'(\w+)\s*=\s*[\'"\u201c\u201d](.*?)[\'"\u201c\u201d](?=\s+\w+\s*=|\s*$)', attr_str.strip(), re.DOTALL)}
+
+def _tag(body: str, name: str) -> str:
+    m = re.search(rf'<{name}>(.*?)</{name}>', body, re.IGNORECASE | re.DOTALL)
+    return m.group(1).strip() if m else ""
+
+def _quotes(body: str, tag: str) -> list:
+    out = []
+    for m in re.finditer(rf'<{tag}(\s[^>]*)>(.*?)</{tag}>', body, re.IGNORECASE | re.DOTALL):
+        a = _attrs(m.group(1) or "")
+        out.append({"account": a.get("account", "").replace("@", ""), "role": a.get("role", ""),
+                    "tweet_id": a.get("tweet_id", ""), "content": m.group(2).strip()})
+    return out
+
+def _bigrams(s: str) -> set:
+    s = re.sub(r'❤️.*|💬.*|https?://\S+|[\s\W_]+', '', s or "")
+    return {s[i:i+2] for i in range(len(s) - 1)}
+
+def _overlap(a: str, b: str) -> float:
+    """a 的内容有多少比例已在 b 中出现（字符二元组覆盖率）"""
+    A = _bigrams(a)
+    return len(A & _bigrams(b)) / len(A) if A else 0.0
+
+# 禁用套话：出现在 DEBATE 里基本等于模型在编"共识/分歧"
+_BOILERPLATE = ("行业新共识", "行业已形成共识", "大佬们仍在", "市场一致解读", "最新共识")
+
 def parse_llm_xml(xml_text: str) -> dict:
-    data = {"cover": {"title": "", "prompt": "", "insight": ""}, "pulse": "", "themes": [], "investment_radar": [], "risk_china_view": [], "top_picks": []}
+    data = {"cover": {"title": "", "prompt": "", "insight": ""}, "pulse": "", "themes": [],
+            "investment_radar": [], "risk_china_view": [], "top_picks": []}
     if not xml_text: return data
 
-    cover_match = re.search(r'<COVER\s+title=[\'"""](.*?)[\'"""]\s+prompt=[\'"""](.*?)[\'"""]\s+insight=[\'"""](.*?)[\'"""]\s*/?>', xml_text, re.IGNORECASE | re.DOTALL)
-    if not cover_match:
-        cover_match = re.search(r'<COVER\s+title="(.*?)"\s+prompt="(.*?)"\s+insight="(.*?)"\s*/?>', xml_text, re.IGNORECASE | re.DOTALL)
-    if cover_match:
-        data["cover"] = {"title": cover_match.group(1).strip(), "prompt": cover_match.group(2).strip(), "insight": cover_match.group(3).strip()}
+    cm = re.search(r'<COVER(\s[^>]*?)/?>', xml_text, re.IGNORECASE | re.DOTALL)
+    if cm:
+        a = _attrs(cm.group(1))
+        data["cover"] = {"title": a.get("title", ""), "prompt": a.get("prompt", ""), "insight": a.get("insight", "")}
+    data["pulse"] = _tag(xml_text, "PULSE")
 
-    pulse_match = re.search(r'<PULSE>(.*?)</PULSE>', xml_text, re.IGNORECASE | re.DOTALL)
-    if pulse_match: data["pulse"] = pulse_match.group(1).strip()
+    for tm in re.finditer(r'<THEME(\s[^>]*)?>(.*?)</THEME>', xml_text, re.IGNORECASE | re.DOTALL):
+        a = _attrs(tm.group(1) or "")
+        body = tm.group(2)
+        raw_type = a.get("type", "shift").lower()
+        theme_type = raw_type if raw_type in ALLOWED_THEME_TYPES else THEME_TYPE_ALIAS.get(raw_type, "shift")
 
-    # v17 修复隐藏 bug：原 regex '<THEME([^>]*)>' 会误匹配 '<THEMES>'（多吞一个 S），
-    # 导致 60 天回测里第 1 个 THEME 的 type 全部丢失、默认降级 shift。加空格边界。
-    for theme_match in re.finditer(r'<THEME(\s[^>]*)?>(.*?)</THEME>', xml_text, re.IGNORECASE | re.DOTALL):
-        attrs = theme_match.group(1) or ""
-        theme_body = theme_match.group(2)
+        voices = _quotes(body, "VOICE") or _quotes(body, "TWEET")      # 兼容旧格式
+        hook = _tag(body, "HOOK") or _tag(body, "NARRATIVE")
+        take = _tag(body, "TAKE") or _tag(body, "OUTLOOK")
+        debate = _tag(body, "DEBATE")
+        watch = _tag(body, "WATCH") or _tag(body, "OPPORTUNITY")
 
-        type_m = re.search(r'type\s*=\s*[\'"""](.*?)[\'"""]', attrs, re.IGNORECASE)
-        emoji_m = re.search(r'emoji\s*=\s*[\'"""](.*?)[\'"""]', attrs, re.IGNORECASE)
-        raw_type = type_m.group(1).strip().lower() if type_m else "shift"
-        # v17 白名单校验：非法 type 优先按语义别名回落，其次归 shift
-        if raw_type in ALLOWED_THEME_TYPES:
-            theme_type = raw_type
-        elif raw_type in THEME_TYPE_ALIAS:
-            theme_type = THEME_TYPE_ALIAS[raw_type]
-            print(f"  ⚠️ [parser] THEME type '{raw_type}' 通过别名映射到 '{theme_type}'", flush=True)
-        else:
-            theme_type = "shift"
-            if raw_type: print(f"  ⚠️ [parser] THEME type '{raw_type}' 未知，降级为 shift", flush=True)
-        emoji = emoji_m.group(1).strip() if emoji_m else "🔥"
+        # ── 代码兜底去重（不完全依赖 prompt）──
+        # ① VOICE 内容已被 HOOK 讲过 >60% → 只保留 VOICE、HOOK 退化为空（标题 + 原话 + 解读已够）
+        if hook and voices and max(_overlap(v["content"], hook) for v in voices) > 0.6:
+            print(f"  ✂️ [去重] '{_tag(body,'TITLE')[:20]}' HOOK 与原话高度重复，已省略 HOOK", flush=True)
+            hook = ""
+        # ② TAKE 在复述原话/HOOK → 丢弃
+        if take and _overlap(take, hook + "".join(v["content"] for v in voices)) > 0.5:
+            print(f"  ✂️ [去重] '{_tag(body,'TITLE')[:20]}' TAKE 在复述原文，已省略", flush=True)
+            take = ""
+        # ③ DEBATE 只有一方声音或是套话 → 丢弃（防编造）
+        if debate and (len({v["account"].lower() for v in voices}) < 2 and debate.count("@") < 2
+                       or any(b in debate for b in _BOILERPLATE)):
+            debate = ""
 
-        t_tag = re.search(r'<TITLE>(.*?)</TITLE>', theme_body, re.IGNORECASE | re.DOTALL)
-        theme_title = t_tag.group(1).strip() if t_tag else ""
-
-        narrative_match = re.search(r'<NARRATIVE>(.*?)</NARRATIVE>', theme_body, re.IGNORECASE | re.DOTALL)
-        narrative = narrative_match.group(1).strip() if narrative_match else ""
-
-        tweets = []
-        for t_match in re.finditer(r'<TWEET\s+account=[\'"""](.*?)[\'"""]\s+role=[\'"""](.*?)[\'"""]>(.*?)</TWEET>', theme_body, re.IGNORECASE | re.DOTALL):
-            tweets.append({"account": t_match.group(1).strip(), "role": t_match.group(2).strip(), "content": t_match.group(3).strip()})
-
-        con_match = re.search(r'<CONSENSUS>(.*?)</CONSENSUS>', theme_body, re.IGNORECASE | re.DOTALL)
-        consensus = con_match.group(1).strip() if con_match else ""
-        div_match = re.search(r'<DIVERGENCE>(.*?)</DIVERGENCE>', theme_body, re.IGNORECASE | re.DOTALL)
-        divergence = div_match.group(1).strip() if div_match else ""
-
-        out_match = re.search(r'<OUTLOOK>(.*?)</OUTLOOK>', theme_body, re.IGNORECASE | re.DOTALL)
-        outlook = out_match.group(1).strip() if out_match else ""
-        opp_match = re.search(r'<OPPORTUNITY>(.*?)</OPPORTUNITY>', theme_body, re.IGNORECASE | re.DOTALL)
-        opportunity = opp_match.group(1).strip() if opp_match else ""
-        risk_match = re.search(r'<RISK>(.*?)</RISK>', theme_body, re.IGNORECASE | re.DOTALL)
-        risk = risk_match.group(1).strip() if risk_match else ""
-
-        data["themes"].append({
-            "type": theme_type, "emoji": emoji, "title": theme_title, "narrative": narrative, "tweets": tweets,
-            "consensus": consensus, "divergence": divergence, "outlook": outlook, "opportunity": opportunity, "risk": risk
-        })
+        data["themes"].append({"type": theme_type, "emoji": a.get("emoji", "🔥"), "title": _tag(body, "TITLE"),
+                               "hook": hook, "tweets": voices, "take": take, "debate": debate, "watch": watch,
+                               "narrative": hook})   # narrative 字段保留给 load_recent_themes 等旧逻辑
 
     def extract_items(tag_name, target_list):
-        block_match = re.search(rf'<{tag_name}>(.*?)</{tag_name}>', xml_text, re.IGNORECASE | re.DOTALL)
-        if block_match:
-            for item in re.finditer(r'<ITEM\s+category=[\'"""](.*?)[\'"""]>(.*?)</ITEM>', block_match.group(1), re.IGNORECASE | re.DOTALL):
-                target_list.append({"category": item.group(1).strip(), "content": item.group(2).strip()})
-
+        block = _tag(xml_text, tag_name)
+        for item in re.finditer(r'<ITEM(\s[^>]*)>(.*?)</ITEM>', block, re.IGNORECASE | re.DOTALL):
+            target_list.append({"category": _attrs(item.group(1)).get("category", ""), "content": item.group(2).strip()})
     extract_items("INVESTMENT_RADAR", data["investment_radar"])
     extract_items("RISK_CHINA_VIEW", data["risk_china_view"])
 
-    picks_match = re.search(r'<TOP_PICKS>(.*?)</TOP_PICKS>', xml_text, re.IGNORECASE | re.DOTALL)
-    if picks_match:
-        for t_match in re.finditer(r'<TWEET\s+account=[\'"""](.*?)[\'"""]\s+role=[\'"""](.*?)[\'"""]>(.*?)</TWEET>', picks_match.group(1), re.IGNORECASE | re.DOTALL):
-            data["top_picks"].append({"account": t_match.group(1).strip(), "role": t_match.group(2).strip(), "content": t_match.group(3).strip()})
-
+    # ④ TOP_PICKS 与 THEME 去重：同 tweet_id 或内容重叠 >50% 的直接剔除
+    used_ids = {v["tweet_id"] for th in data["themes"] for v in th["tweets"] if v["tweet_id"]}
+    theme_text = " ".join(th["title"] + th["hook"] + th["take"] + "".join(v["content"] for v in th["tweets"])
+                          for th in data["themes"])
+    for t in _quotes(_tag(xml_text, "TOP_PICKS"), "TWEET"):
+        if t["tweet_id"] and t["tweet_id"] in used_ids or _overlap(t["content"], theme_text) > 0.5:
+            print(f"  ✂️ [去重] TOP_PICKS 剔除与主题重复的 @{t['account']}", flush=True)
+            continue
+        data["top_picks"].append(t)
+    data["top_picks"] = data["top_picks"][:5]
     return data
 
 # ==============================================================================
 # 🚀 渲染与生图模块
 # ==============================================================================
-def render_feishu_card(parsed_data: dict, today_str: str):
+_TYPE_LABEL = {"new": "🆕 新鲜事", "shift": "🔄 风向变了", "advance": "📈 有进展", "milestone": "🏆 大事件"}
+
+def _feishu_post(url: str, payload: dict) -> bool:
+    """飞书 webhook 出错时 HTTP 仍返回 200，必须看 body 的 code（如 19021 签名/19024 关键词/9499 体积）"""
+    try:
+        resp = requests.post(url, json=payload, timeout=20)
+        body = {}
+        try: body = resp.json()
+        except Exception: pass
+        code = body.get("code", body.get("StatusCode", 0))
+        if resp.status_code == 200 and code in (0, None):
+            return True
+        print(f"❌ [飞书推送失败] HTTP {resp.status_code}, body={resp.text[:300]}", flush=True)
+    except Exception as e:
+        print(f"❌ [飞书网络异常] {e}", flush=True)
+    return False
+
+def render_feishu_card(parsed_data: dict, today_str: str) -> bool:
     webhooks = get_feishu_webhooks()
-    if not webhooks or not parsed_data.get("pulse"): return
-    elements = []
-    elements.append({"tag": "markdown", "content": f"**▌ ⚡️ 今日看板 (The Pulse)**\n<font color='grey'>{parsed_data['pulse']}</font>"})
-    elements.append({"tag": "hr"})
+    if not webhooks: return True
+    if not parsed_data.get("pulse") and not parsed_data.get("themes"):
+        print("❌ [飞书] 报告解析为空，未推送", flush=True)
+        return False
+    el = [{"tag": "markdown", "content": f"**☕ 一句话版本**\n{parsed_data['pulse']}"}, {"tag": "hr"}]
 
-    if parsed_data["themes"]:
-        elements.append({"tag": "markdown", "content": "**▌ 🧠 深度叙事追踪**"})
-        for idx, theme in enumerate(parsed_data["themes"]):
-            theme_md = f"**{theme['emoji']} {theme['title']}**\n"
-            # v17：4 种 type 各自的中文标签
-            _TYPE_LABEL = {
-                "new": "🔭 新叙事观察",
-                "shift": "💡 叙事转向",
-                "advance": "🚀 深度推进",
-                "milestone": "🏆 重大里程碑",
-            }
-            prefix = _TYPE_LABEL.get(theme.get("type", "shift"), "💡 叙事转向")
-            # v16.1 视觉升级 ①：标签标红加粗，narrative 内容斜体
-            theme_md += f"<font color='red'>**{prefix}：**</font><font color='grey'>*{theme['narrative']}*</font>\n"
-            for t in theme["tweets"]:
-                # v16.1 视觉升级 ②：推文正文加粗，弃用 grey 让飞书用默认色（深色更清晰）
-                theme_md += f"🗣️ **@{t['account']} | {t['role']}**\n**\u201c{t['content']}\u201d**\n"
-            if theme.get("type") == "new":
-                if theme.get("outlook"): theme_md += f"<font color='blue'>**🔮 解读与展望：**</font> {theme['outlook']}\n"
-                if theme.get("opportunity"): theme_md += f"<font color='green'>**🎯 潜在机会：**</font> {theme['opportunity']}\n"
-                if theme.get("risk"): theme_md += f"<font color='red'>**⚠️ 潜在风险：**</font> {theme['risk']}\n"
-            else:
-                if theme.get("consensus"): theme_md += f"<font color='red'>**🔥 核心共识：**</font> {theme['consensus']}\n"
-                if theme.get("divergence"): theme_md += f"<font color='red'>**⚔️ 最大分歧：**</font> {theme['divergence']}\n"
-            elements.append({"tag": "markdown", "content": theme_md.strip()})
-            if idx < len(parsed_data["themes"]) - 1: elements.append({"tag": "hr"})
-        elements.append({"tag": "hr"})
+    for idx, th in enumerate(parsed_data["themes"]):
+        md = f"**{th['emoji']} {th['title']}**  <font color='grey'>{_TYPE_LABEL.get(th['type'], '')}</font>\n"
+        if th.get("hook"): md += f"{th['hook']}\n"
+        for t in th["tweets"]:
+            md += f"\n> **@{t['account']}**（{t['role']}）：{t['content']}\n"
+        if th.get("take"): md += f"\n<font color='blue'>**💡 怎么看：**</font>{th['take']}\n"
+        if th.get("debate"): md += f"<font color='orange'>**🥊 有人不同意：**</font>{th['debate']}\n"
+        if th.get("watch"): md += f"<font color='green'>**👀 投资看点：**</font>{th['watch']}\n"
+        el.append({"tag": "markdown", "content": md.strip()})
+        el.append({"tag": "hr"})
 
-    def add_list_section(title, icon, items):
+    def add_list(title, items):
         if not items: return
-        content = f"**▌ {icon} {title}**\n\n"
-        for item in items:
-            content += f"👉 **{item['category']}**：<font color='grey'>{item['content']}</font>\n"
-        elements.append({"tag": "markdown", "content": content.strip()})
-        elements.append({"tag": "hr"})
-
-    add_list_section("资本与估值雷达", "💰", parsed_data["investment_radar"])
-    add_list_section("风险与中国视角", "📊", parsed_data["risk_china_view"])
+        el.append({"tag": "markdown", "content": f"**{title}**\n" + "\n".join(
+            f"· **{i['category']}**：{i['content']}" for i in items)})
+        el.append({"tag": "hr"})
+    add_list("💰 钱往哪儿流", parsed_data["investment_radar"])
+    add_list("🌏 中国视角", parsed_data["risk_china_view"])
 
     if parsed_data["top_picks"]:
-        picks_md = "**▌ 📣 今日精选推文 (Top 5 Picks)**\n"
-        for t in parsed_data["top_picks"]:
-            # v16.1 视觉升级 ③：TOP_PICKS 推文与 THEME 内保持一致
-            picks_md += f"\n🗣️ **@{t['account']} | {t['role']}**\n**\u201c{t['content']}\u201d**\n"
-        elements.append({"tag": "markdown", "content": picks_md.strip()})
+        el.append({"tag": "markdown", "content": "**📣 彩蛋：还有这些有意思的**\n" + "\n".join(
+            f"\n**@{t['account']}**（{t['role']}）：{t['content']}" for t in parsed_data["top_picks"])})
 
-    card_payload = {
-        "msg_type": "interactive",
-        "card": {
-            "config": {"wide_screen_mode": True, "enable_forward": True},
-            "header": {"title": {"content": f"昨晚硅谷在聊啥 | {today_str}", "tag": "plain_text"}, "template": "blue"},
-            "elements": elements + [{"tag": "note", "elements": [{"tag": "plain_text", "content": "Powered by TwitterAPI.io + xAI + Memory | v15.0"}]}]
-        }
-    }
+    payload = {"msg_type": "interactive", "card": {
+        "config": {"wide_screen_mode": True, "enable_forward": True},
+        "header": {"title": {"content": f"昨晚硅谷在聊啥 | {today_str}", "tag": "plain_text"}, "template": "blue"},
+        "elements": el + [{"tag": "note", "elements": [{"tag": "plain_text", "content": "Powered by SocialData + xAI | v18.1"}]}]}}
+    ok = True
     for url in webhooks:
-        try:
-            resp = requests.post(url, json=card_payload, timeout=20)
-            if resp.status_code != 200:
-                print(f"⚠️ [飞书 Webhook 报错] 状态码: {resp.status_code}, 返回: {resp.text}", flush=True)
-        except Exception as e:
-            print(f"⚠️ [飞书网络异常] 推送断开: {e}", flush=True)
+        ok = _feishu_post(url, payload) and ok
+    return ok
 
 def render_wechat_html(parsed_data: dict, cover_url: str = "") -> str:
-    html_lines = []
-    if cover_url: html_lines.append(f'<p style="text-align:center;margin:0 0 16px 0;"><img src="{cover_url}" style="max-width:100%;border-radius:8px;" /></p>')
-    def make_h3(title): return f'<h3 style="margin:24px 0 12px 0;font-size:18px;border-left:4px solid #4A90E2;padding-left:10px;color:#2c3e50;font-weight:bold;">{title}</h3>'
-    def make_quote(content): return f'<div style="background:#f8f9fa;border-left:4px solid #8c98a4;padding:10px 14px;color:#555;font-size:15px;border-radius:0 4px 4px 0;margin:6px 0 10px 0;line-height:1.6;">{content}</div>'
+    h = []
+    if cover_url: h.append(f'<p style="text-align:center;margin:0 0 16px 0;"><img src="{cover_url}" style="max-width:100%;border-radius:8px;" /></p>')
+    def h3(t): return f'<h3 style="margin:28px 0 12px 0;font-size:18px;border-left:4px solid #4A90E2;padding-left:10px;color:#2c3e50;">{t}</h3>'
+    def quote(acc, role, c): return (f'<div style="background:#f8f9fa;border-left:3px solid #8c98a4;padding:8px 12px;margin:8px 0;'
+                                     f'font-size:15px;line-height:1.7;color:#444;"><b>@{acc}</b><span style="color:#94a3b8;">（{role}）</span>：{c}</div>')
+    def para(label, color, c): return (f'<p style="margin:8px 0;font-size:15px;line-height:1.75;color:#333;">'
+                                       f'<strong style="color:{color};">{label}</strong>{c}</p>')
 
-    html_lines.append(make_h3("⚡️ 今日看板 (The Pulse)"))
-    html_lines.append(make_quote(parsed_data.get('pulse', '')))
+    h.append(f'<p style="background:#fffbea;padding:12px 14px;border-radius:6px;font-size:16px;line-height:1.7;margin:0 0 8px 0;">☕ <b>一句话版本：</b>{parsed_data.get("pulse","")}</p>')
+    for i, th in enumerate(parsed_data["themes"]):
+        h.append(h3(f'{th["emoji"]} {th["title"]}'))
+        h.append(f'<p style="margin:0 0 6px 0;font-size:12px;color:#94a3b8;">{_TYPE_LABEL.get(th["type"], "")}</p>')
+        if th.get("hook"): h.append(f'<p style="margin:6px 0;font-size:16px;line-height:1.75;color:#1e293b;">{th["hook"]}</p>')
+        for t in th["tweets"]: h.append(quote(t["account"], t["role"], t["content"]))
+        if th.get("take"): h.append(para("💡 怎么看：", "#2563eb", th["take"]))
+        if th.get("debate"): h.append(para("🥊 有人不同意：", "#ea580c", th["debate"]))
+        if th.get("watch"): h.append(para("👀 投资看点：", "#16a34a", th["watch"]))
 
-    if parsed_data["themes"]:
-        html_lines.append(make_h3("🧠 深度叙事追踪"))
-        for idx, theme in enumerate(parsed_data["themes"]):
-            if idx > 0: html_lines.append('<hr style="border:none;border-top:1px solid #cbd5e1;margin:32px 0 24px 0;"/>')
-            html_lines.append(f'<p style="font-weight:bold;font-size:16px;color:#1e293b;margin:16px 0 8px 0;">{theme["emoji"]} {theme["title"]}</p>')
-
-            if theme.get("type") == "new": html_lines.append(f'<div style="background:#f4f8fb; padding:10px 12px; border-radius:6px; margin:0 0 8px 0; font-size:14px; color:#2c3e50;"><strong>🔭 新叙事观察：</strong>{theme["narrative"]}</div>')
-            else: html_lines.append(f'<div style="background:#f4f8fb; padding:10px 12px; border-radius:6px; margin:0 0 8px 0; font-size:14px; color:#2c3e50;"><strong>💡 叙事转向：</strong>{theme["narrative"]}</div>')
-
-            for t in theme["tweets"]:
-                html_lines.append(f'<p style="margin:8px 0 2px 0;font-size:14px;font-weight:bold;color:#2c3e50;">🗣️ @{t["account"]} <span style="color:#94a3b8;font-weight:normal;">| {t["role"]}</span></p>')
-                html_lines.append(make_quote(f'\u201c{t["content"]}\u201d'))
-
-            if theme.get("type") == "new":
-                if theme.get("outlook"): html_lines.append(f'<p style="margin:6px 0; font-size:15px; line-height:1.6; background:#eef2ff; padding: 8px 12px; border-radius: 4px;"><strong style="color:#4f46e5;">🔮 解读与展望：</strong>{theme["outlook"]}</p>')
-                if theme.get("opportunity"): html_lines.append(f'<p style="margin:6px 0; font-size:15px; line-height:1.6; background:#f0fdf4; padding: 8px 12px; border-radius: 4px;"><strong style="color:#16a34a;">🎯 潜在机会：</strong>{theme["opportunity"]}</p>')
-                if theme.get("risk"): html_lines.append(f'<p style="margin:6px 0; font-size:15px; line-height:1.6; background:#fef2f2; padding: 8px 12px; border-radius: 4px;"><strong style="color:#dc2626;">⚠️ 潜在风险：</strong>{theme["risk"]}</p>')
-            else:
-                if theme.get("consensus"): html_lines.append(f'<p style="margin:6px 0; font-size:15px; line-height:1.6; background:#fff5f5; padding: 8px 12px; border-radius: 4px;"><strong style="color:#d35400;">🔥 核心共识：</strong>{theme["consensus"]}</p>')
-                if theme.get("divergence"): html_lines.append(f'<p style="margin:6px 0; font-size:15px; line-height:1.6; background:#fff5f5; padding: 8px 12px; border-radius: 4px;"><strong style="color:#d35400;">⚔️ 最大分歧：</strong>{theme["divergence"]}</p>')
-
-    def make_list_section(title, items):
-        if not items: return
-        html_lines.append(make_h3(title))
-        for item in items: html_lines.append(f'<p style="margin:10px 0;font-size:15px;line-height:1.6;">👉 <strong style="color:#2c3e50;">{item["category"]}：</strong><span style="color:#333;">{item["content"]}</span></p>')
-
-    make_list_section("💰 资本与估值雷达", parsed_data["investment_radar"])
-    make_list_section("📊 风险与中国视角", parsed_data["risk_china_view"])
-
+    for title, items in (("💰 钱往哪儿流", parsed_data["investment_radar"]), ("🌏 中国视角", parsed_data["risk_china_view"])):
+        if not items: continue
+        h.append(h3(title))
+        for it in items: h.append(para(f'· {it["category"]}：', "#2c3e50", it["content"]))
     if parsed_data["top_picks"]:
-        html_lines.append(make_h3("📣 今日精选推文 (Top 5 Picks)"))
-        for t in parsed_data["top_picks"]:
-             html_lines.append(f'<p style="margin:12px 0 4px 0;font-size:14px;font-weight:bold;color:#2c3e50;">🗣️ @{t["account"]} <span style="color:#94a3b8;font-weight:normal;">| {t["role"]}</span></p>')
-             html_lines.append(make_quote(f'\u201c{t["content"]}\u201d'))
-    return "".join(html_lines)
+        h.append(h3("📣 彩蛋：还有这些有意思的"))
+        for t in parsed_data["top_picks"]: h.append(quote(t["account"], t["role"], t["content"]))
+    return "".join(h)
 
 def generate_cover_image(prompt):
     if not SF_API_KEY or not prompt:
@@ -845,9 +813,10 @@ def upload_to_imgbb_via_url(sf_url):
         print(f"  ⚠️ [ImgBB 异常] 上传断开: {e}", flush=True)
     return sf_url
 
-def push_to_wechat(html_content, title, cover_url=""):
+def push_to_wechat(html_content, title, cover_url="") -> bool:
     webhooks = get_wechat_webhooks()
-    if not webhooks: return
+    if not webhooks: return True
+    ok = True
     payload = {"title": title, "author": "Prinski", "html_content": html_content, "cover_jpg": cover_url}
     for url in webhooks:
         try:
@@ -856,8 +825,11 @@ def push_to_wechat(html_content, title, cover_url=""):
                 print(f"  ✅ [微信推送成功] Sent to {url.split('//')[-1][:15]}...", flush=True)
             else:
                 print(f"  ⚠️ [微信 Webhook 报错] 状态码 {resp.status_code}, 详情: {resp.text}", flush=True)
+                RUN_ERRORS.append(f"WeChat HTTP {resp.status_code}: {resp.text[:200]}"); ok = False
         except Exception as e:
             print(f"  ⚠️ [微信推送异常] 网络断开: {e}", flush=True)
+            RUN_ERRORS.append(f"WeChat 异常: {e}"); ok = False
+    return ok
 
 def save_daily_data(today_str: str, post_objects: list, report_text: str):
     data_dir = Path(f"data/{today_str}")
@@ -939,76 +911,29 @@ def update_account_stats(final_feed: list, parsed_data: dict):
     stats_file.write_text(json.dumps(stats, ensure_ascii=False, indent=2), encoding="utf-8")
 
 # ==============================================================================
-# 🔄 带翻页的 Twitter 搜索
+# 🔄 推特搜索（v18.1：数据源走 x_source 封装层，当前供应商 SocialData）
 # ==============================================================================
-def search_with_pagination(query: str, query_type: str = "Latest", max_pages: int = 2) -> list:
-    """调用 TwitterAPI.io advanced_search，支持翻页（最多 max_pages 页）"""
-    all_tweets = []
-    cursor = None
-
-    for page in range(max_pages):
-        params = {"query": query, "queryType": query_type}
-        if cursor:
-            params["cursor"] = cursor
-
-        try:
-            resp = requests.get(
-                f"{BASE_URL}/twitter/tweet/advanced_search",
-                headers={"X-API-Key": TWITTERAPI_IO_KEY},
-                params=params,
-                timeout=25
-            )
-            if resp.status_code == 200:
-                data = resp.json()
-                # 🔍 诊断：打印 API 返回的顶层 key 和前 200 字符（仅首页首批）
-                if page == 0 and not all_tweets:
-                    print(f"  🔍 [API诊断] keys={list(data.keys())}, raw={str(data)[:300]}", flush=True)
-                tweets = data.get("tweets", [])
-                if not tweets:
-                    break
-
-                valid_c, old_c = 0, 0
-                for t in tweets:
-                    ct = unify_schema(t)
-                    if ct["created_ts"] >= SINCE_TS:
-                        all_tweets.append(ct)
-                        valid_c += 1
-                    else:
-                        old_c += 1
-
-                if valid_c == 0 and old_c > 0:
-                    # 已经翻到 24 小时前的推文了，没必要继续翻页
-                    break
-
-                # 检查是否有下一页
-                next_cursor = data.get("next_cursor", data.get("cursor", ""))
-                if not next_cursor or next_cursor == cursor:
-                    break
-                cursor = next_cursor
-
-                if page < max_pages - 1:
-                    time.sleep(1)
-            else:
-                print(f"❌ [TwitterAPI 报错] HTTP {resp.status_code}: {resp.text}", flush=True)
-                break
-        except Exception as e:
-            print(f"⚠️ [TwitterAPI 网络异常] 抓取断开: {e}", flush=True)
-            break
-
-    return all_tweets
+def search_with_pagination(query: str, max_pages: int = 3) -> list:
+    """搜索 + 翻页；时间窗口已写在 query 的 since_time 里，这里再做一次本地兜底过滤。
+    余额不足 / Key 无效会抛 x_source.SourceFatal，由 main() 统一告警。"""
+    out = []
+    for raw in x_source.search(query, max_pages=max_pages):
+        ct = unify_schema(raw)
+        if ct["created_ts"] >= SINCE_TS:
+            out.append(ct)
+    return out
 
 # ==============================================================================
 # 🚀 MAIN 入口
 # ==============================================================================
 def main():
     print("=" * 60, flush=True)
-    print(f"昨晚硅谷在聊啥 v15.0 (精简名单 + 对数打分 + 翻页版)", flush=True)
+    print(f"昨晚硅谷在聊啥 v18.1 (SocialData 数据源 + 失败告警 + 去重) | model={XAI_MODEL}", flush=True)
     print(f"Whales: {len(WHALE_ACCOUNTS)} | Experts: {len(EXPERT_ACCOUNTS)} | Total: {len(TARGET_SET)}", flush=True)
     print("=" * 60, flush=True)
 
-    if not TWITTERAPI_IO_KEY or not TARGET_SET:
-        print("❌ 错误: 未配置 API KEY 或本地 txt 名单为空", flush=True)
-        return
+    if not x_source.API_KEY or not TARGET_SET:
+        fail_loudly("未配置 SOCIALDATA_API_KEY 或 whales/experts 名单为空")
 
     today_str, _ = get_dates()
 
@@ -1019,31 +944,37 @@ def main():
     all_raw = []
     acc_list = list(TARGET_SET)
 
-    # Whale 单独抓（翻2页，确保不漏）
     print(f"  🔍 [诊断] SINCE_DATE_STR={SINCE_DATE_STR}, SINCE_TS={SINCE_TS}", flush=True)
-    for whale in WHALE_ACCOUNTS:
-        q = f"from:{whale} since_time:{SINCE_TS} -filter:retweets"
-        print(f"  🔍 [Query] {q}", flush=True)
-        tweets = search_with_pagination(q, "Latest", max_pages=2)
-        all_raw.extend(tweets)
-        if tweets:
+    try:
+        # Whale 单独抓：最多 3 页（约 60 条），覆盖马斯克这类高产账号
+        for whale in WHALE_ACCOUNTS:
+            q = f"from:{whale} since_time:{SINCE_TS} -filter:retweets"
+            tweets = search_with_pagination(q, max_pages=3)
+            all_raw.extend(tweets)
             print(f"  🐳 @{whale}: {len(tweets)} 条", flush=True)
-        else:
-            print(f"  🐳 @{whale}: 0 条", flush=True)
-        time.sleep(0.5)
 
-    # Expert 按批次抓（每批10人，翻1页）
-    for i in range(0, len(EXPERT_ACCOUNTS), 10):
-        chunk = EXPERT_ACCOUNTS[i:i+10]
-        q = "(" + " OR ".join([f"from:{a}" for a in chunk]) + f") since_time:{SINCE_TS} -filter:retweets"
-        tweets = search_with_pagination(q, "Latest", max_pages=1)
-        all_raw.extend(tweets)
-        print(f"  📡 批次 {i//10+1}: {len(tweets)} 条 ({', '.join(chunk[:3])}...)", flush=True)
-        time.sleep(1.5)
+        # Expert 按批次抓（每批 10 人）。v18.1 修复：原来只取 1 页（20 条），
+        # 发帖多的人会把同批其他人挤掉；现在翻到底，最多 6 页。
+        for i in range(0, len(EXPERT_ACCOUNTS), 10):
+            chunk = EXPERT_ACCOUNTS[i:i+10]
+            q = "(" + " OR ".join([f"from:{a}" for a in chunk]) + f") since_time:{SINCE_TS} -filter:retweets"
+            tweets = search_with_pagination(q, max_pages=6)
+            all_raw.extend(tweets)
+            authors = len({t["author"] for t in tweets})
+            print(f"  📡 批次 {i//10+1}: {len(tweets)} 条 / {authors} 人 ({', '.join(chunk[:3])}...)", flush=True)
+    except x_source.SourceFatal as e:
+        RUN_ERRORS.append(str(e))
+        fail_loudly(f"推特数据源不可用：{e}")
+    RUN_ERRORS.extend(x_source.ERRORS)
 
     if not all_raw:
-        print("❌ [终极警告] 本次运行未能获取任何有效数据！程序终止。", flush=True)
-        return
+        fail_loudly("SocialData 未抓到任何推文（常见原因：余额不足 402 / Key 失效 / 查询语法变化）")
+
+    # v18.1: 原始数据落盘，后续步骤失败也能重跑，不必重新付费抓取
+    raw_dir = Path(f"data/{today_str}")
+    raw_dir.mkdir(parents=True, exist_ok=True)
+    (raw_dir / "raw_tweets.jsonl").write_text(
+        "\n".join(json.dumps(t, ensure_ascii=False) for t in all_raw), encoding="utf-8")
 
     print(f"\n📊 原始抓取总计: {len(all_raw)} 条推文", flush=True)
     top_feed = score_and_filter(all_raw)
@@ -1056,17 +987,14 @@ def main():
     print(f"\n[深挖] 正在为 Top 5 高分话题抓取神回复...", flush=True)
     for t in tier_1[:5]:
         try:
-            resp3 = requests.get(f"{BASE_URL}/twitter/tweet/replies", headers={"X-API-Key": TWITTERAPI_IO_KEY}, params={"tweetId": t["id"]}, timeout=15)
-            if resp3.status_code == 200:
-                d3 = resp3.json()
-                if d3 and d3.get("tweets"):
-                    replies = sorted([unify_schema(r) for r in d3["tweets"]], key=lambda x: x["likes"], reverse=True)
-                    t["deep_replies"] = replies[:3]
-            else:
-                print(f"❌ [TwitterAPI 报错] 评论钻取 HTTP {resp3.status_code}: {resp3.text}", flush=True)
-        except Exception as e:
-            print(f"⚠️ [TwitterAPI 网络异常] 评论抓取断开: {e}", flush=True)
-        time.sleep(1)
+            replies = sorted([unify_schema(r) for r in x_source.comments(t["id"], limit=20)],
+                             key=lambda x: x["likes"], reverse=True)
+            t["deep_replies"] = replies[:3]
+        except x_source.SourceFatal as e:
+            RUN_ERRORS.append(f"抓回复时数据源报错（不影响出刊）：{e}")
+            break
+    u = x_source.usage()
+    print(f"\n💳 [SocialData] 本次计费 {u['items']} 条，约 ${u['usd']}（上限 {u['budget']} 条）", flush=True)
 
     formatted_feed = []
     for t in tier_1:
@@ -1122,19 +1050,28 @@ def main():
             else:
                 print("\n⚠️ [渲染警报] 未能从 Grok 报告中解析出生图 prompt 属性！", flush=True)
 
-            render_feishu_card(parsed_data, today_str)
+            if not parsed_data["themes"]:
+                save_daily_data(today_str, formatted_feed, xml_result)
+                fail_loudly("Grok 有返回，但解析不出任何 THEME（输出格式漂移），原文已存档到 data/")
+            feishu_ok = render_feishu_card(parsed_data, today_str)
 
             wechat_hooks = get_wechat_webhooks()
             if wechat_hooks:
                 html_content = render_wechat_html(parsed_data, cover_url)
-                push_to_wechat(html_content, title=f"{parsed_data['cover']['title'] or '今日核心动态'} | 昨晚硅谷在聊啥", cover_url=cover_url)
+                wechat_ok = push_to_wechat(html_content, title=f"{parsed_data['cover']['title'] or '今日核心动态'} | 昨晚硅谷在聊啥", cover_url=cover_url)
+            else:
+                wechat_ok = True
 
             save_daily_data(today_str, formatted_feed, xml_result)
             update_account_stats(formatted_feed, parsed_data)
 
-            print("\n🎉 V15.0 全链路执行完毕！", flush=True)
+            if not (feishu_ok and wechat_ok):
+                fail_loudly(f"报告已生成并存档，但推送失败（飞书={'OK' if feishu_ok else '失败'}，微信={'OK' if wechat_ok else '失败'}）")
+            print("\n🎉 V18.1 全链路执行完毕！", flush=True)
         else:
-            print("❌ [终极警告] LLM 处理失败，无报告输出！", flush=True)
+            save_daily_data(today_str, formatted_feed, "")
+            update_account_stats(formatted_feed, {})   # 账号活跃度照常记录，避免 HR 误判僵尸
+            fail_loudly(f"Grok({XAI_MODEL}) 3 次重试均失败（常见原因：余额不足 / 模型下线 / xai-sdk 升级不兼容）")
 
 if __name__ == "__main__":
     main()
