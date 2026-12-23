@@ -1,0 +1,43 @@
+<REPORT>
+  <COVER title="Neuralese 碾压思维链，对齐圈要变天？" prompt="Minimalist data visualization of neural networks where traditional chain-of-thought pathways appear as fragile fading linear circuits in soft gray, being overtaken by dense clusters of luminous neural nodes pulsing with mysterious neuralese patterns in vibrant teal and electric cyan. Abstract waveforms and symbolic tokens flow through synaptic connections like hidden language, set against a deep charcoal background with subtle grid lines suggesting model architecture. Cinematic volumetric lighting with sharp highlights on active nodes and soft glows on data streams, ultra-clean geometric composition, high contrast, vector precision mixed with organic neural textures, 8K resolution, shot on Arri Alexa with anamorphic lens flares." insight="AI 思考正从可解释变成黑箱，但威力大增。" />
+  <PULSE>Neuralese 把思维链干翻了，对齐安全研究者估计今晚睡不着。</PULSE>
+  <THEMES>
+    <THEME type="advance" emoji="🧠">
+      <TITLE>Neuralese 完胜思维链，对齐研究员要头大了</TITLE>
+      <HOOK>swyx 指出模型内部的神经语在推理能力上远超传统 chain-of-thought。</HOOK>
+      <VOICE account="swyx" role="AI 独立开发者" tweet_id="2135582415393566933">糟糕，神经语比思维链强大得多。这在意料之中，但对齐研究者不会喜欢接下来发生的事。❤️ 29</VOICE>
+      <TAKE>过去几个月大家还在优化可见的思维链提示，现在模型已转向更高效却难以解读的内部表达。这对从业者意味着调试和信任 AI 输出会更难，对投资人则是可解释性工具和对齐创业公司可能迎来新需求。上周还在聊 Agent 规模扩大 1000 倍后的崩溃问题，现在内部语言又给安全加了一层不确定性。</TAKE>
+    </THEME>
+    <THEME type="new" emoji="🎁">
+      <TITLE>Elon 喊你圣诞把 Grok Bot 当礼物，它已能顶 5 个人</TITLE>
+      <HOOK>Elon Musk 呼吁把 Grok Bot 作为礼物送给亲友和家人。</HOOK>
+      <VOICE account="elonmusk" role="xAI 创始人" tweet_id="2135516928831574522">把 Grok Bot 当礼物送给你的朋友和家人，他们会爱上它的！❤️ 5091</VOICE>
+      <TAKE>用户反馈显示有人已用它一人顶 5 个虚拟员工，完成出版、翻译、设计全流程。跟上个月还在说 SaaS 创始人得重塑老公司相比，这波直接把个人生产力拉到小团队水平。普通产品人可以立刻试用，看看能否把重复工作外包；投资人则要注意 xAI 如何把 Bot 变成日常工作基础设施，而非玩具。</TAKE>
+    </THEME>
+    <THEME type="advance" emoji="💻">
+      <TITLE>Coding Agent 直接用 C++ 给你整出 demoscene</TITLE>
+      <HOOK>Simon Willison 展示 coding agent 新能力：让它用 C++ 构建 demoscene 可执行文件。</HOOK>
+      <VOICE account="simonw" role="知名开发者" tweet_id="2135502388794732795">或者你可以告诉它用 C++ 构建一个 demoscene 可执行文件。❤️ 13</VOICE>
+      <TAKE>上周还在聊 Claude Opus 5.5 能做有趣视频游戏，现在已下沉到低级系统编程。这意味着开发者能把更底层任务交给 AI，速度远超人类。普通工程师该把精力转向架构设计而非手写 boilerplate；对投资人而言，代码生成工具的护城河继续缩小，真正稀缺的是能验证 AI 输出安全性的基础设施。</TAKE>
+    </THEME>
+    <THEME type="milestone" emoji="🤖">
+      <TITLE>开源 Agent 平台被百万美元收购，行业开始整合</TITLE>
+      <HOOK>micro1 以超 1 亿美元收购开源 AI 智能体平台 OpenHands，Earendil 同期拿到 2500 万种子轮。</HOOK>
+      <VOICE account="swyx" role="AI 独立开发者" tweet_id="2135500630341177465">bots + projects + engines</VOICE>
+      <TAKE>这是开源 Agent 工具从玩具走向生产级的明确信号。micro1 本身做训练数据，收购后能直接把平台用于高质量合成数据闭环。投资人该重点看哪些实验室在快速把 Agent 基础设施商品化，因为下个月数据饥饿问题会更突出，拥有可靠 Agent 流水线的公司会占优。</TAKE>
+      <WATCH>关注 OpenHands 整合后训练数据成本能否下降 30% 以上</WATCH>
+    </THEME>
+  </THEMES>
+  <INVESTMENT_RADAR>
+    <ITEM company="micro1" business="为 AI 实验室提供训练数据" deal="收购 OpenHands，超 1 亿美元（含留任激励）" valuation="未披露">押注开源 Agent 平台与数据闭环，见上文 Agent 整合主线。</ITEM>
+    <ITEM company="Earendil" business="开源 AI 智能体本地协作工具" deal="种子轮 2500 万美元，USV、Accel 领投" valuation="未披露">本地运行 Agent 降低云依赖，和神经语高效推理趋势匹配。</ITEM>
+    <ITEM company="Desert Ant Labs" business="手机笔记本小型 AI 模型" deal="新一轮约 2250 万美元，Plural 领投" valuation="未披露">推动边缘侧部署，缓解数据中心电力瓶颈。</ITEM>
+  </INVESTMENT_RADAR>
+  <RISK_CHINA_VIEW>
+    <ITEM category="中国 AI 评价">DeepSeek V4.1 Flash 官方 API 单任务耗时 17.2 分钟、成本 0.97 美元，总参数 5520 亿。</ITEM>
+  </RISK_CHINA_VIEW>
+  <TOP_PICKS>
+    <TWEET account="elonmusk" role="xAI 创始人" tweet_id="2135451845967634938">Neuralink Blindsight 已准备好首次人体植入，只等 FDA 批准。它能帮完全失明的人恢复视力，已在猴子身上验证 5 年。❤️ 56207</TWEET>
+    <TWEET account="swyx" role="AI 独立开发者" tweet_id="2135356106017054939">去读读那个模型卡。❤️ 5</TWEET>
+  </TOP_PICKS>
+</REPORT>
