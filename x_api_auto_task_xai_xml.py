@@ -428,6 +428,8 @@ def save_memory(memory_data):
         json.dump(memory_data, f, ensure_ascii=False, indent=2)
 
 def update_character_memory(parsed_data, today_str):
+    if TEST_MODE:
+        print("🧪 [测试模式] 跳过记忆库更新", flush=True); return
     memory = load_memory()
     count = 0
     for theme in parsed_data.get('themes', []):
@@ -535,7 +537,7 @@ def _build_xml_prompt(combined_jsonl: str, today_str: str, macro_info: str,
 【输出规模】
 - THEME 3-5 个。信号不足宁可 3 个，严禁凑数。
 - 每个 THEME 的 VOICE 1-2 条（来自不同账号更好）。
-- TOP_PICKS 恰好 5 条。
+- TOP_PICKS 最多 5 条：必须与 AI 相关；不要选只有链接、表情或"@某人 一句话"的回复；同一作者最多 1 条。宁可少选。
 - INVESTMENT_RADAR 2-4 条，只选与 AI 相关的交易，优先选和今天 THEME 或近期热点相关的；每条按下方格式写全，素材里没有的信息（如估值）写"未披露"，严禁编造业务或估值。
 - RISK_CHINA_VIEW 1-3 条，"中国 AI 评价"必须出现具体中国公司名和具体数字。
 
@@ -715,6 +717,11 @@ def parse_llm_xml(xml_text: str) -> dict:
         if t["tweet_id"] and t["tweet_id"] in used_ids or _overlap(t["content"], theme_text) > 0.5:
             print(f"  ✂️ [去重] TOP_PICKS 剔除与主题重复的 @{t['account']}", flush=True)
             continue
+        # v18.2：代码兜底——同一作者只留 1 条；去掉链接 / 表情占主体、或以 @ 开头的短回复
+        body = re.sub(r'https?://\S+|❤️.*|@\w+', '', t["content"]).strip()
+        if any(p["account"].lower() == t["account"].lower() for p in data["top_picks"]) or len(body) < 12 or t["content"].lstrip().startswith("@"):
+            print(f"  ✂️ [去重] TOP_PICKS 剔除低信息量或同作者重复 @{t['account']}", flush=True)
+            continue
         data["top_picks"].append(t)
     data["top_picks"] = data["top_picks"][:5]
     return data
@@ -791,7 +798,7 @@ def render_feishu_card(parsed_data: dict, today_str: str) -> bool:
     payload = {"msg_type": "interactive", "card": {
         "config": {"wide_screen_mode": True, "enable_forward": True},
         "header": {"title": {"content": f"昨晚硅谷在聊啥 | {today_str}", "tag": "plain_text"}, "template": "blue"},
-        "elements": el + [{"tag": "note", "elements": [{"tag": "plain_text", "content": "Powered by SocialData + xAI | v18.2"}]}]}}
+        "elements": el + [{"tag": "note", "elements": [{"tag": "plain_text", "content": "Powered by SocialData + xAI | v18.3"}]}]}}
     ok = True
     for url in webhooks:
         ok = _feishu_post(url, payload) and ok
@@ -841,7 +848,7 @@ def generate_cover_image(prompt):
     if not SF_API_KEY or not prompt:
         return ""
     try:
-        resp = requests.post(URL_SF_IMAGE, headers={"Authorization": f"Bearer {SF_API_KEY}", "Content-Type": "application/json"}, json={"model": "Kwai-Kolors/Kolors", "prompt": prompt, "image_size": "1024x576"}, timeout=60)
+        resp = requests.post(URL_SF_IMAGE, headers={"Authorization": f"Bearer {SF_API_KEY}", "Content-Type": "application/json"}, json={"model": "Kwai-Kolors/Kolors", "prompt": prompt, "image_size": "1024x1024"}, timeout=60)
         if resp.status_code == 200:
             print("  🎨 硅基流动生图成功！", flush=True)
             return resp.json().get("images", [{}])[0].get("url") or resp.json().get("data", [{}])[0].get("url")
@@ -883,8 +890,12 @@ def push_to_wechat(html_content, title, cover_url="") -> bool:
             RUN_ERRORS.append(f"WeChat 异常: {e}"); ok = False
     return ok
 
+def archive_dir(today_str: str) -> Path:
+    """v18.2：测试模式写到 data/_test/<日期>，绝不覆盖正式存档（12-23 测试跑覆盖了当天正式存档）"""
+    return Path(f"data/_test/{today_str}") if TEST_MODE else Path(f"data/{today_str}")
+
 def save_daily_data(today_str: str, post_objects: list, report_text: str):
-    data_dir = Path(f"data/{today_str}")
+    data_dir = archive_dir(today_str)
     data_dir.mkdir(parents=True, exist_ok=True)
     (data_dir / "combined.txt").write_text("\n".join(json.dumps(obj, ensure_ascii=False) for obj in post_objects), encoding="utf-8")
     if report_text: (data_dir / "daily_report.txt").write_text(report_text, encoding="utf-8")
@@ -935,6 +946,8 @@ def generate_daily_diff(today_str: str, parsed_data: dict) -> str:
 
 def update_account_stats(final_feed: list, parsed_data: dict):
     """只统计名单内的账号，杜绝噪音污染"""
+    if TEST_MODE:
+        print("🧪 [测试模式] 跳过账号统计更新（避免干扰名单维护）", flush=True); return
     stats_file = Path("data/account_stats.json")
     stats = {}
     if stats_file.exists():
@@ -980,7 +993,7 @@ def search_with_pagination(query: str, max_pages: int = 3) -> list:
 # ==============================================================================
 def main():
     print("=" * 60, flush=True)
-    print(f"昨晚硅谷在聊啥 v18.2 (SocialData + AI 聚焦 + 版式优化) | model={XAI_MODEL}", flush=True)
+    print(f"昨晚硅谷在聊啥 v18.3 (SocialData + AI 聚焦 + 测试隔离) | model={XAI_MODEL}", flush=True)
     print(f"Whales: {len(WHALE_ACCOUNTS)} | Experts: {len(EXPERT_ACCOUNTS)} | Total: {len(TARGET_SET)}", flush=True)
     print("=" * 60, flush=True)
 
@@ -1023,7 +1036,7 @@ def main():
         fail_loudly("SocialData 未抓到任何推文（常见原因：余额不足 402 / Key 失效 / 查询语法变化）")
 
     # v18.1: 原始数据落盘，后续步骤失败也能重跑，不必重新付费抓取
-    raw_dir = Path(f"data/{today_str}")
+    raw_dir = archive_dir(today_str)
     raw_dir.mkdir(parents=True, exist_ok=True)
     (raw_dir / "raw_tweets.jsonl").write_text(
         "\n".join(json.dumps(t, ensure_ascii=False) for t in all_raw), encoding="utf-8")
@@ -1122,7 +1135,7 @@ def main():
             elif not (feishu_ok and wechat_ok):
                 # v18.2：部分渠道失败只发告警、不标红（12-23 首跑：飞书和 1 个微信号已送达，另 2 个微信 webhook 失效）
                 warn_only(f"日报已送达，但部分渠道失败（飞书={'OK' if feishu_ok else '失败'}，微信={'全部 OK' if wechat_ok else '有失败'}）")
-            print("\n🎉 V18.2 全链路执行完毕！", flush=True)
+            print("\n🎉 V18.3 全链路执行完毕！", flush=True)
         else:
             save_daily_data(today_str, formatted_feed, "")
             update_account_stats(formatted_feed, {})   # 账号活跃度照常记录，避免 HR 误判僵尸
