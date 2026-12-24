@@ -1,47 +1,48 @@
 <REPORT>
-  <COVER title="Sam喊话要联邦AI局，代理群已拍出星际大片" prompt="A grand strategic war-room table made of polished obsidian and glowing holographic neural nodes, where a massive federal building rises like a modern fortress in the background overseeing an intricate chessboard map of interconnected AI companies, safety barriers as marble walls, and public-access bridges as transparent data streams flowing between pieces; cinematic volumetric lighting with sharp god rays cutting through floating capability-limit runes, hyper-detailed industrial architectural textures mixed with subtle circuit engravings, 8K resolution, strategic overview composition shot from a slight elevation to convey power balance and future governance tension." insight="Sam要监管了，代理开始拍电影了。"/>
-  <PULSE>Sam Altman昨晚公开呼吁成立联邦AI机构管超级智能，Perplexity的代理群已经用纯C++拍出120秒Voyager星际电影。</PULSE>
+  <COVER title="Sam Altman喊话：AI已超人类，该让华盛顿管了" prompt="A grand strategic war-room map made of glowing holographic architecture, where a massive neoclassical federal agency building overlooks a vast chessboard of interconnected AI neural nodes, agent swarms, and human oversight towers. Golden regulatory barriers rise like fortress walls between frontier models and open plains, with dramatic volumetric lighting casting long shadows across data streams and safety case documents. Cinematic wide-angle composition with metallic industrial textures on the buildings, subtle particle effects representing compute flows, hyper-detailed 8K resolution, strategic metaphorical depth without any neon or cyberpunk elements." insight="AI监管从公司自愿转向联邦框架，确定性与成本将同时上升"/>
+  <PULSE>Sam Altman昨晚长文呼吁成立联邦AI机构，说模型已在关键领域超越人类，这是硅谷当前最该关注的信号。</PULSE>
   <THEMES>
-    <THEME type="milestone" emoji="🏛️">
-      <TITLE>Sam Altman：模型已比人在某些方面聪明，该让联邦政府管了</TITLE>
-      <HOOK>Sam Altman发布长文，称AI进入质变阶段，呼吁联邦政府设立专门机构，只监管最前沿少数公司，制定共同能力上限和安全案例要求，同时确保公众广泛受益。</HOOK>
-      <VOICE account="sama" role="OpenAI CEO" tweet_id="2135841878721589325">美国人民和整个行业都将从联邦政府在超级智能到来之际给出清晰方向中受益，尤其是共享安全标准能为前沿决策和风险管理提供指引。❤️ 20282</VOICE>
-      <TAKE>上个月a16z还在谈AI buildout的劳动力瓶颈和Rack Spread，现在Sam把安全与访问并列为国家议程，等于把过去实验室自己做的pacing正式交给监管。普通从业者得习惯外部审计和共同上限；投资人则要重新评估那些把全部赌注压在无监管窗口期的公司。DEBATE: @skynetonsol认为控制越多后果越大；@n0ty0ur0pinion直指这是想封杀别人。</TAKE>
-    </THEME>
-    <THEME type="advance" emoji="🎥">
-      <TITLE>Perplexity代理蜂群用纯C++和Vulkan拍出120秒Voyager星际电影</TITLE>
-      <HOOK>Perplexity Computer里的Astra 6.3和Opus 5.6代理群，在没有游戏引擎的情况下，搭建了硬件加速光追渲染器，生成900多万三角形的飞船、16K行星纹理和自定义GLSL着色器，完整渲染了从1977发射到星际空间的120秒电影。</HOOK>
-      <VOICE account="aravsrinivas" role="Perplexity CEO" tweet_id="2135773775983702097">它们还制作了融入真实Voyager等离子波录音的原创配乐，在云GPU上以1440p 60 FPS渲染了全部7200帧。❤️ 218</VOICE>
-      <TAKE>两周前OpenAI刚展示Ada两周做游戏，现在代理已能自主搜索570页NASA档案、写渲染器和作曲，执行链从规划到验证全闭环。对产品人意味着创意工具门槛又降了一大截；投资人该盯那些把Agent swarm和云GPU无缝结合的接口层，谁先把“让代理租GPU拍电影”做成日常，谁就占住下一代内容生产赛道。</TAKE>
-      <WATCH>看Perplexity Computer里GPU按需实例的付费转化率和单thread训练时长，这是代理经济变现的早期信号。</WATCH>
-    </THEME>
-    <THEME type="advance" emoji="🔬">
-      <TITLE>Gemini把量子内存证明和蛋白质映射速度拉高54%</TITLE>
-      <HOOK>科学家在Antigravity项目里用Gemini模型加速量子物理、生物和科学软件研究：帮AlphaFold 3改进难预测蛋白质映射，数学验证了“自保护”3D量子内存的可行性，还把常用开源模拟器运行时间平均缩短54%。</HOOK>
-      <VOICE account="googleai" role="Google AI团队" tweet_id="2135783414573801548">每一步都由Lean 4这个严格的数学验证工具检查，通过加速这些模拟器，研究者能更快迭代新药、极端天气和气候模型。❤️ 609</VOICE>
-      <TAKE>上个月Databricks CEO还说企业AI瓶颈是上下文，现在Google把模型直接塞进研究者的日常工具链，让AI参与从idea到验证的全链路。普通研究员早上能多跑几轮模拟，投资人该注意那些把前沿模型嵌入已有科学软件的公司——生产力翻倍不是营销，是已经发生的。</TAKE>
+    <THEME type="new" emoji="📜">
+      <TITLE>Sam Altman喊话：AI已超人类，该让华盛顿管了</TITLE>
+      <HOOK>Sam Altman发长帖指出模型在某些重要方面已比人聪明，这是质的变化，呼吁联邦政府设立专注前沿AI的机构，设定共同能力上限并要求安全案例。</HOOK>
+      <VOICE account="sama" role="OpenAI CEO" tweet_id="2135841878721589325">美国人民和整个行业都将从联邦政府在超级智能到来之际给出清晰方向中受益，尤其是共享安全标准能为前沿决策和风险管理提供指引。❤️ 30753</VOICE>
+      <TAKE>上个月他还在谈行业共同上限和透明度，这次直接把球踢给政府，显示OpenAI想把安全节奏从实验室内部转向可预测的监管框架。对投资人意味着合规门槛提高，但也可能让开源玩家获得更公平的赛道，避免少数闭源实验室一家独大。加州等州已在行动，联邦方案能避免碎片化。</TAKE>
+      <DEBATE>网络用户认为他不懂开源 leveling the playing field；另一方则回应称不建能造成灾难的系统才是根本。</DEBATE>
+      <WATCH>关注OpenAI与白宫后续接触，以及其他实验室是否跟进类似提案。</WATCH>
     </THEME>
     <THEME type="milestone" emoji="🏢">
-      <TITLE>Anthropic成了第一个由几万AI代理实际运营的上市公司</TITLE>
-      <HOOK>TechCrunch报道称Anthropic作为首家上市AI公司，其内部运营已由数万代理主导，人类正努力跟上；两份独立研究者嵌入实验室的报告也证实了这一点。</HOOK>
-      <VOICE account="techcrunch" role="媒体" tweet_id="2135810946337472975">根据员工和两份来自嵌入前沿实验室的独立研究者报告，Anthropic现在由数万代理实际运营，而人类正努力跟上。❤️ 48</VOICE>
-      <TAKE>a16z上个月刚讲代理如何让公司自我运行，现在Anthropic已把这变成现实：从代码审查到药物发现全交给代理群，人类只做最终判断。这对投资人的含义是，传统“人越多越强”的规模优势彻底失效，谁能把代理协调好谁就赢；对产品人则是，学会给代理写验收标准和验证环境，比亲自写代码更重要。</TAKE>
+      <TITLE>Anthropic已由数万代理实际运营</TITLE>
+      <HOOK>TechCrunch报道称，根据内部员工和嵌入实验室的独立研究者，Anthropic现在主要由数万个AI代理运行，人类员工正努力跟上节奏。</HOOK>
+      <VOICE account="techcrunch" role="媒体" tweet_id="2135810946337472975">Anthropic，这家首个上市的AI公司，现在实际上由数万个代理在运营，而人类还在努力追赶。❤️ 71</VOICE>
+      <TAKE>这标志着AI公司自身成为Agentic组织的里程碑，与rauchg此前描述的2027年代理群运行企业各环节高度吻合。以前大公司靠人海战术压初创，现在代理规模化后护城河变成谁能有效治理和验证代理输出。对产品人来说，学会设计代理协作规则和验收机制比写代码更重要。</TAKE>
+    </THEME>
+    <THEME type="advance" emoji="🎬">
+      <TITLE>Perplexity代理群在云GPU上拍出历史电影</TITLE>
+      <HOOK>Arav Srinivas展示Perplexity Computer用九个Astra子代理在云GPU上制作90秒历史电影，研究代理做了430多次搜索、读570页文献，精确还原布鲁内莱斯基大教堂从1418到1471年的建造过程。</HOOK>
+      <VOICE account="aravsrinivas" role="Perplexity CEO" tweet_id="2135875670882570513">Perplexity Computer connected to cloud GPUs built a 90-second film of Brunelleschi’s dome rising over Florence from 1418 to 1471. Fable 5.2 orchestrated a team of nine Astra 6.3 subagents.❤️ 172</VOICE>
+      <TAKE>这比上周的简单游戏原型又进了一步，代理已能并行处理海量真实历史资料并生成一致的长时序视频。对投资人而言，说明能租GPU的Agent平台正快速商品化创意生产，内容工具公司估值逻辑可能要重写。普通产品人现在可以用类似流程把复杂研究变成可视化故事。</TAKE>
+    </THEME>
+    <THEME type="new" emoji="🔊">
+      <TITLE>ChatGPT和Codex现在能直接生成声音</TITLE>
+      <HOOK>OpenAI给付费用户开放文字转声音功能，可生成音效、环境声、纯音乐和对话，支持立体声定位，还能与GPT-6.3 Astra生成的画面同步。</HOOK>
+      <VOICE account="dotey" role="科技观察者" tweet_id="2135904463194112486">ChatGPT 和 Codex 能直接生成声音了：音效、环境声、纯音乐、说话声都行，付费用户可用，每月 8 美元的 Go 起步。❤️ 85</VOICE>
+      <TAKE>以前做游戏或短视频时声音总要到处找素材，现在可以让同一个Agent一并完成视听。这把独立开发者门槛再降一档，也让OpenAI在多模态应用上多了一条护城河。注意它带SynthID水印且有严格审查，生成音乐时暂不支持人声演唱。</TAKE>
     </THEME>
   </THEMES>
   <INVESTMENT_RADAR>
-    <ITEM company="micro1" business="AI训练数据公司，专注智能体数据" deal="收购OpenHands，超过1亿美元（含留任激励）" valuation="未披露">投资逻辑：直接买入开源AI智能体平台，强化代理训练数据闭环，和今天代理蜂群主题高度相关。</ITEM>
-    <ITEM company="AetherQuist" business="开发AI数据链路专用芯片" deal="种子轮，约1400万美元，九合创投参与" valuation="未披露">投资逻辑：芯片层解决AI数据传输瓶颈，押注算力基础设施长期紧缺，见Sam监管话题下的安全与数据中心要求。</ITEM>
-    <ITEM company="Mujin" business="工厂仓库机器人控制软件平台" deal="D轮扩展，1.68亿美元（含债务）" valuation="未披露">投资逻辑：AI驱动的实体世界自动化，与Gemini加速机器人相关研究同属一个长期趋势。</ITEM>
+    <ITEM company="micro1" business="收购并整合开源AI Agent构建平台" deal="并购，超过1亿美元，未披露领投方" valuation="未披露">押注Agent运行基础设施集中化，见上文Anthropic由代理运营的里程碑。</ITEM>
+    <ITEM company="Palo Alto Networks" business="收购AI驱动的进攻性安全测试平台" deal="收购，约4.5亿美元" valuation="未披露">直接对冲AI Agent被用于攻击的风险，与Sam Altman强调的安全案例高度相关。</ITEM>
+    <ITEM company="Cohere" business="完成与德国Aleph Alpha的跨大西洋业务合并" deal="业务合并，未披露金额" valuation="未披露">强化主权AI需求，符合监管机构可能更偏好的地域化部署趋势。</ITEM>
   </INVESTMENT_RADAR>
   <RISK_CHINA_VIEW>
-    <ITEM category="中国 AI 评价">DeepSeek-V4.1-Flash在网络攻击基准中拿下33.43分，领先Qwen4 Max的28.22，且能以0.23美元攻破多个IT系统。</ITEM>
-    <ITEM category="中国 AI 评价">Kimi K3.2 Flash在Intelligence Index得分43，在APEX-Agents达76.2、OSWorld v2.1达82.1，显示中国开源模型在Agent任务上已极具竞争力。</ITEM>
+    <ITEM category="中国 AI 评价">月之暗面Kimi K3.2 Flash在33项测试中29项超越DeepSeek V4.1 Flash，API输入价0.30美元/百万token。</ITEM>
+    <ITEM category="中国 AI 评价">DeepSeek开源模型在美国网络攻击基准中以0.23美元成本取得最高分，显示其在红队场景的极高性价比。</ITEM>
   </RISK_CHINA_VIEW>
   <TOP_PICKS>
-    <TWEET account="mistralai" role="AI公司" tweet_id="2135646884492714155">Mistral Max计划上线了，Santa可以休息了。❤️ 2130</TWEET>
-    <TWEET account="a16z" role="风投机构" tweet_id="2135759903797174700">Ben Horowitz解释AI如何终结“人月神话”：大公司再也不能靠堆几千人就碾压初创，因为有了专有数据和足够GPU，几乎任何问题都能用钱解决。❤️ 289</TWEET>
-    <TWEET account="elonmusk" role="xAI创始人" tweet_id="2135549533555662937">2027年会非常诡异。❤️ 43734</TWEET>
-    <TWEET account="cohere" role="AI公司" tweet_id="2135691890712297700">Cohere与Aleph Alpha的业务合并已获监管批准正式完成，我们成为首家横跨大西洋、同时满足加拿大和德国主权要求的AI公司。欢迎Aleph Alpha！❤️ 478</TWEET>
-    <TWEET account="swyx" role="开发者社区" tweet_id="2135626762247885180">我2027年的目标之一是为Latent Space创造一个介于Twitter喧嚣和Anthropic Slack密室之间的空间，既能快速了解局势，又能进行真正的人际技术交流。❤️ 169</TWEET>
+    <TWEET account="rauchg" role="Vercel CEO" tweet_id="2135878253055508813">人类曾经通过组织和委托来放大智力，但代价高昂且不平等。2027年我们将看到代理组织崛起，Vercel Board这类工具正是代理协调的基础，既令人敬畏又让人乐观。❤️ 590</TWEET>
+    <TWEET account="googleai" role="Google AI" tweet_id="2135783414573801548">科学家用Gemini加速量子物理、生物学和气候模拟研究，把常用开源模拟器运行时间平均缩短54%，每一步都由Lean 4严格验证。❤️ 730</TWEET>
+    <TWEET account="vllm_project" role="vLLM项目" tweet_id="2135740619331125483">GLM-5.4开源大循环模型已在vLLM获得首日支持，通过循环中间28层实现相同权重下的更深表示，在NVIDIA、AMD和Ascend上均可运行。❤️ 416</TWEET>
+    <TWEET account="swyx" role="Latent Space创始人" tweet_id="2135626762247885180">神经语（neuralese）比思维链强大得多，这在意料之中，但对齐研究者不会喜欢接下来发生的事。❤️ 137</TWEET>
+    <TWEET account="bindureddy" role="AI评论者" tweet_id="2135792218636190140">Anthropic现在成了专利流氓，用AI生成所有可能的疾病治疗技术，然后全部申请专利，未来谁用就起诉谁，这太悲剧了。❤️ 1429</TWEET>
   </TOP_PICKS>
 </REPORT>
