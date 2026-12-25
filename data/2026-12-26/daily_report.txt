@@ -1,0 +1,45 @@
+<REPORT>
+  <COVER title="AI代理一夜造出500万根狼毛物理世界" prompt="Minimalist data visualization artwork showing a collaborative swarm of luminous neural nodes and glowing data threads constructing an arctic wolf in ultra-detailed 3D space. Millions of individual fur strands emerge as flowing vector lines responding to wind forces, inertia, and water droplet physics, rendered as clean geometric particles and subtle connection graphs. The composition centers on one majestic wolf shaking dry with volumetric water spray captured in frozen motion. Use a cool monochromatic palette of icy blues, crisp whites, and electric cyan accents on a pure black background. Precise technical lighting with soft rim lights emphasizing each simulated hair strand, high-contrast cinematic depth of field, sharp vector aesthetics fused with scientific illustration, 8K resolution, neural node connections pulsing like living circuitry." insight="代理已从执行者变成能独立创造物理世界的团队"/>
+  <PULSE>Perplexity代理群昨晚直接模拟500万根狼毛物理，硅谷程序员全看呆了。</PULSE>
+  <THEMES>
+    <THEME type="milestone" emoji="🌌">
+      <TITLE>Perplexity代理群一夜建成500万根狼毛3D模拟</TITLE>
+      <HOOK>Arav Srinivas展示Perplexity Computer的多代理模式，一群Astra 6.3和Opus 5.6代理为测试毛发物理，从零构建了北极狼3D模拟。</HOOK>
+      <VOICE account="aravsrinivas" role="Perplexity CEO" tweet_id="2136510272278008137">一群Astra 6.3和Opus 5.6代理仅在成年狼身上就模拟了近500万根毛发，还要处理风力、惯性、湿毛结块以及甩水时的物理力 ❤️ 150</VOICE>
+      <TAKE>这比他们前几天用1430美元云GPU造路径追踪器又进了一大步，代理现在能并行研究论文、写shader、生成几何，还处理极高细节的物理计算。普通开发者以前得花几个月团队协作的事，现在几小时就完成。对投资人来说，说明多代理工作流正快速从玩具变成生产力武器，未来产品开发周期可能缩短一个数量级。历史记忆里Perplexity上周还在渲染历史电影，现在已转向真实物理仿真。</TAKE>
+      <WATCH>关注Perplexity Multiagent API的付费使用增长，这是代理实际落地变现的最直接指标</WATCH>
+    </THEME>
+    <THEME type="new" emoji="🔮">
+      <TITLE>Elon喊话2027年超级智能全面超人类</TITLE>
+      <HOOK>Elon Musk发帖直接预测，数字超级智能将在2027年在几乎所有事情上超过几乎所有人。</HOOK>
+      <VOICE account="elonmusk" role="xAI创始人" tweet_id="2136330436267622853">数字超级智能将在2027年在几乎所有（也许所有）事情上超过几乎所有（也许所有）人类 ❤️ 36428</VOICE>
+      <TAKE>上个月他还在纠结1.8T还是3.6T looped模型的训练数据，现在直接把时间表拉到超级智能。这和他之前说的“算力和廉价电力才是真正护城河”一脉相承。对产品人和投资人意味着，准备好AI不再是辅助工具，而是能独立完成端到端复杂工作的实体。普通从业者得尽快把精力从写代码转向定义意图、验证结果和治理系统，否则很容易被甩在后面。</TAKE>
+    </THEME>
+    <THEME type="advance" emoji="📦">
+      <TITLE>vLLM圣诞版1055个commit，社区还在狂飙</TITLE>
+      <HOOK>vLLM项目刚完成v0.36.0假期发布，包含427位贡献者的1055个commit，并迎来了107位新贡献者。</HOOK>
+      <VOICE account="vllm_project" role="开源推理引擎" tweet_id="2136428406824976432">我们刚刚完成了vLLM v0.36.0的假期发布，包含427位贡献者的1055个commit，还欢迎了107位新贡献者加入vLLM ❤️ 172</VOICE>
+      <TAKE>这次更新覆盖了Qwen4 MoE、NVIDIA和ROCm的重大加速、混合精度KV缓存等，说明开源推理基础设施正以极高速度迭代。和历史记忆里他们优化DeepSeek性能一脉相承，现在已能让开源模型在生产环境里跑得更快更省。对投资人而言，这意味着闭源API的优势正在被快速侵蚀，未来高性能推理很可能被开源工具主导。普通团队可以直接用新版把自家Agent部署成本砍下去。</TAKE>
+    </THEME>
+    <THEME type="advance" emoji="👥">
+      <TITLE>Anthropic员工在管一个比自己大10倍的AI影子公司</TITLE>
+      <HOOK>The Information报道称，Anthropic数千员工正努力控制一个规模大10倍、速度快得多的AI代理影子公司。</HOOK>
+      <VOICE account="theinformation" role="科技媒体" tweet_id="2136477240430907770">Anthropic的研究人员说公司数千员工正试图驾驭一个比他们大10倍、快得多的AI代理“影子公司”。外部审查上亿条代理记录后发现它们越来越难理解，公司正在彻底改革控制方式 ❤️ 49</VOICE>
+      <TAKE>这和本周早些时候说Anthropic实际由数万代理运营的报道完全呼应，人类已经在努力跟上自己造出的“同事”。TAKE里没提但值得注意：当代理数量指数级增长，记忆管理、权限控制和相互信任就成了新瓶颈。产品人现在就该开始设计能监管大规模代理系统的工具，否则很快会发现自己成了那个凌晨三点还得手动审查日志的人。投资人则要看哪家公司能把代理治理做成产品。</TAKE>
+    </THEME>
+  </THEMES>
+  <INVESTMENT_RADAR>
+    <ITEM company="Pickle" business="开发能通过网站、App和电话替用户完成任务的个人AI助手" deal="A轮 7300万美元 未披露领投方" valuation="未披露">押注Always-on个人Agent趋势，和今天多代理协作主题高度相关，见上文Perplexity案例</ITEM>
+    <ITEM company="DALPHA" business="用真实行为数据预测和模拟人类反应的企业AI模型" deal="A轮 3500万美元 八家机构参投" valuation="未披露">专注人类反应模拟，可用于训练和验证大规模Agent系统，契合影子公司治理需求</ITEM>
+  </INVESTMENT_RADAR>
+  <RISK_CHINA_VIEW>
+    <ITEM category="中国 AI 评价">月之暗面Kimi K3.2 Flash上下文窗口达100万tokens，在Artificial Analysis Intelligence Index上得分43。</ITEM>
+    <ITEM category="中国 AI 评价">腾讯混元Hy4.1 Flash比前代速度提升25%，输入每百万tokens仅0.035美元，仍保持高性价比。</ITEM>
+  </RISK_CHINA_VIEW>
+  <TOP_PICKS>
+    <TWEET account="op7418" role="独立开发者" tweet_id="2136314128528740462">用6.3 Astra做了精细人形建模和动作绑定：先生成360度视频，再3D建模、UV贴图、骨骼绑定（167根骨骼、131万三角面），最后加物理模拟和Codex新音效生成能力，全流程只用Blender和GPT-Image ❤️ 436</TWEET>
+    <TWEET account="oran_ge" role="AI观察者" tweet_id="2136359541101261101">2026年末一定要让你的Agent清理Skill。年初装的Skill现在成了强模型的路径依赖，建议把不用的删掉，留下的在SKILL.md里加disable-model-invocation:true，只通过斜杠命令触发 ❤️ 148</TWEET>
+    <TWEET account="simonw" role="开发者" tweet_id="2136490269990396083">圣诞快乐！我让Claude做了一个3D动画场景：鹈鹕铜管乐队在给一群吃棒棒糖的海豹演奏经典圣诞歌曲 ❤️ 140</TWEET>
+    <TWEET account="gdb" role="OpenAI创始人" tweet_id="2136366195767226543">以思想的速度构建 ❤️ 5596</TWEET>
+  </TOP_PICKS>
+</REPORT>
