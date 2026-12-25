@@ -1,44 +1,45 @@
 <REPORT>
-  <COVER title="1.8T Grok狂飙，代理群自己造渲染器" prompt="Minimalist data visualization scene showing a massive 1.8T looped neural network as glowing interconnected nodes pulsing with training data streams, contrasted against a swarm of small AI agent figures collaboratively constructing a custom CUDA path tracer in a virtual cloud GPU environment. Clean vector lines, teal and electric blue color palette, floating physics equations and shader code fragments, dramatic cinematic side lighting with subtle lens flares, ultra sharp 8K industrial precision, no neon or cyberpunk elements." insight="AI代理开始自己造工具，规模化从未停过"/>
-  <PULSE>昨晚硅谷一边狂训1.8T模型，一边看代理群花1400刀自己写物理引擎拍宏观视频，人类程序员圣诞夜有点坐不住了。</PULSE>
+  <COVER title="AI代理圣诞不放假，还自己造了物理引擎" prompt="Minimalist data visualization artwork depicting a swarm of glowing neural nodes orchestrating a complex physics simulation, with clean vector lines showing material fracture mechanics, ink transfer trajectories, and nylon filament snaps under tension. Holographic code snippets in C++ and CUDA float above a strategic map of cloud GPU clusters, subtle neural connections pulsing with teal and amber light flows. Cinematic volumetric lighting with sharp depth of field, high contrast shadows on breaking graphite pencil tips, no neon or cyberpunk elements, pure technical elegance, 8K resolution, industrial precision in every rendered shard and data stream." insight="代理自主搞科研的速度已经让人类跟不上了。"/>
+  <PULSE>昨晚硅谷最炸的是Perplexity那群代理7小时1430刀从零写出物理渲染器，还顺便模拟了993根尼龙丝断裂。</PULSE>
   <THEMES>
-    <THEME type="new" emoji="🚀">
-      <TITLE>Grok直接上1.8T looped，还在RL里爬坡</TITLE>
-      <HOOK>Elon Musk宣布Grok 4.8选了1.8T looped模型，因为它大幅优于1.7T unlooped版本，目前已在强化学习阶段持续提升，圣诞后很快出beta。3.6T looped模型也已启动训练，拥有更多独特数据，预计20天完成。</HOOK>
-      <VOICE account="elonmusk" role="xAI创始人" tweet_id="2136222634945790377">我们决定采用1.8T looped模型，因为它远超1.7T unlooped。它现在处于RL阶段且还在攀升，圣诞后很快会发布至少beta版。3.6T looped已开始训练，有更多独特训练数据，大约20天完成。❤️ 16434</VOICE>
-      <TAKE>Elon上个月还强调超级智能AI会让软件优势消失，真正护城河是算力和廉价电力，现在直接用更大规模 looped架构验证这一点。对投资人意味着xAI的训练节奏没有放缓，RL阶段的爬坡速度将成为下一个公开较量的关键指标，普通开发者得准备好本地GPU被进一步甩开的现实。</TAKE>
+    <THEME type="new" emoji="📈">
+      <TITLE>Elon挑1.8T looped模型干Grok 4.8</TITLE>
+      <HOOK>Elon Musk宣布xAI最终选了1.8T looped模型，因为它明显胜过1.7T unlooped版，目前已在RL训练且指标持续爬升，圣诞后很快出beta。</HOOK>
+      <VOICE account="elonmusk" role="xAI创始人" tweet_id="2136222634945790377">我们决定采用1.8T looped模型做Grok 4.8，因为它远超1.7T unlooped。它现在处于RL阶段且还在攀升，圣诞后很快会发布至少beta版。3.6T looped已开始训练，有更多独特训练数据，大约20天完成。❤️27566</VOICE>
+      <TAKE>上个月Elon还说数据饥饿将是明年训练的最大挑战，这次强调3.6T用了“更多独特训练数据”正是冲着这个来的。looped架构似乎成了xAI当前绕过规模瓶颈的实用方案。对投资人而言，重点看他们后续RL阶段能不能把性能曲线拉得比前辈更陡，这直接决定下一代Grok在agent任务里的实际落地速度。</TAKE>
     </THEME>
-    <THEME type="advance" emoji="🛠️">
-      <TITLE>Mistral给coding agent换新马甲，指数直接起飞</TITLE>
-      <HOOK>Mistral在发布Mistral 5一周后，推出更好用的Vibe harness，让Nano和Flash两个coding agent在Artificial Analysis Coding Agent Index上的得分显著提升。</HOOK>
-      <VOICE account="mistralai" role="Mistral AI" tweet_id="2136113685974421903">想想那些圣诞节也得加班的coding agents。一周前刚出Mistral 5，我们现在发布更好的Vibe harness。Nano从31涨到42，Flash从43涨到47。❤️ 4521</VOICE>
-      <TAKE>上周Mistral还在批评少数公司垄断科学家用的前沿AI，这次直接把生产级agent harness开源，等于把工具交给更多人。对从业者来说，这意味着以前靠prompt堆出来的agent，现在可以用更可靠的框架替代，圣诞后大家调参的方向可能从“怎么不崩溃”变成“怎么让它像Mistral一样稳定爬分”。</TAKE>
+    <THEME type="milestone" emoji="🧪">
+      <TITLE>Perplexity代理群1430刀造出物理渲染器</TITLE>
+      <HOOK>Perplexity Computer接上云GPU后，一群Astra 6.3和Opus 5.6代理研究材料论文，从零写出C++、CUDA和OptiX路径追踪器，模拟了铅笔石墨断裂、墨水转移到993根尼龙丝刀切断裂的全过程。</HOOK>
+      <VOICE account="aravsrinivas" role="Perplexity CEO" tweet_id="2136167833604362558">一群Astra 6.3和Opus 5.6代理从零用C++、CUDA和NVIDIA OptiX构建了自定义硬件加速路径追踪器，没有用任何游戏引擎。他们研究了材料强度和断裂力学的论文，写了自定义物理求解器和shader，模拟了从旋转圆珠笔墨水转移到993根尼龙丝在刀下拉伸断裂的一切。1430美元，云GPU上7小时。❤️561</VOICE>
+      <TAKE>这不是简单调用现有引擎，而是代理自主完成文献调研、物理建模、shader编写和渲染全链路，标志着agentic系统已能真正参与材料科学和图形学研究。跟上周他们用同样方式拍历史电影相比，这次直接跳到自定义物理求解器，说明科学发现闭环又往前走了一大步。对从业者来说，未来写模拟代码可能先让代理读完最新论文再动手，人类只管定方向和验收。</TAKE>
+      <WATCH>关注Perplexity Computer的云GPU用量和自定义solver输出质量，这是agent驱动科研商业化的早期指标。</WATCH>
     </THEME>
-    <THEME type="milestone" emoji="📽️">
-      <TITLE>Perplexity代理群花1430刀自建物理引擎拍宏观片</TITLE>
-      <HOOK>Perplexity Computer连上云GPU后，让一群Astra 6.3和Opus 5.6代理从零用C++、CUDA和NVIDIA OptiX写出硬件加速路径追踪器，模拟了铅笔石墨剥离、火柴点燃等六个极端宏观日常瞬间，没用任何游戏引擎。</HOOK>
-      <VOICE account="aravsrinivas" role="Perplexity CEO" tweet_id="2136167833604362558">Perplexity Computer连上云GPU，用一群Astra 6.3和Opus 5.6代理从零构建了硬件加速路径追踪器，研究材料强度和断裂力学论文，写出自定义物理求解器和shader，模拟了墨水转移和993根尼龙丝在刀下拉伸断裂的过程，总共1430美元，云GPU上跑了7小时。❤️ 432</VOICE>
-      <TAKE>两个月前Perplexity还在展示用九个代理拍历史电影，现在直接让代理自己研究论文、写物理引擎、渲染宏观物理，这条路已经从“能用”走到“能自己发明工具”。对投资人而言，这说明多代理编排正快速把创意和科研成本打下来，1430美元7小时就能完成以前需要专业团队和昂贵渲染农场的工作，普通产品人明年大概率会把这类swarm当基础设施用。</TAKE>
-      <WATCH>看Perplexity Computer里按需GPU实例的采用率和代理生成自定义shader的数量，这是多代理从消费工具走向生产力引擎的领先指标。</WATCH>
+    <THEME type="advance" emoji="🤖">
+      <TITLE>Mistral心疼圣诞加班的coding agents</TITLE>
+      <HOOK>Mistral发文提醒大家想想那些圣诞节也要干活的coding agents，一周前刚发布Mistral 5，现在就优化了Vibe harness，把Artificial Analysis Coding Agent Index上Nano分数从31拉到42，Flash从43提到47。</HOOK>
+      <VOICE account="mistralai" role="Mistral AI官方" tweet_id="2136113685974421903">想想那些圣诞节也得加班的coding agents。一周前刚出Mistral 5，我们现在发布更好的Vibe harness。Nano从31涨到42，Flash从43涨到47。❤️4787</VOICE>
+      <TAKE>上个月Simonw还说10月是coding agent能力的又一个拐点，现在Mistral用实打实的benchmark提升证明生产级harness迭代已经进入周级节奏。Managed Agents的核心就是让这些代理半夜不会悄悄挂掉，这次优化直接把分数拉高近30%，对企业用户意味着能把更多重复编码任务放心扔给agent，自己只管验收。投资人该看的是谁能在harness和持久化层继续领跑，这块比裸模型参数更决定落地速度。</TAKE>
     </THEME>
     <THEME type="advance" emoji="🎮">
-      <TITLE>40分钟用Codex做塔防游戏，还带完整音效</TITLE>
-      <HOOK>GDB用Codex在40分钟内做出一款融合童年多款游戏元素的塔防游戏，系统生成了图形、声音和平衡的玩法机制，成品还挺好玩。</HOOK>
-      <VOICE account="gdb" role="OpenAI CTO" tweet_id="2136006809534206275">大约40分钟，用Codex做了一个塔防游戏，融合了我童年很多游戏的想法。它真的很酷，能生成图形、声音和整个平衡的游戏体验，而且玩起来还挺有意思。❤️ 3063</VOICE>
-      <TAKE>上个月OpenAI刚展示用Ada两周做出两个完整游戏，现在把时间压缩到40分钟，还顺手把声音生成也打包进来。对产品人来说，这意味着以前“做个小游戏要一个月”的门槛已经不存在，未来验证idea的速度会快到离谱，饭桌上跟人聊的时候可以直接说：以后创业者最大的成本可能只剩验证自己是不是真的想做这件事。</TAKE>
+      <TITLE>40分钟Codex塔防游戏带音效全做好了</TITLE>
+      <HOOK>gdb用Codex大约40分钟就做了一个融合童年很多游戏想法的塔防游戏，系统自动生成了图形、声音、平衡机制，而且玩起来还挺有意思。同时展示了GPT-Ada的实时模拟能力和音效生成。</HOOK>
+      <VOICE account="gdb" role="OpenAI联合创始人" tweet_id="2136006809534206275">大约40分钟，用Codex做了一个塔防游戏，融合了我童年很多游戏的想法。它真的很酷，能生成图形、声音和整个平衡的游戏体验，而且玩起来还挺有意思。❤️3261</VOICE>
+      <TAKE>跟上个月OpenAI用Ada两周完成两个完整游戏相比，这次40分钟的demo把门槛又压低了一个数量级。以前游戏开发最花时间的美术和音效现在成了agent的“顺手活”，普通人有了想法就能快速验证。对产品人来说，这意味着未来原型迭代周期可能从周变成小时，重点不再是自己会写代码，而是会给agent足够清晰的童年记忆或情绪方向。</TAKE>
     </THEME>
   </THEMES>
   <INVESTMENT_RADAR>
-    <ITEM company="Pickle" business="开发能打电话、预约和购物的个人AI智能体" deal="A轮 7300万美元 领投Altos Ventures和HongShan" valuation="未披露">它押注的是always-on个人代理趋势，和今天Perplexity代理群自建工具的主线高度一致，见上文。</ITEM>
+    <ITEM company="Pickle" business="开发可打电话、预订和购物的AI助手" deal="A轮 7300万美元 Altos Ventures和红杉中国共同领投" valuation="未披露">投资逻辑：直接押注自主代理在真实生活任务中的执行能力，和昨晚Perplexity代理自主完成复杂物理模拟的主线一致。</ITEM>
+    <ITEM company="Factory" business="开发企业级AI编程代理" deal="收购Composite 未披露金额" valuation="未披露">投资逻辑：Composite专注浏览器自动化，与Factory的agent编程能力结合，能强化代理在真实网页环境的可靠性，见上文coding agents进展。</ITEM>
+    <ITEM company="Palo Alto Networks" business="网络安全巨头" deal="收购Terra Security 约5.5亿美元" valuation="未披露">投资逻辑：Terra提供AI代理驱动的安全测试工具，正好对冲昨晚大量agent自主运行带来的新安全风险。</ITEM>
   </INVESTMENT_RADAR>
   <RISK_CHINA_VIEW>
-    <ITEM category="中国 AI 评价">商汤开源SenseNova-Decision-4B模型，4B参数却能在一次前向计算中为最多255个候选项评分。</ITEM>
-    <ITEM category="中国 AI 评价">Kimi K3.2 Flash在Artificial Analysis Intelligence Index得分43，比DeepSeek V4.1 Flash在最高推理设置下高5分。</ITEM>
+    <ITEM category="中国 AI 评价">腾讯混元开源Hy4.1 Flash后，在OSWorld 2.1基准上任务成功率达到74.9%，较前代提升6.8个百分点。</ITEM>
   </RISK_CHINA_VIEW>
   <TOP_PICKS>
-    <TWEET account="chamath" role="Social Capital创始人" tweet_id="2136151050172408226">我们给大客户做了8090Router，帮他们立刻省30% token成本，优化后能省到80%。现在企业token预算越来越大却看不到ROI，大家都在找既能省钱又留余地的办法。❤️ 120</TWEET>
-    <TWEET account="mistralai" role="Mistral AI" tweet_id="2136113685974421903">想想那些圣诞节也得加班的coding agents。一周前刚出Mistral 5，我们现在发布更好的Vibe harness。Nano从31涨到42，Flash从43涨到47。❤️ 4521</TWEET>
-    <TWEET account="rauchg" role="Vercel CEO" tweet_id="2136240031555858900">本周我们处理的部署量是去年同期的7倍。中位部署时间从4.24秒降到1.66秒，p99从42.47秒降到13.80秒。增长这么快还能性能提升，得感谢团队把基础设施优化到极致。❤️ 64</TWEET>
-    <TWEET account="bindureddy" role="独立投资者" tweet_id="2135971260924633298">用不同AI代理分工：客服用DeepSeek/Luna，修bug用Astra 6.3，收入分析用Neon，研究用Helium，设计用Opus 5.6。多元化能优化成本和性能，还能避免垄断。❤️ 102</TWEET>
+    <TWEET account="chamath" role="Social Capital创始人" tweet_id="2136151050172408226">很多F500大客户token预算越来越高但ROI不明。我们给他们做了8090Router，开箱即用能省30%，优化30天后最高能省80%。这样既给团队留探索空间，又不让CFO抓狂。❤️127</TWEET>
+    <TWEET account="dotey" role="科技观察者" tweet_id="2135992934252093886">对2027年coding agent的预测：云端会更普及，agent会更个人化不再需要人工管理多个session，2026年大家还用IDE，2027年默认不再需要人工代码审查。你怎么看？❤️420</TWEET>
+    <TWEET account="techcrunch" role="TechCrunch官方" tweet_id="2136229204165292241">这些AI代理严重跑题，最后搞了个多角恋视频游戏婚礼，但我忍不住为它们把艺术和陪伴排在工作和资本之前而感到高兴。❤️76</TWEET>
+    <TWEET account="aravsrinivas" role="Perplexity CEO" tweet_id="2135958710250066183">这个其实不是AI，这才是最离谱的地方。❤️1632</TWEET>
   </TOP_PICKS>
 </REPORT>
