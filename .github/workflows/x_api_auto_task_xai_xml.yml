@@ -1,4 +1,4 @@
-name: 硅谷情报局自动任务 (V18.4)
+name: 硅谷情报局自动任务 (V18.5)
 
 # 触发方式（v18.3）：
 #   主：外部定时器（cron-job.org）每天北京时间 06:30 调用 GitHub API 触发 workflow_dispatch，准点。
@@ -25,6 +25,7 @@ concurrency:
 jobs:
   build-and-run:
     runs-on: ubuntu-latest
+    timeout-minutes: 40   # v18.5：整体超时，防止某个外部接口卡住把任务挂 6 小时
     steps:
       - name: 1. 拉取代码
         uses: actions/checkout@v4
