@@ -36,7 +36,9 @@ from xai_sdk import Client
 from xai_sdk.chat import user, system
 
 TEST_MODE = os.getenv("TEST_MODE_ENV", "false").lower() == "true"
-XAI_MODEL = os.getenv("XAI_MODEL") or "grok-4.20-0309-reasoning"   # v18: 模型名可由 Secret/Env 覆盖，换模型不用改代码
+XAI_MODEL = os.getenv("XAI_MODEL") or "grok-4.7"   # v18.5：默认升级到 4.7（12-26 测试：引用全部可核实，但单次约 5 分钟）
+XAI_FALLBACK_MODEL = os.getenv("XAI_FALLBACK_MODEL") or "grok-4.20-0309-reasoning"   # 主模型超时/报错时最后一次重试用它
+XAI_TIMEOUT_SEC = int(os.getenv("XAI_TIMEOUT_SEC", "480"))   # 单次请求最长等待 8 分钟   # v18: 模型名可由 Secret/Env 覆盖，换模型不用改代码
 RUN_ERRORS = []   # v18: 收集上游报错，失败时一并推送告警
 
 def _alert(text: str):
@@ -508,7 +510,8 @@ def _build_xml_prompt(combined_jsonl: str, today_str: str, macro_info: str,
 3. 允许有态度、有梗：每个主题最多一个类比或一句轻吐槽，但事实必须准确，不夸大、不编造。
 4. 标题像朋友圈标题，不像论文标题：用一句大白话点出"变了什么"，不要堆英文术语。（注意：本 prompt 里的任何示例都只是格式示意，严禁把示例里的词句写进正文。）
 5. 短句优先，一句话只讲一件事。
-6. 口语但不油腻：禁止"哥们儿""家人们""绝绝子"这类称呼和网络梗；像懂行的同事，不像主播。
+6. 语气：像懂行的朋友聊天，先讲清这件事"有意思在哪、跟普通人有什么关系"，再提一句疑点；质疑最多一句，不要写成审计报告或逐条挑刺，不要一句话只有三五个字的电报体。
+6b. 口语但不油腻：禁止"哥们儿""家人们""绝绝子"这类称呼和网络梗；像懂行的同事，不像主播。
 7. 只写 AI：THEME 必须与 AI 直接相关（模型、算力、AI 产品、AI 政策、AI 公司）。火箭、汽车、脑机接口等非 AI 新闻即使很热也不写成 THEME，最多放进 TOP_PICKS。
 8. 读者看不到"历史记忆"这个东西：正文严禁出现"历史记忆""记忆里""记忆中"等字样。
 9. 与过去对比是可选项，不是必选项：只有当下方记忆里有带日期的原话、且与今天的事直接相关时才写，必须写出具体日期（如"12 月 3 日他还说…"）；严禁"上个月/之前/前几天/上周"这类模糊时间，严禁凭印象概括某人"一直在说"什么。没有可靠依据就不比，TAKE 直接讲影响。
@@ -601,13 +604,29 @@ def llm_call_xai(combined_jsonl: str, today_str: str, macro_info: str, tavily_in
     print(f"\n[xAI] Requesting {model_name} via Official SDK...", flush=True)
     client = Client(api_key=api_key)
 
+    import threading
     for attempt in range(1, 4):
+        # v18.5：前两次用主模型，第三次换备用模型，避免主模型整体卡死导致当天断供
+        use_model = model_name if attempt < 3 or model_name == XAI_FALLBACK_MODEL else XAI_FALLBACK_MODEL
+        if use_model != model_name:
+            print(f"[xAI] 第 {attempt} 次改用备用模型 {use_model}", flush=True)
         try:
-            chat = client.chat.create(model=model_name)
+            chat = client.chat.create(model=use_model)
             chat.append(system("You are a professional analytical bot. You strictly output in XML format as instructed."))
             chat.append(user(prompt))
 
-            result = chat.sample().content.strip()
+            t0 = time.time()
+            box = {}
+            def _run(c=chat):
+                try: box["r"] = c.sample().content.strip()
+                except Exception as ex: box["e"] = ex
+            th = threading.Thread(target=_run, daemon=True)   # daemon：卡死的请求不会拖住进程退出
+            th.start(); th.join(XAI_TIMEOUT_SEC)
+            if th.is_alive():
+                raise TimeoutError(f"{use_model} 超过 {XAI_TIMEOUT_SEC} 秒未返回")
+            if "e" in box: raise box["e"]
+            result = box["r"]
+            print(f"[xAI] 用时 {int(time.time() - t0)} 秒 (model={use_model})", flush=True)
 
             result = re.sub(r'<think>.*?</think>', '', result, flags=re.DOTALL | re.IGNORECASE).strip()
             result = re.sub(r'^`{3}(?:xml|jsonl|json)?\n', '', result, flags=re.MULTILINE)
@@ -803,7 +822,7 @@ def render_feishu_card(parsed_data: dict, today_str: str) -> bool:
     payload = {"msg_type": "interactive", "card": {
         "config": {"wide_screen_mode": True, "enable_forward": True},
         "header": {"title": {"content": f"昨晚硅谷在聊啥 | {today_str}", "tag": "plain_text"}, "template": "blue"},
-        "elements": el + [{"tag": "note", "elements": [{"tag": "plain_text", "content": "Powered by SocialData + xAI | v18.4"}]}]}}
+        "elements": el + [{"tag": "note", "elements": [{"tag": "plain_text", "content": "Powered by SocialData + xAI | v18.5"}]}]}}
     ok = True
     for url in webhooks:
         ok = _feishu_post(url, payload) and ok
@@ -998,7 +1017,7 @@ def search_with_pagination(query: str, max_pages: int = 3) -> list:
 # ==============================================================================
 def main():
     print("=" * 60, flush=True)
-    print(f"昨晚硅谷在聊啥 v18.4 (防重复出刊 + 写作纠偏) | model={XAI_MODEL}", flush=True)
+    print(f"昨晚硅谷在聊啥 v18.5 (Grok 4.7 + 超时兜底) | model={XAI_MODEL}", flush=True)
     print(f"Whales: {len(WHALE_ACCOUNTS)} | Experts: {len(EXPERT_ACCOUNTS)} | Total: {len(TARGET_SET)}", flush=True)
     print("=" * 60, flush=True)
 
@@ -1146,7 +1165,7 @@ def main():
             elif not (feishu_ok and wechat_ok):
                 # v18.2：部分渠道失败只发告警、不标红（12-23 首跑：飞书和 1 个微信号已送达，另 2 个微信 webhook 失效）
                 warn_only(f"日报已送达，但部分渠道失败（飞书={'OK' if feishu_ok else '失败'}，微信={'全部 OK' if wechat_ok else '有失败'}）")
-            print("\n🎉 V18.4 全链路执行完毕！", flush=True)
+            print("\n🎉 V18.5 全链路执行完毕！", flush=True)
         else:
             save_daily_data(today_str, formatted_feed, "")
             update_account_stats(formatted_feed, {})   # 账号活跃度照常记录，避免 HR 误判僵尸
