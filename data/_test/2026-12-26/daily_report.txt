@@ -1,0 +1,36 @@
+<REPORT>
+  <COVER title="马斯克把终点画在2027" prompt="A colossal limestone finish-line arch rises from an empty salt flat at dawn, photographed from ground level with a wide lens. The arch is cut from pale stone and brushed bronze, with a thin inlaid meridian like a racecourse marking that vanishes toward the horizon. One long human shadow stretches across the flat but no runner has arrived. A few tiny figures under the arch set the scale. Fine salt crust, cold metal edges, warm stone grain. Low raking sunlight, amber rim light, blue-gray shade, a little wind-blown dust. Quiet cinematic architecture, 8K detail, no neon, no purple haze, no robots, no readable lettering." insight="年份有了，打分的尺子没有。"/>
+  <PULSE>昨晚就记这一句：马斯克把几乎样样超过人定在2027，没给打分标准。</PULSE>
+  <THEMES>
+    <THEME type="milestone" emoji="📅">
+      <TITLE>他把超级智能的年份写死了</TITLE>
+      <HOOK>马斯克发了条短时间表，把数字超级智能——几乎样样强过人的AI——落到了具体年份。</HOOK>
+      <VOICE account="elonmusk" role="xAI创始人" tweet_id="2136330436267622853">2027年，它会在几乎所有事上超过几乎所有人，也许是所有事、所有人。 ❤️ 39072</VOICE>
+      <TAKE>11月23日他写过，数据饥饿——好用的训练数据不够——会是明年的难题。年份和缺口摆在一起，中间没有清单。哪些事量过，哪些还卡在数据上，都没写。没有清单，日历很好转发，没法核对。</TAKE>
+      <WATCH>看xAI会不会交出能对上2027的公开测试</WATCH>
+    </THEME>
+    <THEME type="advance" emoji="⚡">
+      <TITLE>训练用电，他拿来当成绩单</TITLE>
+      <HOOK>马斯克说SpaceX把训练算力——喂模型时那堆芯片——的用电又压下去了。</HOOK>
+      <VOICE account="elonmusk" role="SpaceX与xAI创始人" tweet_id="2136610716605878511">每一轮训练的用电，都比上一轮明显更省。 ❤️ 11149</VOICE>
+      <TAKE>11月28日他还说，代码会变便宜，电不会。真本事在算力和廉价电力。这条没写降了多少。没有比例，五个点和一半分不清。想跟踪，就盯每单位训练耗电有没有能对上的数。</TAKE>
+      <WATCH>盯下一轮是否公布每单位训练耗电</WATCH>
+    </THEME>
+    <THEME type="new" emoji="🤖">
+      <TITLE>Grok Bot被说成新员工了</TITLE>
+      <HOOK>圣诞节刚过，马斯克又发了一条教人怎么用Grok Bot的推文。</HOOK>
+      <VOICE account="elonmusk" role="xAI创始人" tweet_id="2136618679265804741">把最难的问题交给它，把它当成刚雇来的聪明员工，不是聊天机器人。 ❤️ 10930</VOICE>
+      <TAKE>12月23日他写的是送亲友一份礼物。开箱和代劳是两种买卖。这条没有耗时对比，也没有失败案例。投资人看到的是定位在变，不是能力被量过。若团队按官方口吻改文案，先问一句：交出去的那一步，出错了谁负责。</TAKE>
+      <WATCH>看官方文案会不会从聊天改成代劳</WATCH>
+    </THEME>
+  </THEMES>
+  <INVESTMENT_RADAR>
+  </INVESTMENT_RADAR>
+  <RISK_CHINA_VIEW>
+    <ITEM category="中国 AI 评价">模型追踪页给DeepSeek V4 Flash标了262K上下文，输入0.95美元、输出4美元（每百万token），但没写发布时间，不能当成昨夜新价。</ITEM>
+    <ITEM category="中国 AI 评价">同页列出通义Qwen3.5四个尺寸：0.8B、2B、4B、9B，上下文都是262K，页面未显示这是48小时内的发布。</ITEM>
+  </RISK_CHINA_VIEW>
+  <TOP_PICKS>
+    <TWEET account="simonw" role="开发者" tweet_id="2136490269990396083">圣诞快乐。我让Claude做了这段三维动画：一只鹈鹕带着铜管乐队，给一群舔着棒棒糖的海港海豹演奏经典圣诞颂歌。 ❤️ 157</TWEET>
+  </TOP_PICKS>
+</REPORT>
