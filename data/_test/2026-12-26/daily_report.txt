@@ -1,36 +1,39 @@
 <REPORT>
-  <COVER title="马斯克把终点画在2027" prompt="A colossal limestone finish-line arch rises from an empty salt flat at dawn, photographed from ground level with a wide lens. The arch is cut from pale stone and brushed bronze, with a thin inlaid meridian like a racecourse marking that vanishes toward the horizon. One long human shadow stretches across the flat but no runner has arrived. A few tiny figures under the arch set the scale. Fine salt crust, cold metal edges, warm stone grain. Low raking sunlight, amber rim light, blue-gray shade, a little wind-blown dust. Quiet cinematic architecture, 8K detail, no neon, no purple haze, no robots, no readable lettering." insight="年份有了，打分的尺子没有。"/>
-  <PULSE>昨晚就记这一句：马斯克把几乎样样超过人定在2027，没给打分标准。</PULSE>
+  <COVER title="训练成绩单，换成了电表" prompt="A photorealistic industrial-design photograph, 8K, cinematic lighting, of a silent AI training hall. Charcoal matte server racks recede in precise rows under a single warm tungsten aisle lamp. In the sharp foreground sit a brass kilowatt-hour meter, thick copper busbars, and pale ceramic insulators, metal brushed and slightly worn, catching a soft rim light. Heavy black cables drop into darkness like plumbing. Shallow depth of field, anamorphic highlights, cool steel and warm brass, no people. No neon, no purple haze, no robots, no skyline. The picture should feel expensive, physical, and quiet, as if the scoreboard were watts rather than a screen." insight="比参数更难抄的，可能是一度电。"/>
+  <PULSE>今天只记一句：马斯克在报训练用电，而且说一轮比一轮好。</PULSE>
   <THEMES>
-    <THEME type="milestone" emoji="📅">
-      <TITLE>他把超级智能的年份写死了</TITLE>
-      <HOOK>马斯克发了条短时间表，把数字超级智能——几乎样样强过人的AI——落到了具体年份。</HOOK>
-      <VOICE account="elonmusk" role="xAI创始人" tweet_id="2136330436267622853">2027年，它会在几乎所有事上超过几乎所有人，也许是所有事、所有人。 ❤️ 39072</VOICE>
-      <TAKE>11月23日他写过，数据饥饿——好用的训练数据不够——会是明年的难题。年份和缺口摆在一起，中间没有清单。哪些事量过，哪些还卡在数据上，都没写。没有清单，日历很好转发，没法核对。</TAKE>
-      <WATCH>看xAI会不会交出能对上2027的公开测试</WATCH>
-    </THEME>
     <THEME type="advance" emoji="⚡">
-      <TITLE>训练用电，他拿来当成绩单</TITLE>
-      <HOOK>马斯克说SpaceX把训练算力——喂模型时那堆芯片——的用电又压下去了。</HOOK>
-      <VOICE account="elonmusk" role="SpaceX与xAI创始人" tweet_id="2136610716605878511">每一轮训练的用电，都比上一轮明显更省。 ❤️ 11149</VOICE>
-      <TAKE>11月28日他还说，代码会变便宜，电不会。真本事在算力和廉价电力。这条没写降了多少。没有比例，五个点和一半分不清。想跟踪，就盯每单位训练耗电有没有能对上的数。</TAKE>
-      <WATCH>盯下一轮是否公布每单位训练耗电</WATCH>
+      <TITLE>训练用电，被他拿来当成绩</TITLE>
+      <HOOK>马斯克把一条训练侧更新发了出来，主体是算力怎么用电。</HOOK>
+      <VOICE account="elonmusk" role="SpaceX与xAI负责人" tweet_id="2136610716605878511">SpaceX团队让每一轮训练算力的用电，都比上一轮明显更好。 ❤️ 11822</VOICE>
+      <TAKE>11月28日他写过，代码会变便宜，电不会，难被拿走的是算力和便宜电力。这句像在交作业，但没给任何度数或比例。做模型的人，也许要先问一度电能干多少活。</TAKE>
+      <WATCH>看同行会不会跟着公布训练度电，而不只是参数。</WATCH>
     </THEME>
-    <THEME type="new" emoji="🤖">
-      <TITLE>Grok Bot被说成新员工了</TITLE>
-      <HOOK>圣诞节刚过，马斯克又发了一条教人怎么用Grok Bot的推文。</HOOK>
-      <VOICE account="elonmusk" role="xAI创始人" tweet_id="2136618679265804741">把最难的问题交给它，把它当成刚雇来的聪明员工，不是聊天机器人。 ❤️ 10930</VOICE>
-      <TAKE>12月23日他写的是送亲友一份礼物。开箱和代劳是两种买卖。这条没有耗时对比，也没有失败案例。投资人看到的是定位在变，不是能力被量过。若团队按官方口吻改文案，先问一句：交出去的那一步，出错了谁负责。</TAKE>
-      <WATCH>看官方文案会不会从聊天改成代劳</WATCH>
+    <THEME type="new" emoji="📅">
+      <TITLE>超级智能，他直接写死年份</TITLE>
+      <HOOK>马斯克发布了对数字超级智能时间点的判断，帖子很短，没有解释路径。</HOOK>
+      <VOICE account="elonmusk" role="xAI创始人" tweet_id="2136330436267622853">数字超级智能将在2027年，几乎所有事情上都超过几乎所有人，也许是全部。 ❤️ 39421</VOICE>
+      <TAKE>若把这句当真，招聘和合规的准备期大概只剩一年。它没区分哪类工作先被超过。你可以拿它当倒计时，别拿它当施工图。</TAKE>
+    </THEME>
+    <THEME type="new" emoji="🧰">
+      <TITLE>把Grok当新员工来用</TITLE>
+      <HOOK>马斯克在推销一种用法：把最难的题直接丢给Grok Bot。</HOOK>
+      <VOICE account="elonmusk" role="xAI创始人" tweet_id="2136618679265804741">别当聊天机器人，当成你刚雇的、又聪明又专注的员工。 ❤️ 12038</VOICE>
+      <TAKE>真按这个用法，比的是能不能交付，不是回答好不好听。代理——简单说就是能自己干活的软件——卡人的是权限和出错谁负责，帖子里都没写。上手之前，先划清它能碰哪些系统。</TAKE>
+      <WATCH>看付费用户会不会真拿它替代一个初级岗位。</WATCH>
     </THEME>
   </THEMES>
   <INVESTMENT_RADAR>
+    <ITEM company="Otter.ai" business="企业级AI公司，具体业务未披露" deal="轮次未披露，3.2亿美元，领投方未披露" valuation="未披露">押注企业会持续为AI工具付费，属于办公自动化这条线。</ITEM>
+    <ITEM company="Terra Security" business="持续测试AI代理攻击面" deal="并购，媒体报道约5亿至5.5亿美元，官方未披露" valuation="未披露">押注代理一上线，攻击面测试就会变成长期开支。</ITEM>
+    <ITEM company="Lumina AI Group" business="具体业务未披露" deal="SPAC合并，约5亿美元，对手方Future Money" valuation="未披露">金额清楚，押哪类AI素材没写，先当上市通道看。</ITEM>
   </INVESTMENT_RADAR>
   <RISK_CHINA_VIEW>
-    <ITEM category="中国 AI 评价">模型追踪页给DeepSeek V4 Flash标了262K上下文，输入0.95美元、输出4美元（每百万token），但没写发布时间，不能当成昨夜新价。</ITEM>
-    <ITEM category="中国 AI 评价">同页列出通义Qwen3.5四个尺寸：0.8B、2B、4B、9B，上下文都是262K，页面未显示这是48小时内的发布。</ITEM>
+    <ITEM category="中国 AI 评价">腾讯混元Hy4.1 Flash报220B参数、12B激活，OSWorld 2.1得分74.9%，比Hy4 Flash高6.8个百分点。</ITEM>
+    <ITEM category="中国 AI 评价">腾讯混元API仍是输入每百万token 0.5元、输出每百万token 2元，开源这次没跟着涨价。</ITEM>
+    <ITEM category="中国 AI 评价">DeepSeek被传估值2500亿美元、瞄准上海IPO，但该报道标明尚未确认。</ITEM>
   </RISK_CHINA_VIEW>
   <TOP_PICKS>
-    <TWEET account="simonw" role="开发者" tweet_id="2136490269990396083">圣诞快乐。我让Claude做了这段三维动画：一只鹈鹕带着铜管乐队，给一群舔着棒棒糖的海港海豹演奏经典圣诞颂歌。 ❤️ 157</TWEET>
+    <TWEET account="simonw" role="独立开发者" tweet_id="2136490269990396083">圣诞快乐！我让Claude做了这个3D动画：一只鹈鹕铜管乐队，给一群舔棒棒糖的海豹演奏经典圣诞颂歌。 ❤️ 163</TWEET>
   </TOP_PICKS>
 </REPORT>
