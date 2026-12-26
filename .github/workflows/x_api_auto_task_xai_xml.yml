@@ -1,8 +1,11 @@
-name: 硅谷情报局自动任务 (V18.1 SocialData 数据源)
+name: 硅谷情报局自动任务 (V18.4)
 
+# 触发方式（v18.3）：
+#   主：外部定时器（cron-job.org）每天北京时间 06:30 调用 GitHub API 触发 workflow_dispatch，准点。
+#   备：GitHub 自带定时，北京时间 07:41。若主触发已出刊，脚本检测到当天存档会直接跳过，不会重复推送。
 on:
   schedule:
-    - cron: '50 22 * * *'   # UTC 22:50 = 北京时间 06:50（错开整点排队高峰）
+    - cron: '41 23 * * *'   # UTC 23:41 = 北京时间 07:41（兜底；GitHub 定时在高峰期常延迟甚至丢弃）
   workflow_dispatch:
     inputs:
       test_mode:
@@ -13,6 +16,11 @@ on:
 
 permissions:
   contents: write
+
+# 同一时间只跑一个实例：主备两次触发挨得近时，后一个排队等前一个结束，再由脚本判断是否跳过
+concurrency:
+  group: daily-intelligence
+  cancel-in-progress: false
 
 jobs:
   build-and-run:
