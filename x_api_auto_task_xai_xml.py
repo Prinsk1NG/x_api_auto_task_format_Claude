@@ -38,7 +38,7 @@ from xai_sdk.chat import user, system
 TEST_MODE = os.getenv("TEST_MODE_ENV", "false").lower() == "true"
 XAI_MODEL = os.getenv("XAI_MODEL") or "grok-4.7"   # v18.5：默认升级到 4.7（12-26 测试：引用全部可核实，但单次约 5 分钟）
 XAI_FALLBACK_MODEL = os.getenv("XAI_FALLBACK_MODEL") or "grok-4.20-0309-reasoning"   # 主模型超时/报错时最后一次重试用它
-XAI_TIMEOUT_SEC = int(os.getenv("XAI_TIMEOUT_SEC", "480"))   # 单次请求最长等待 8 分钟   # v18: 模型名可由 Secret/Env 覆盖，换模型不用改代码
+XAI_TIMEOUT_SEC = int(os.getenv("XAI_TIMEOUT_SEC", "660"))   # 单次请求最长等待 11 分钟（12-26 测试单次 348 秒，正式数据量更大）   # v18: 模型名可由 Secret/Env 覆盖，换模型不用改代码
 RUN_ERRORS = []   # v18: 收集上游报错，失败时一并推送告警
 
 def _alert(text: str):
@@ -110,6 +110,22 @@ if TEST_MODE:
 TARGET_SET = set(WHALE_ACCOUNTS + EXPERT_ACCOUNTS)
 
 # ── v16/v17 近期上下文加载（供反重复护栏 + 新鲜度衰减使用）───────────
+def load_recent_tweet_ids(days: int = 3) -> set:
+    """v18.6：近 N 天正式日报里已引用过的推文 id（主题原话 + 彩蛋）。用于代码层跨天去重：
+    Grok 4.7 在 12-26 两次测试中都无视 prompt 去重规则，把前一天已写过的马斯克 2027 推文又写成主题。"""
+    ids = set()
+    tz = timezone(timedelta(hours=8))
+    today = datetime.now(tz).date()
+    for i in range(1, days + 1):
+        fp = Path(f"data/{(today - timedelta(days=i)).isoformat()}/daily_report.txt")
+        if fp.exists():
+            ids.update(re.findall(r'tweet_id\s*=\s*["\']?(\d{6,})', fp.read_text(encoding="utf-8", errors="ignore")))
+    # 当天正式存档（测试模式会读到当天已出刊的那份）
+    fp = Path(f"data/{today.isoformat()}/daily_report.txt")
+    if TEST_MODE and fp.exists():
+        ids.update(re.findall(r'tweet_id\s*=\s*["\']?(\d{6,})', fp.read_text(encoding="utf-8", errors="ignore")))
+    return ids
+
 def load_recent_themes(days: int = 7) -> list:
     """v17 升级：读过去 N 天 <THEME> 完整结构，返回语义指纹（TITLE + NARRATIVE 前 40 字）。
     用于 Prompt 语义级反重复护栏——单靠关键词已无法拦截 Agent 这种通用词。"""
@@ -682,6 +698,8 @@ def _overlap(a: str, b: str) -> float:
 # 禁用套话：出现在 DEBATE 里基本等于模型在编"共识/分歧"
 _BOILERPLATE = ("行业新共识", "行业已形成共识", "大佬们仍在", "市场一致解读", "最新共识")
 
+_RECENT_IDS: set = set()
+
 def parse_llm_xml(xml_text: str) -> dict:
     data = {"cover": {"title": "", "prompt": "", "insight": ""}, "pulse": "", "themes": [],
             "investment_radar": [], "risk_china_view": [], "top_picks": []}
@@ -719,6 +737,10 @@ def parse_llm_xml(xml_text: str) -> dict:
                        or any(b in debate for b in _BOILERPLATE)):
             debate = ""
 
+        # v18.6：代码层跨天去重——主题的原话推文近 3 天已经用过，整条主题丢弃
+        if voices and all(v["tweet_id"] and v["tweet_id"] in _RECENT_IDS for v in voices):
+            print(f"  ✂️ [跨天去重] 丢弃已写过的主题：{_tag(body, 'TITLE')[:24]}", flush=True)
+            continue
         data["themes"].append({"type": theme_type, "emoji": a.get("emoji", "🔥"), "title": _tag(body, "TITLE"),
                                "hook": hook, "tweets": voices, "take": take, "debate": debate, "watch": watch,
                                "narrative": hook})   # narrative 字段保留给 load_recent_themes 等旧逻辑
@@ -731,10 +753,13 @@ def parse_llm_xml(xml_text: str) -> dict:
             a["content"] = item.group(2).strip()
             target_list.append(a)
     extract_items("INVESTMENT_RADAR", data["investment_radar"])
+    # v18.6：业务说不清的交易不收（12-26 测试出现"具体业务未披露"的条目）
+    data["investment_radar"] = [it for it in data["investment_radar"]
+                                if not it.get("company") or "未披露" not in it.get("business", "")]
     extract_items("RISK_CHINA_VIEW", data["risk_china_view"])
 
-    # ④ TOP_PICKS 与 THEME 去重：同 tweet_id 或内容重叠 >50% 的直接剔除
-    used_ids = {v["tweet_id"] for th in data["themes"] for v in th["tweets"] if v["tweet_id"]}
+    # ④ TOP_PICKS 与 THEME 去重：同 tweet_id 或内容重叠 >50% 的直接剔除；近 3 天用过的推文也剔除
+    used_ids = {v["tweet_id"] for th in data["themes"] for v in th["tweets"] if v["tweet_id"]} | _RECENT_IDS
     theme_text = " ".join(th["title"] + th["hook"] + th["take"] + "".join(v["content"] for v in th["tweets"])
                           for th in data["themes"])
     for t in _quotes(_tag(xml_text, "TOP_PICKS"), "TWEET"):
@@ -822,7 +847,7 @@ def render_feishu_card(parsed_data: dict, today_str: str) -> bool:
     payload = {"msg_type": "interactive", "card": {
         "config": {"wide_screen_mode": True, "enable_forward": True},
         "header": {"title": {"content": f"昨晚硅谷在聊啥 | {today_str}", "tag": "plain_text"}, "template": "blue"},
-        "elements": el + [{"tag": "note", "elements": [{"tag": "plain_text", "content": "Powered by SocialData + xAI | v18.5"}]}]}}
+        "elements": el + [{"tag": "note", "elements": [{"tag": "plain_text", "content": "Powered by SocialData + xAI | v18.6"}]}]}}
     ok = True
     for url in webhooks:
         ok = _feishu_post(url, payload) and ok
@@ -1017,7 +1042,7 @@ def search_with_pagination(query: str, max_pages: int = 3) -> list:
 # ==============================================================================
 def main():
     print("=" * 60, flush=True)
-    print(f"昨晚硅谷在聊啥 v18.5 (Grok 4.7 + 超时兜底) | model={XAI_MODEL}", flush=True)
+    print(f"昨晚硅谷在聊啥 v18.6 (Grok 4.7 + 跨天去重) | model={XAI_MODEL}", flush=True)
     print(f"Whales: {len(WHALE_ACCOUNTS)} | Experts: {len(EXPERT_ACCOUNTS)} | Total: {len(TARGET_SET)}", flush=True)
     print("=" * 60, flush=True)
 
@@ -1130,6 +1155,8 @@ def main():
         xml_result = llm_call_xai(combined_jsonl, today_str, macro_info, tavily_info,
                                   memory_context, recent_themes_str)
         if xml_result:
+            global _RECENT_IDS
+            _RECENT_IDS = load_recent_tweet_ids(3)
             parsed_data = parse_llm_xml(xml_result)
 
             # v16 新增：今日 vs 昨日 diff
@@ -1165,7 +1192,7 @@ def main():
             elif not (feishu_ok and wechat_ok):
                 # v18.2：部分渠道失败只发告警、不标红（12-23 首跑：飞书和 1 个微信号已送达，另 2 个微信 webhook 失效）
                 warn_only(f"日报已送达，但部分渠道失败（飞书={'OK' if feishu_ok else '失败'}，微信={'全部 OK' if wechat_ok else '有失败'}）")
-            print("\n🎉 V18.5 全链路执行完毕！", flush=True)
+            print("\n🎉 V18.6 全链路执行完毕！", flush=True)
         else:
             save_daily_data(today_str, formatted_feed, "")
             update_account_stats(formatted_feed, {})   # 账号活跃度照常记录，避免 HR 误判僵尸
