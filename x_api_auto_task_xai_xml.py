@@ -503,14 +503,15 @@ def _build_xml_prompt(combined_jsonl: str, today_str: str, macro_info: str,
 你的角色：一个懂行、会讲故事的朋友，在给他转述"昨晚硅谷在吵什么"。不是写研报，不是写公文。
 
 【写作风格】(决定读者愿不愿意读完)
-1. 说人话：专业术语第一次出现时，顺手用半句大白话解释（如"Managed Agents——简单说就是帮你托管、半夜不会悄悄挂掉的 AI 助手"）。
+1. 说人话：专业术语第一次出现时，顺手用半句大白话解释（格式如"<术语>——简单说就是<一句大白话>"）。
 2. 禁用套话：TITLE / HOOK / TAKE 里禁止出现"范式""叙事""赋能""杠杆""底层逻辑""闭环""生态位""深度推进""行业新共识是""大佬们仍在激烈争论"。
 3. 允许有态度、有梗：每个主题最多一个类比或一句轻吐槽，但事实必须准确，不夸大、不编造。
-4. 标题像朋友圈标题，不像论文标题：✅"Mistral：你的 AI 助手凌晨三点挂了，你都不知道" ❌"生产级 Managed Agents 应对凌晨 3 点崩溃"。
+4. 标题像朋友圈标题，不像论文标题：用一句大白话点出"变了什么"，不要堆英文术语。（注意：本 prompt 里的任何示例都只是格式示意，严禁把示例里的词句写进正文。）
 5. 短句优先，一句话只讲一件事。
 6. 口语但不油腻：禁止"哥们儿""家人们""绝绝子"这类称呼和网络梗；像懂行的同事，不像主播。
 7. 只写 AI：THEME 必须与 AI 直接相关（模型、算力、AI 产品、AI 政策、AI 公司）。火箭、汽车、脑机接口等非 AI 新闻即使很热也不写成 THEME，最多放进 TOP_PICKS。
-8. 读者看不到"历史记忆"这个东西：正文严禁出现"历史记忆""记忆里""记忆中"等字样。要做对比，写成"X 上个月还说…"，且只能引用下方记忆里真实存在的内容，不确定就不写。
+8. 读者看不到"历史记忆"这个东西：正文严禁出现"历史记忆""记忆里""记忆中"等字样。
+9. 与过去对比是可选项，不是必选项：只有当下方记忆里有带日期的原话、且与今天的事直接相关时才写，必须写出具体日期（如"12 月 3 日他还说…"）；严禁"上个月/之前/前几天/上周"这类模糊时间，严禁凭印象概括某人"一直在说"什么。没有可靠依据就不比，TAKE 直接讲影响。
 
 🚨【信息分工铁律】(本期最重要的规则，违反等于任务失败)
 每个 THEME 由 HOOK / VOICE / TAKE 三块组成，三块之间严禁出现同一条信息：
@@ -530,6 +531,10 @@ def _build_xml_prompt(combined_jsonl: str, today_str: str, macro_info: str,
 # 近 7 日主题指纹（按日期倒序）:
 {recent_themes_str if recent_themes_str else "（无历史数据，首次运行）"}
 
+🚨【跨天去重】
+- 同一家公司的同类新闻（如同一产品又做了一个新 demo），3 天内最多当一次 THEME；再出现只能是实质性新进展，且 HOOK 第一句必须说清"这次新在哪"。
+- 近 3 天当过 THEME 的事件，不得再进 TOP_PICKS。
+
 🚨【跨板块去重】
 - TOP_PICKS 里的推文，tweet_id 不得与任何 THEME 的 VOICE 相同；内容也不能是某个 THEME 已讲过的同一件事。TOP_PICKS 的定位是"没成主题、但单条很有意思"的边角料。
 - INVESTMENT_RADAR / RISK_CHINA_VIEW 不得复述 THEME 已讲的事件；如必须提及，一句话带过并写"见上文"。
@@ -538,7 +543,7 @@ def _build_xml_prompt(combined_jsonl: str, today_str: str, macro_info: str,
 - THEME 3-5 个。信号不足宁可 3 个，严禁凑数。
 - 每个 THEME 的 VOICE 1-2 条（来自不同账号更好）。
 - TOP_PICKS 最多 5 条：必须与 AI 相关；不要选只有链接、表情或"@某人 一句话"的回复；同一作者最多 1 条。宁可少选。
-- INVESTMENT_RADAR 2-4 条，只选与 AI 相关的交易，优先选和今天 THEME 或近期热点相关的；每条按下方格式写全，素材里没有的信息（如估值）写"未披露"，严禁编造业务或估值。
+- INVESTMENT_RADAR 0-4 条，宁缺毋滥：只收录素材中有明确金额的 AI 融资或并购；没有金额、没有具体公司名、或只是"某公司面临压力/估值被质疑"这类新闻一律不收。business 写被投/被收购公司的主营业务；素材里没有的信息（如估值）写"未披露"，严禁编造。
 - RISK_CHINA_VIEW 1-3 条，"中国 AI 评价"必须出现具体中国公司名和具体数字。
 
 【THEME type 枚举】只能取 new / shift / advance / milestone 之一（严格小写）：
@@ -719,7 +724,7 @@ def parse_llm_xml(xml_text: str) -> dict:
             continue
         # v18.2：代码兜底——同一作者只留 1 条；去掉链接 / 表情占主体、或以 @ 开头的短回复
         body = re.sub(r'https?://\S+|❤️.*|@\w+', '', t["content"]).strip()
-        if any(p["account"].lower() == t["account"].lower() for p in data["top_picks"]) or len(body) < 12 or t["content"].lstrip().startswith("@"):
+        if any(p["account"].lower() == t["account"].lower() for p in data["top_picks"]) or len(body) < 20 or t["content"].lstrip().startswith("@"):
             print(f"  ✂️ [去重] TOP_PICKS 剔除低信息量或同作者重复 @{t['account']}", flush=True)
             continue
         data["top_picks"].append(t)
@@ -798,7 +803,7 @@ def render_feishu_card(parsed_data: dict, today_str: str) -> bool:
     payload = {"msg_type": "interactive", "card": {
         "config": {"wide_screen_mode": True, "enable_forward": True},
         "header": {"title": {"content": f"昨晚硅谷在聊啥 | {today_str}", "tag": "plain_text"}, "template": "blue"},
-        "elements": el + [{"tag": "note", "elements": [{"tag": "plain_text", "content": "Powered by SocialData + xAI | v18.3"}]}]}}
+        "elements": el + [{"tag": "note", "elements": [{"tag": "plain_text", "content": "Powered by SocialData + xAI | v18.4"}]}]}}
     ok = True
     for url in webhooks:
         ok = _feishu_post(url, payload) and ok
@@ -993,7 +998,7 @@ def search_with_pagination(query: str, max_pages: int = 3) -> list:
 # ==============================================================================
 def main():
     print("=" * 60, flush=True)
-    print(f"昨晚硅谷在聊啥 v18.3 (SocialData + AI 聚焦 + 测试隔离) | model={XAI_MODEL}", flush=True)
+    print(f"昨晚硅谷在聊啥 v18.4 (防重复出刊 + 写作纠偏) | model={XAI_MODEL}", flush=True)
     print(f"Whales: {len(WHALE_ACCOUNTS)} | Experts: {len(EXPERT_ACCOUNTS)} | Total: {len(TARGET_SET)}", flush=True)
     print("=" * 60, flush=True)
 
@@ -1001,6 +1006,12 @@ def main():
         fail_loudly("未配置 SOCIALDATA_API_KEY 或 whales/experts 名单为空")
 
     today_str, _ = get_dates()
+
+    # v18.3：防重复出刊。外部定时器（主）和 GitHub 自带定时（备）都可能触发，
+    # 只要今天的正式日报已存档，后到的那次直接退出，不抓取、不付费、不推送。
+    if not TEST_MODE and (archive_dir(today_str) / "daily_report.txt").exists():
+        print(f"✅ 今日 {today_str} 日报已出刊，本次触发跳过。", flush=True)
+        return
 
     # ---------------------------------------------------------
     # 🎯 步骤 1: 只抓原创推文，带翻页（砍掉回响查询）
@@ -1135,7 +1146,7 @@ def main():
             elif not (feishu_ok and wechat_ok):
                 # v18.2：部分渠道失败只发告警、不标红（12-23 首跑：飞书和 1 个微信号已送达，另 2 个微信 webhook 失效）
                 warn_only(f"日报已送达，但部分渠道失败（飞书={'OK' if feishu_ok else '失败'}，微信={'全部 OK' if wechat_ok else '有失败'}）")
-            print("\n🎉 V18.3 全链路执行完毕！", flush=True)
+            print("\n🎉 V18.4 全链路执行完毕！", flush=True)
         else:
             save_daily_data(today_str, formatted_feed, "")
             update_account_stats(formatted_feed, {})   # 账号活跃度照常记录，避免 HR 误判僵尸
