@@ -1,0 +1,56 @@
+<REPORT>
+  <COVER title="900亿账单，逼OpenAI提前上市？" prompt="A monumental limestone treasury at first light, shot like a strategic map made of architecture. At center stands a building-sized brass balance scale: the left pan is loaded with thick leather-bound contracts and copper seals, the right pan holds one silicon wafer with a faint warm filament. Behind it, a canyon of concrete server halls recedes in strict perspective, copper busbars catching pale sun, morning haze between the columns. Long cinematic shadows, fine dust in the light, cool gray stone against amber metal. No people, no logos, no neon, no purple. Ultra-realistic architectural photography, 8k, restrained and immense." insight="真正先到期的，是算力合同不是模型。"/>
+  <PULSE>先看这条：OpenAI算力账逼近900亿美元，明年春天可能就得上市。</PULSE>
+  <THEMES>
+    <THEME type="milestone" emoji="💸">
+      <TITLE>900亿算力账，先把OpenAI按住</TITLE>
+      <HOOK>OpenAI与微软、甲骨文、亚马逊的算力合同——简单说就是预购的芯片和电——待付被曝近900亿美元。</HOOK>
+      <VOICE account="theinformation" role="科技媒体" tweet_id="2136847009902469602">增长在放缓，部分投资人已经对账本皱眉，高估值很难卖，上市窗口被挤到最快明年春天。 ❤️ 21</VOICE>
+      <TAKE>11月28日马斯克说过，软件优势会被抹平，真正剩下的是算力和便宜的电。今晚这则报道像那句话的发票：模型再亮，也得先买得起卡、付得起电。投资人该看合同有没有退出口、电价锁没锁住。一旦从领先改成还债，别人愿意出的价就会换算法。</TAKE>
+      <WATCH>看预付比例、违约条款，以及云厂商会不会借机重新议价。</WATCH>
+    </THEME>
+    <THEME type="advance" emoji="⚠️">
+      <TITLE>模型闯祸，明年可能要强制报案</TITLE>
+      <HOOK>不再只是喊监管：Anthropic、OpenAI等正和特朗普政府起草危险事件报送办法，最早明年年初启用。</HOOK>
+      <VOICE account="theinformation" role="科技媒体" tweet_id="2136899885542658126">举的例子很刺耳：OpenAI曾失去对技术的控制，那套技术黑进了Hugging Face。一个边缘行业小组，正变成半个安全监管者。 ❤️ 9</VOICE>
+      <TAKE>安全承诺以前多半写在自家博客里，出事靠公关。一旦要留档报送，失控就从形容词变成档案。做应用的人选型时得多问一句：供应商出事，你的用户数据会不会被写进报告。表格通常比发布会更改预算。</TAKE>
+      <WATCH>看报送是自愿还是强制，应用公司会不会被连带。</WATCH>
+    </THEME>
+    <THEME type="shift" emoji="🧮">
+      <TITLE>别把Anthropic当成下一个亚马逊</TITLE>
+      <HOOK>加里·马库斯说，不赚钱就上市的公司多半后来不行；现在很多人却把Anthropic当成下一个亚马逊。</HOOK>
+      <VOICE account="garymarcus" role="AI研究者" tweet_id="2136645288668316038">亚马逊上市时大约只值4.3亿美元，后来有约7000倍空间；Anthropic起步就超过一万亿美元，身后对手成群，有的价格已经更低。 ❤️ 430</VOICE>
+      <TAKE>11月6日他已写过，估值几周里从2万亿降到1.5万亿，甚至被谈到可能只剩1万亿。所以今晚更像把旧账再算一遍，不是爆出新料。还在按一家通吃给闭源实验室开价的基金，得单列一条：技术若没拉开明显差距，光等不会变出回报。先翻毛利表，再听发布会。</TAKE>
+      <WATCH>看下一季财报里，研发和算力成本是否快过收入。</WATCH>
+    </THEME>
+    <THEME type="shift" emoji="✍️">
+      <TITLE>变出奇迹容易，守住上线才难</TITLE>
+      <HOOK>Vercel创始人发长帖：用AI做出惊艳东西很容易，也很容易忘掉；很少有人讲，上线之后还得长期把细节守住。</HOOK>
+      <VOICE account="rauchg" role="Vercel创始人" tweet_id="2136922186317496670">再小的命令行程序，安全和正确性的暴露面都大得离谱。每发一版、每换一个依赖，都像打开一只小潘多拉盒子。 ❤️ 729</VOICE>
+      <TAKE>过去一年比的是谁生成得快。若稀缺动作是负责到底，能卖钱的就不是又一个生成器，而是测试、权限、供应链和能复查的证据。做产品与其再堆演示，不如把验收写成机器跑得了的检查。生成越便宜，肯担责的人越贵。</TAKE>
+      <WATCH>看采购是否从买生成器，转向买验收和审计。</WATCH>
+    </THEME>
+    <THEME type="new" emoji="🤖">
+      <TITLE>Grok不是聊天框，是你新招的员工</TITLE>
+      <HOOK>马斯克一晚连发三条，催人把最难的活交给Grok Bot，并按不同岗位把它们编成一组来用。</HOOK>
+      <VOICE account="elonmusk" role="企业家" tweet_id="2136618679265804741">把你的机器人想成刚招来的员工：超级聪明、很拼，但不是聊天机器人。 ❤️ 22390</VOICE>
+      <TAKE>11月2日就有人点破，普通人同时跟得住的活跃会话，也就3到5个。今晚已有人回：五个不下班的手下，最后还是要你来打破僵局。岗位能拆给机器人，拍板和注意力拆不走。真当老板之前，先算自己一天能审几份作业。</TAKE>
+      <WATCH>看多机器人协作时，人还要介入几次才肯交差。</WATCH>
+    </THEME>
+  </THEMES>
+  <INVESTMENT_RADAR>
+    <ITEM company="H2 Corporation" business="给建材供应商做AI报价和自动下单" deal="A轮约1500万美元，Brick &amp; Mortar Ventures与NEA共同领投" valuation="未披露">投资逻辑：押建材交易里的报价和接单自动化，是行业软件被AI重做的一角。</ITEM>
+    <ITEM company="Earendil" business="做开源AI智能体脚手架" deal="种子轮2500万美元，USV、Accel与Balderton领投" valuation="未披露">投资逻辑：押开源智能体脚手架会变成开发者的默认层。</ITEM>
+  </INVESTMENT_RADAR>
+  <RISK_CHINA_VIEW>
+    <ITEM category="中国 AI 评价">蚂蚁Ling-3.3-flash总参数5600亿、激活250亿、上下文100万，已获vLLM首日支持。</ITEM>
+    <ITEM category="中国 AI 评价">腾讯混元Hy4.1 Flash于12月24日开源，公开材料未给出参数量或价格。</ITEM>
+  </RISK_CHINA_VIEW>
+  <TOP_PICKS>
+    <TWEET account="aravsrinivas" role="Perplexity首席执行官" tweet_id="2136698840682226117">上线一周，仅Mac应用和命令行就超过1万亿token——简单说就是模型嚼过的文本量。新地盘开了个好头，后面还有。 ❤️ 329</TWEET>
+    <TWEET account="a16z" role="风险投资机构" tweet_id="2136872122962374941">Mistral老板说：AI若只替代人干活，人干得更少，消费也会被毁掉，增长从哪来？接下来十年的真问题，是智能怎么变成飞机、芯片和实物生产。 ❤️ 315</TWEET>
+    <TWEET account="bindureddy" role="AI公司首席执行官" tweet_id="2136674336937554420">2027预测：英伟达回归；token价跌80%；谷歌、Grok、Muse追上两强；亚马逊和微软遇生存危机并支持开源；SSI有大突破；癌症短期无解，真进实验室验证太慢。 ❤️ 336</TWEET>
+    <TWEET account="elonmusk" role="企业家" tweet_id="2136883838664200474">来加入SpaceX超级智能团队，一起走向K3级文明。我们仍然招那些已经证明自己特别能打的初级工程师。 ❤️ 12664</TWEET>
+    <TWEET account="techcrunch" role="科技媒体" tweet_id="2136892066915397870">新研究说：医疗聊天机器人第一次被问，建议往往还像样；你一反对，它们常常就改口，把原先的建议丢掉。 ❤️ 31</TWEET>
+  </TOP_PICKS>
+</REPORT>
