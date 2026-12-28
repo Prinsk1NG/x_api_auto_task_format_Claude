@@ -1,0 +1,55 @@
+<REPORT>
+  <COVER title="编程套件昨天吃掉一万亿" prompt="A quiet editorial still life about one day consuming a trillion tokens. Soft north light falls on a matte graphite table. A tall clear glass cylinder, marked with nine faint day notches, overflows at the last notch with countless tiny silver spheres, each sphere a token, spilling into a precise pale grid. Three brushed-aluminum devices, a laptop, a desktop slab, and a slim terminal, stand in a row, joined by hair-thin glass fibers and small frosted neural nodes. No people, no logos, no neon, no purple, no night city. Cool silver, paper white, and stone gray. Cinematic, 8K, shallow focus, exact and calm." insight="用量涨得比演示快，开源模型在免费加油。"/>
+  <PULSE>昨晚最狠的数字：一个编程套件，一天烧掉一万亿 token。</PULSE>
+  <THEMES>
+    <THEME type="milestone" emoji="🔥">
+      <TITLE>编程套件，一天吃掉一万亿</TITLE>
+      <HOOK>Perplexity 的多模型编程套件上线九天，调用量跨过两万亿 token，昨天一天就占了一万亿。</HOOK>
+      <VOICE account="aravsrinivas" role="Perplexity首席执行官" tweet_id="2137298142605578241">应大家要求：付费用户把 DeepSeek Flash 或 Amazon Ergo 选成编排模型，到 1 月 31 日前不收 token 费，另有 1000 美元节日额度。 ❤️ 250</VOICE>
+      <TAKE>套件把开源权重和前沿模型放进同一个编排位。用量冲得越快，谁来调度就越像渠道之争，不是再做一个演示。补贴期的调用量别直接当成收入。到期后用户还愿不愿意自己付费留下来，才是这笔账。</TAKE>
+      <WATCH>看补贴结束后，开源编排位还留不留得住。</WATCH>
+    </THEME>
+    <THEME type="advance" emoji="⚡">
+      <TITLE>听到五千张卡，下巴掉了</TITLE>
+      <HOOK>a16z 转了 Lambert 的话：中国实验室技术很好，缺的是算力。</HOOK>
+      <VOICE account="a16z" role="风险投资机构" tweet_id="2137210195650744473">你说 OpenAI 一个普通研究员随时能用约 5000 张 H100 当量，对方下巴掉到地上，说理解不了。 ❤️ 261</VOICE>
+      <TAKE>11 月 27 日的独家报道写过一条路：数据中心租给非中国第三方，再把算力租回来。今天多的是一个人能摸到的刻度。别据此断定开源侧没东西，也别只看总卡数新闻稿。</TAKE>
+      <WATCH>看人均可调用算力，别只看总卡数。</WATCH>
+    </THEME>
+    <THEME type="new" emoji="🌱">
+      <TITLE>最强模型，开始挑人收费</TITLE>
+      <HOOK>OpenAI 最强的 GPT-Ada 不再只做展示，开始向选定客户收费开放。</HOOK>
+      <VOICE account="theinformation" role="科技媒体" tweet_id="2137254691339714645">限量放出像一扇窗：安全和安保顾虑越大，最强模型越不会一次铺开。 ❤️ 13</VOICE>
+      <TAKE>推文没写价格，也没写名单有多大。能看演示和能买到资格，不是同一件事。对做产品的人，最强档可能先是少数人的配额。先看名额扩不扩，再谈能力榜。</TAKE>
+      <WATCH>看 Ada 名额会不会扩到普通接口。</WATCH>
+    </THEME>
+    <THEME type="milestone" emoji="🧩">
+      <TITLE>数论难题的证明，他贴出来了</TITLE>
+      <HOOK>Brockman 贴出 BSD 猜想的完整证明——简单说就是判断椭圆曲线有多复杂。核验与否，推文没写。</HOOK>
+      <VOICE account="gdb" role="OpenAI联合创始人" tweet_id="2137015359102402842">代码往往就够了，多得让人意外。 ❤️ 4527</VOICE>
+      <TAKE>这是千禧年七大数学难题之一。贴出来不等于被数学界收下。11 月 22 日已有与模型合作证明黎曼猜想的声明，难题正变成发布素材。这篇没点名模型，也没写形式化核验。先看能不能被别人复现。</TAKE>
+      <WATCH>看这份证明能否被独立复现。</WATCH>
+    </THEME>
+    <THEME type="advance" emoji="⚖️">
+      <TITLE>它能当真相的终审吗</TITLE>
+      <HOOK>同一晚，有人把 AI 往真相裁决者上推，有人说专家的活它还早。</HOOK>
+      <VOICE account="chamath" role="风险投资人" tweet_id="2137005503230382456">专家在有些事上仍值得信。但 AI 可以成为最终的真相仲裁者。 ❤️ 2050</VOICE>
+      <VOICE account="garymarcus" role="AI批评者" tweet_id="2137171387727179935">通用智能是人能稳定做成的事它也能稳定做成，不是一堆任务随便做到五成。这一步我们进展没那么大。 ❤️ 203</VOICE>
+      <TAKE>一旦进了备忘录、质检和投研，出错代价和聊天不是一档。产品上先划线：哪类事实允许机器先写一稿，哪类必须人签字才能发出。</TAKE>
+      <DEBATE>Chamath 认为 AI 可以当最终真相仲裁者；马库斯反驳，它在雪地开车、看完一部电影都费劲，更写不出巧妙剧本。</DEBATE>
+    </THEME>
+  </THEMES>
+  <INVESTMENT_RADAR>
+    <ITEM company="SiMa.ai" business="做低功耗边缘AI芯片" deal="C轮 1.5亿美元，领投方未披露，LG Technology Ventures参与" valuation="14.5亿美元">押边缘侧本地推理，电和云账单都更轻。</ITEM>
+  </INVESTMENT_RADAR>
+  <RISK_CHINA_VIEW>
+    <ITEM category="中国 AI 评价">蚂蚁集团 12 月 27 日发布 SingVL，给出 2B、9B、27B 三个尺寸，星标数未披露。</ITEM>
+  </RISK_CHINA_VIEW>
+  <TOP_PICKS>
+    <TWEET account="bindureddy" role="Abacus.AI首席执行官" tweet_id="2137195104318460320">只要谷歌把 Gemini Neon 做得够快，它很容易是世界上最好的模型。拒绝比 Opus 少 100 倍，回答细，肯把活做完，又聪明又拼，像团队里最能托付的那个人。 ❤️ 466</TWEET>
+    <TWEET account="swyx" role="AI工程师" tweet_id="2137315027711643712">Hacker News 单机架构十年没变，现在每天 7000 万次访问，人和智能体都在访问。处理器还是老至强，数据在镜像固态上，日志在镜像机械盘上。 ❤️ 45</TWEET>
+    <TWEET account="_philschmid" role="AI工程师" tweet_id="2137108410164548017">圣诞节让我确信：所有软件都会被重写一遍，而且会比我们想的更快。 ❤️ 481</TWEET>
+    <TWEET account="vista8" role="独立开发者" tweet_id="2136981197972742645">睡前把 Codex 开成持续模式，让它给 Sip 做 iPad 版。醒来已跑 12 小时 26 分，功能齐了，设计感也不差。 ❤️ 87</TWEET>
+    <TWEET account="dotey" role="AI博主" tweet_id="2137109582929449404">生成代码便宜了，检查不往前挪，时间和 token 照样浪费。纠正一次不够，要补一道能在你看见之前报错的检查，并确认它真的会响。 ❤️ 421</TWEET>
+  </TOP_PICKS>
+</REPORT>
