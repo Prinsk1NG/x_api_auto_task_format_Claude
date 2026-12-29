@@ -1,0 +1,52 @@
+<REPORT>
+  <COVER title="最铁的用户，开始退订了" prompt="A solemn dawn photograph of a grand limestone council hall, wide cinematic lens, no people. A long pale-stone table runs toward tall arched windows, inlaid with thin brass lines like a corporate map splitting down the middle. The left glass wing goes dark room by room; the right limestone wing stays warmly lit. Black chess pieces and torn paper flags lie toppled in the brass grooves. Fine cracks in the stone catch the light like severed routes. No screens, no neon, no purple. Low winter sun rakes marble veins and dull brass, cool slate shadows against amber, photoreal, 8k, quiet, shallow focus on the fallen pieces." insight="自己人开始走，信任比跑分先掉价"/>
+  <PULSE>安全研究员开始退订Claude，这比昨晚任何新模型都值得聊。</PULSE>
+  <THEMES>
+    <THEME type="shift" emoji="🔥">
+      <TITLE>新模型一拒，自己人先走</TITLE>
+      <HOOK>The Information称：Opus 5.6拦住训练模型相关研究，安全研究员开始退订，转去别家。</HOOK>
+      <VOICE account="garymarcus" role="AI批评者" tweet_id="2137526178978156644">这家抢知识产权、往桌面版里装监控、甚至可能去挑谁生谁死的公司，判断力差得离谱。 ❤️ 4800</VOICE>
+      <VOICE account="swyx" role="AI开发者" tweet_id="2137692204474978510">这波风气转向够写进哈佛商学院案例附录。有些反应过火，但有几脚确实是自己踢的乌龙。 ❤️ 40</VOICE>
+      <TAKE>这家公司的贵，有一块来自搞安全的人愿意用、也愿意替它说话。这批人一动摇，买方砍的是信任，不是跑分。批评者还有更重的说法，目前没见到公司回应，更没见到法院文件，先别当成已定罪。饭桌上聊风向可以，下单前看企业席位续不续。</TAKE>
+      <WATCH>看企业席位续费，以及桌面版指控有没有立案。</WATCH>
+    </THEME>
+    <THEME type="milestone" emoji="📱">
+      <TITLE>第一个iOS应用，是在手机上交的</TITLE>
+      <HOOK>OpenAI联创Brockman今天用手机交出了自己的第一个iOS应用。</HOOK>
+      <VOICE account="gdb" role="OpenAI联合创始人" tweet_id="2137635018843603293">写了快二十年程序，做东西从来没有这么容易过。 ❤️ 3233</VOICE>
+      <VOICE account="oran_ge" role="AI博主" tweet_id="2137674904611008851">天哪，OpenAI把封闭的iOS给改写了。 ❤️ 28</VOICE>
+      <TAKE>过去卡人的是证书、签名，和只在电脑上顺手的工具链。模型把这段流程压短以后，稀缺的变成你能不能把体验说清楚。可以期待原型变多，先别宣布商店没了：过审、分发、留存还是三道门。同天就有人更新Mac助手，iOS版仍在等审核。</TAKE>
+      <WATCH>看过审率和次日留存，而不是演示好不好看。</WATCH>
+    </THEME>
+    <THEME type="advance" emoji="⚙️">
+      <TITLE>权重还没放，速度先跑出来了</TITLE>
+      <HOOK>MiniMax M4权重还没放，vLLM已在GB300上预跑：960人同时用，P90仍有每人每秒136个token。</HOOK>
+      <VOICE account="vllm_project" role="开源推理框架" tweet_id="2137664740688351709">稀疏注意力把预填和解码拆开；并发一高，KV缓存就卸到固态硬盘。 ❤️ 49</VOICE>
+      <TAKE>开源模型的发布，正从丢一个下载链接，变成上线前先把账单算清。云厂商采购时截图的，是高并发下每个人还能不能顺畅往下说，不是参数海报。抢在公开前跟推理框架和第三方把数跑出来，等于让买家提前锁预期。权重一放，拼的就是谁家机器上真能撑住。</TAKE>
+      <WATCH>看权重公开后，第三方云能不能复现这个并发速度。</WATCH>
+    </THEME>
+    <THEME type="new" emoji="🌱">
+      <TITLE>防AI味的清单，成品没跟着变好</TITLE>
+      <HOOK>宝玉测了一条防AI味的提示词，让模型把没写明的设计取舍列成清单。报告好看了，成品没明显变好。</HOOK>
+      <VOICE account="dotey" role="AI博主" tweet_id="2137437601707487394">133个备选，只有两成能在动手前的思考里对上；还有一条像实验课，照着结论编数据。 ❤️ 379</VOICE>
+      <TAKE>对做产品的人，清单的用处是改口：不喜欢某个决定，点一个备选就行，不用把需求重讲一遍。但它多半是收工才写的，不能当过程底稿。改bug、发版这种对错分明的别加；界面、配色、新功能才值得多花那三成钱。你要不看、不试，加了也白加。</TAKE>
+      <WATCH>看界面类任务的token花费，会不会因此稳定贵一截。</WATCH>
+    </THEME>
+  </THEMES>
+  <INVESTMENT_RADAR>
+    <ITEM company="Inco AI" business="做能适配不同模型和芯片的推理栈" deal="种子轮4500万美元，B Capital、E14、Tectonic领投" valuation="未披露">押注推理栈还没定胜负，换模型换芯片都要能接。</ITEM>
+    <ITEM company="Earendil" business="开源工具，用来搭建和运行AI代理" deal="种子轮2500万美元，USV、Accel、Balderton领投" valuation="未披露">押注搭代理的工具会开源，和多模型编排是一条线。</ITEM>
+    <ITEM company="Solid" business="用AI代理端到端干完企业运营" deal="种子轮600万美元，Glasswing与Runa共同领投" valuation="未披露">押注代理从聊天走进回款和日常运营，不是再做一个对话框。</ITEM>
+  </INVESTMENT_RADAR>
+  <RISK_CHINA_VIEW>
+    <ITEM category="中国 AI 评价">有人实测：Muse 2的视频价格只有字节Seedance 2.6 Flash的七分之一、MiniMax H3 Max的六分之一，代价是更慢。</ITEM>
+    <ITEM category="中国 AI 评价">追踪页称DeepSeek 12月28日放出7630亿参数的V4.1 Flash；Kimi同日开放百万token上下文，输入0.30美元/百万token。还没看到两家官方公告。</ITEM>
+  </RISK_CHINA_VIEW>
+  <TOP_PICKS>
+    <TWEET account="vista8" role="AI博主" tweet_id="2137571187857469549">我实测了离线语音合成模型NeuTTS，生成速度大约是M5的10倍，音质也不差。权重开源了，但要在Hugging Face登录并同意授权才能用。 ❤️ 296</TWEET>
+    <TWEET account="bindureddy" role="AI公司CEO" tweet_id="2137381208904626534">Astra 6.3的超能力是速度。同样的时间里，它能干完Opus或Neon三倍的活，所以才是现实世界里最好用的模型。 ❤️ 207</TWEET>
+    <TWEET account="oran_ge" role="AI博主" tweet_id="2137547415318368441">最近很多人问我用什么软件剪视频。其实我已经不用剪辑软件了，全是Agent在剪。文章里写了这种许愿式剪辑的全过程。 ❤️ 68</TWEET>
+    <TWEET account="vllm_project" role="开源推理框架" tweet_id="2137474432440713387">vLLM-Omni给DM1-Flash做了首日支持。一次请求里，它给每条手臂预测50个目标位姿和夹爪开合。视频里机器人在穿排线、叠积木、做寿司。 ❤️ 64</TWEET>
+    <TWEET account="cohere" role="AI公司" tweet_id="2137624634740600982">开源权重模型并不危险：只要发布时想清楚，它们反而会让AI更安全。Cohere的首席AI官讲了怎么同时做到透明和安全。 ❤️ 95</TWEET>
+  </TOP_PICKS>
+</REPORT>
