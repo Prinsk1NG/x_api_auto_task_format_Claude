@@ -1,0 +1,57 @@
+<REPORT>
+  <COVER title="500亿的包工头，被甲方绕开了" prompt="Aerial view of an unfinished data-center campus at first light, composed like a strategic campaign map spread across dry earth. A lone contractor crane and a corrugated site office sit stranded in the center, while new power corridors, cooling pipes, and access roads curve around them and plug directly into a distant glass laboratory tower. Materials: raw concrete, oxidized copper busbars, brushed steel, pale construction dust. Low winter sun throws long hard shadows across empty transformer yards. Palette limited to concrete gray, copper, and cold white. Photoreal cinematic lighting, 8K detail, no people, no logos, no neon, no purple." insight="最贵的单子，开始绕过中间人。"/>
+  <PULSE>500亿数据中心的包工头，正在被伙伴绕开。</PULSE>
+  <THEMES>
+    <THEME type="advance" emoji="🏗️">
+      <TITLE>500亿的包工头，被甲方绕开了</TITLE>
+      <HOOK>Anthropic那笔500亿美元数据中心单的承建商Fluidstack，正被伙伴绕开，对方改直接跟实验室签。</HOOK>
+      <VOICE account="theinformation" role="科技媒体" tweet_id="2138002175896768963">后面这些动作，跟着的是错过的工期、涨上去的造价，还有一团乱的工地。 ❤️ 7</VOICE>
+      <TAKE>客户要的是按时来电，不是名片上多一个总包。关系和电、地若在伙伴手里，承建商就只剩工地。看这类公司，先问还有没有第二家实验室的单，别只看签过的大数字。</TAKE>
+      <WATCH>看它失去直接签约后，还剩几座在建场地。</WATCH>
+    </THEME>
+    <THEME type="milestone" emoji="📈">
+      <TITLE>用量大头，已经不是人在问</TITLE>
+      <HOOK>这次新在结构：Perplexity说大头已是代理（替人干活的程序），计数升到千万亿。</HOOK>
+      <VOICE account="aravsrinivas" role="Perplexity首席执行官" tweet_id="2138001208426246513">编码侧现在是4万亿，一天涨33%。原生应用或命令行里，前沿模型和开源权重都能用来写代码。 ❤️ 143</VOICE>
+      <TAKE>12月28日他们还说过，付费用户把两款编排模型用到1月31日前不收token费——token简单说就是按量计费的最小单位——另有节日额度。窗口一关，涨速还在不在，比再换更大的单位更值得看。</TAKE>
+      <WATCH>1月31日免费一停，日用量还站不站得住。</WATCH>
+    </THEME>
+    <THEME type="advance" emoji="🕵️">
+      <TITLE>反监控起家，自己装上了监控</TITLE>
+      <HOOK>马库斯说，Anthropic往Windows、安卓和iOS里装了监控，此前因反对政府大规模监控而来的客户正在反水。</HOOK>
+      <VOICE account="bindureddy" role="AI公司创始人" tweet_id="2137931942184227104">它让模型给所有人套安全、审查、隐私和版权，Opus执行得过了头；轮到自己，却觉得不用守同一套规矩。 ❤️ 290</VOICE>
+      <TAKE>卖点是边界感：别人敢做的，它说自己不做。客户端若多采一层数据，安全问卷会比模型榜更先卡住采购。有人已经把这事说成测试代码，企业要的会是一份权限清单，不是一个新说法。</TAKE>
+      <WATCH>看大客户安全问卷，会不会单列客户端遥测。</WATCH>
+    </THEME>
+    <THEME type="new" emoji="🩺">
+      <TITLE>医生的新活，是告诉你别理AI</TITLE>
+      <HOOK>医疗AI已经能给建议之后，保罗·格雷厄姆仍给人类医生留了一个他觉得跑不掉的位子。</HOOK>
+      <VOICE account="paulg" role="YC联合创始人" tweet_id="2137955056808870074">人类医生一个确定的工作，是告诉你何时可以不理那些过度谨慎的医嘱，那是大公司产品被迫给出的。 ❤️ 1396</VOICE>
+      <TAKE>大公司做医疗产品，多提醒一项的官司成本，低于漏掉一项。所以谨慎会写进产品，不是模型忽然变笨。若这个位子成立，医生的价值从下诊断，挪到帮病人砍掉没用的下一步。还得看责任最后算在模型上，还是算在签字的人身上。</TAKE>
+      <WATCH>看医疗AI的免责文案，会不会越写越长。</WATCH>
+    </THEME>
+    <THEME type="new" emoji="🧰">
+      <TITLE>老手用AI，会越拉越开</TITLE>
+      <HOOK>Vercel创始人翻自己的佩服清单，真让他记住的AI成果，背后几乎都是天天泡在软件里的老工程师。</HOOK>
+      <VOICE account="rauchg" role="Vercel创始人" tweet_id="2138007487752372594">AI会让已经很强的人更强：产量更高，质量也更高。值得先把自己练厉害。 ❤️ 438</VOICE>
+      <TAKE>谁都能做产品，这说法很响。这份观察说明，模型放大的是已有手感，不是把判断力发给新手。投资人看应用公司，别只问用了哪家模型，要问出了事故谁看得出来。</TAKE>
+      <WATCH>看团队里谁对性能和可用性签字。</WATCH>
+    </THEME>
+  </THEMES>
+  <INVESTMENT_RADAR>
+    <ITEM company="Hugging Face" business="开源模型与权重托管平台" deal="收购 129亿美元 英伟达" valuation="未披露">押注开源模型的分发入口，开发者在谁手里，谁就不容易被单方绕开。</ITEM>
+    <ITEM company="Robbyant" business="蚂蚁旗下，给机器人做AI大脑" deal="A轮 约60亿元人民币 领投未披露" valuation="未披露">押注机器人缺的是能上车的模型，不是再多一具外壳。</ITEM>
+  </INVESTMENT_RADAR>
+  <RISK_CHINA_VIEW>
+    <ITEM category="中国 AI 评价">报道称DeepSeek准备按token收费，举例每次约0.0013元，还不能当成已上线的统一定价。</ITEM>
+    <ITEM category="中国 AI 评价">报道称DeepSeek某更新版在命令行任务榜Terminal-Bench 4.1得61.1分，前一版39.2，未点明型号。</ITEM>
+    <ITEM category="中国 AI 评价">DeepSeek工程师称相关算子的算力利用率（芯片真正被用上的比例）超过95%，这是团队自报，不是第三方榜。</ITEM>
+  </RISK_CHINA_VIEW>
+  <TOP_PICKS>
+    <TWEET account="bindureddy" role="AI公司创始人" tweet_id="2137969801016557762">谷歌的Neon接近魔法。我用Opus和Fable磨了快50轮复杂数据分析，挫败之下换成Neon，它一下就做对了。 ❤️ 494</TWEET>
+    <TWEET account="garymarcus" role="AI研究者" tweet_id="2137935956011262273">你有没有想过，大公司为什么要烧掉这么多钱？每个新模型往往只好一点点，保质期还短，训练成本却往上翻着涨。 ❤️ 326</TWEET>
+    <TWEET account="googleai" role="谷歌AI" tweet_id="2137940655716356180">怎么训练模型去懂健康食物、鼓舞人的艺术这种主观概念？传统做法一开始就要死标签。世界全是灰区，比如热狗算不算三明治，碰到了才知道。 ❤️ 284</TWEET>
+    <TWEET account="vista8" role="开发者" tweet_id="2137736564067451099">本地模型越来越多、越来越小、越来越好用。语音朗读模型NeuTTS不到一百兆；Pokka Mini用Rust写的，支持在浏览器里跑。还比不上豆包，但基本能用。 ❤️ 259</TWEET>
+    <TWEET account="tualatrix" role="独立开发者" tweet_id="2137909945719017740">花了几小时，让GPT-6.3 Astra给老产品重做应用商店截图：13种语言，每种5张，覆盖手机、双屏、平板和Mac，文案像素级对齐，一共325张。 ❤️ 60</TWEET>
+  </TOP_PICKS>
+</REPORT>
