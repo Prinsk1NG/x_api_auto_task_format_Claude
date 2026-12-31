@@ -1,0 +1,50 @@
+<REPORT>
+  <COVER title="跑第一有什么用，门是开的" prompt="A quiet pre-dawn photograph of a vast travertine strategy hall. A long stone table fills the frame, inlaid with thin brass routes like a campaign map, all stopping at a half-built fortress of pale concrete and brushed steel whose main gate hangs unlatched. Cool north light falls from a high clerestory, carving long hard shadows. Sealed linen envelopes, a steel ruler, and one unlit brass lamp rest at the near edge. Limestone, oxidized brass, raw concrete. No screens, no neon, no purple, no figures. Photoreal, 35mm lens, muted stone palette, cinematic stillness." insight="门锁比名次值钱，这是他们想改的规则。"/>
+  <PULSE>达里奥要把安全抬到模型前面；另一边，有人用嘴就把零件打出来了。</PULSE>
+  <THEMES>
+    <THEME type="advance" emoji="🔒">
+      <TITLE>今年先把门焊上，模型让路</TITLE>
+      <HOOK>达里奥宣布，新年第一优先改成安全：最能干的一批人这几个月已调去守门，一月还要加码，模型可以因此变慢。</HOOK>
+      <VOICE account="darioamodei" role="Anthropic首席执行官" tweet_id="2138418069097906601">领先没意义，如果知识产权和模型能被人直接偷走。正确做法是大举加码安全，哪怕拖慢模型。全行业得一起搞一场安全上的争上游。 ❤️ 903</VOICE>
+      <TAKE>他承认本周攻击没打进来，但谁扛住很靠运气，安全还得强很多才行。9月13日他已主张放缓前沿，并愿给外部评估员长期系统权限。养得起专职安全团队的公司会更从容，小公司和开源可能被抬高的合规成本挤到边上。这份声明平息不了用户对桌面软件的不信任。</TAKE>
+      <DEBATE>达里奥认为应立法，把可用的研发算力跟安全达标绑在一起，逼同行一起加码；查马斯反驳，若法律把最强模型只留给他们并限制开源，以后没人做得出这种调查，下一次监控会根本查不出来。</DEBATE>
+      <WATCH>看安全立法会不会把算力资格和达标绑定，开源有没有豁免。</WATCH>
+    </THEME>
+    <THEME type="new" emoji="🖨️">
+      <TITLE>嘴说一句，打印机就开工</TITLE>
+      <HOOK>有人试了OpenAI的Skydive——语音遥控软件的工具——口述一个简单零件，切片软件建模后直接送进3D打印机。</HOOK>
+      <VOICE account="simonw" role="独立开发者" tweet_id="2138085313545457866">这是我有过的、最接近钢铁侠里贾维斯的一次体验。 ❤️ 3278</VOICE>
+      <TAKE>语音助手长期停在聊天和查资料。这条链路接到了家里的机器：话讲完，工作台多一个零件。同一天，OpenAI联创也在把这工具往小企业推。换耗材和看报错仍是人的活，嘴上的管家离替你值夜班还远。</TAKE>
+      <WATCH>看语音到实物的完成率，而不只是演示好不好看。</WATCH>
+    </THEME>
+    <THEME type="new" emoji="📦">
+      <TITLE>偷到权重？他说买核弹更容易</TITLE>
+      <HOOK>坊间在传，有人偷走了谷歌Gemini的模型权重。一位做AI平台的人觉得，这事被说得太大了。</HOOK>
+      <VOICE account="bindureddy" role="Abacus.AI首席执行官" tweet_id="2138272152596160717">要改这些权重并大规模跑起来，得几十亿美元和几千台机器，还得做出开源做不到的事。买颗核弹去勒索，说不定更容易。 ❤️ 244</VOICE>
+      <VOICE account="swyx" role="Latent Space主持人" tweet_id="2138150729554829402">想象成功黑进谷歌把权重偷出来，结果除了Neon——他们家那档前沿模型——别的全拿走了。 ❤️ 1097</VOICE>
+      <TAKE>文件到手和能对外提供服务，是两回事。原厂每天在修的是电、集群和推理系统，不是网盘里的副本。这类传闻一旦被当成真的，更容易变成限制谁能碰前沿模型的理由，而不是开源突然多了一个免费的Gemini。</TAKE>
+      <WATCH>看传闻有没有官方证实，被指失窃的是哪一档模型。</WATCH>
+    </THEME>
+    <THEME type="new" emoji="🧩">
+      <TITLE>安装包要退场，代理给你现编</TITLE>
+      <HOOK>Vercel创始人说，软件正从下载安装包，变成由编程代理——替你写代码的程序——按你的电脑现写、现查、现加固。</HOOK>
+      <VOICE account="rauchg" role="Vercel创始人" tweet_id="2138091180613398757">这次恐怕不只是显得很酷，而是必需。地基仍来自开源，最后一公里会把电脑变得极快、极贴你，也比盲信别人编好的安装包更安全。 ❤️ 848</VOICE>
+      <TAKE>12月27日他还写过，再小的程序每换一个依赖都像打开一只小盒子。今天把那份担心往前推了一步：个性化拼装会从极客爱好变成默认路径。做开发工具的人要准备好，通用安装包卖的那点省事会变薄，验收和按机器定制会变厚。他补了一句，苹果和这条未来正对着撞。</TAKE>
+      <WATCH>看代理现编的软件，会不会先停在开发者电脑上。</WATCH>
+    </THEME>
+  </THEMES>
+  <INVESTMENT_RADAR>
+  </INVESTMENT_RADAR>
+  <RISK_CHINA_VIEW>
+    <ITEM category="中国 AI 评价">月之暗面Kimi K3.2被一位美国平台负责人标为开源榜首，并称开源模型分数挤在约70分、比闭源便宜约20倍。</ITEM>
+    <ITEM category="中国 AI 评价">第三方页面显示，DeepSeek V4.1 Flash输入价每百万token 0.015美元，一份安全测试33.43分；阿里Qwen4 Max为28.22分，云上输入10元、输出30元（每百万token）。</ITEM>
+    <ITEM category="中国 AI 评价">有人拆字节公关辟谣：昇腾950有144G显存、4.0T带宽、8192卡直连，更像给大模型用的；并提醒Seed-OSS-36B在2025年8月开源时就称全程用国产卡预训练。</ITEM>
+  </RISK_CHINA_VIEW>
+  <TOP_PICKS>
+    <TWEET account="hardmaru" role="Sakana AI联合创始人" tweet_id="2138163121869181067">模型是人类史上掉价最快的资产之一。所以不该押单款模型，而该押能低成本持续造模型的工厂，以及把多模型捆起来的编排。2027年他要拿这套去碰日本制造业和网络安全。 ❤️ 127</TWEET>
+    <TWEET account="aravsrinivas" role="Perplexity首席执行官" tweet_id="2138374730969432177">现在可以把Claude Code和Codex的会话交接给Perplexity命令行，历史和上下文一起带过去。 ❤️ 119</TWEET>
+    <TWEET account="dotey" role="开发者" tweet_id="2138343685464948914">试过让代理自己循环合并请求，后来还是放弃了，人在回路更放心。循环出来的请求容易无脑合并，久了不记得合过什么。一条条跟着做，反而会冒出新想法。像带孩子，全甩给保姆，就少了一起长大的机会。 ❤️ 79</TWEET>
+    <TWEET account="vista8" role="开发者" tweet_id="2138114747178557663">内置了从1800万、9500万、1.42亿到3.75亿参数的语音朗读。还真不是越大越好，他喜欢前三个小的。自然度还行，离商用有明显差距，但胜在免费。 ❤️ 84</TWEET>
+    <TWEET account="oran_ge" role="AI评论者" tweet_id="2138221157598044186">AI让软件爆发，软件下载量却在往下掉。来分蛋糕的人多了三倍，蛋糕本身在变小。 ❤️ 10</TWEET>
+  </TOP_PICKS>
+</REPORT>
