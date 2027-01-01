@@ -1,0 +1,50 @@
+<REPORT>
+  <COVER title="别人设闸，Grok 5 说尽管改" prompt="A quiet minimalist gallery of frosted glass and pale aluminum, no people and no city. Centered, one open sluice gate of brushed steel lets a single river of fine graphite threads and small matte-black neural nodes flow toward the viewer, each node linked by hairline silver wires like a living diagram. Three closed bronze gates stand behind, holding identical streams perfectly still. Soft north daylight, long faint shadows, shallow depth of field, museum silence, cinematic 8K still, industrial paper grain and machined metal, calm and exact." insight="比的不只是谁更聪明，还有谁肯让你改模型。"/>
+  <PULSE>马斯克放出 Grok 5 测试版，卖点是做人工智能研究不设限。已有人预言，他 2027 年会放弃冲最强模型。</PULSE>
+  <THEMES>
+    <THEME type="new" emoji="🚀">
+      <TITLE>做人工智能研究，这模型说不拦你</TITLE>
+      <HOOK>马斯克向部分人开放 Grok 5 测试版，称它十二月十二日开训，工程基准已压过公开前沿模型。</HOOK>
+      <VOICE account="elonmusk" role="xAI 创始人" tweet_id="2138751939575746665">做人工智能和超级智能的活没被削弱，这项世界第一。我们信该帮同行，就像开放专利、也帮对手发卫星。 ❤️ 38541</VOICE>
+      <VOICE account="rauchg" role="Vercel 创始人" tweet_id="2138769433577611699">这是第一个把目标写明为帮你把智能再改进下去、而不是拦住它的模型家族。我觉得这定义了这场竞赛。 ❤️ 806</VOICE>
+      <TAKE>12 月 25 日他还在讲 Grok 4.8 的结构选择。版本跳得快，自家工程基准领先也不等于公开榜领先。对照很鲜明：Anthropic 的新模型还在拦训练相关研究，有研究员在退订。</TAKE>
+      <DEBATE>马斯克认为已经有清晰路径冲到第一；The Information 反驳说，2027 年他会放弃做最先进的模型，其他联合创始人已离开，卖算力已是 SpaceX 最大收入，真正的人工智能生意可能是基础设施。</DEBATE>
+      <WATCH>看外部反馈能否走出他家工程基准。</WATCH>
+    </THEME>
+    <THEME type="new" emoji="✍️">
+      <TITLE>人的经历，他判人工智能永远写不真</TITLE>
+      <HOOK>保罗·格雷厄姆昨晚连发三条，认为人工智能写作有一条永远越不过的线，而且会卡住眼下很多文章。</HOOK>
+      <VOICE account="paulg" role="YC 联合创始人" tweet_id="2138730097662202209">人类至少有一件事，人工智能永远做不到：如实写下自己作为人的经历。 ❤️ 2060</VOICE>
+      <TAKE>若这条边界成立，内容公司变贵的不是辞藻，是可核对的亲历。写作榜若只考摘要和议论文，会高估能替代作者的程度。做媒体和课程的，少押纯生成稿，多看真人在场的素材能不能被签下来。</TAKE>
+    </THEME>
+    <THEME type="new" emoji="🔍">
+      <TITLE>百分百是机器写的？他让你别信</TITLE>
+      <HOOK>swyx 公开批评检测工具 Pangram，称其句子级“确定是人工智能所写”误报高得离谱，还有人拿结果逼作者认错。</HOOK>
+      <VOICE account="swyx" role="人工智能工程师" tweet_id="2138456364330443216">有些人写得太多，是人工智能听起来像他们，不是他们像人工智能。它也许是当前最强，但你们把广告信过头了。 ❤️ 484</VOICE>
+      <TAKE>学校、出版社和招聘若拿句子级检测当闸门，短句根本攒不够信息量来下死判。被误伤的往往是写得勤的人。看这类公司，先看误报申诉怎么处理，别看广告上的置信度。</TAKE>
+      <WATCH>看检测公司敢不敢公开句子级误报率。</WATCH>
+    </THEME>
+    <THEME type="advance" emoji="📐">
+      <TITLE>代理改完老代码，谁来签字</TITLE>
+      <HOOK>Chamath 宣布，8090 本季度加入形式化验证——简单说就是用数学证明代码没错。</HOOK>
+      <VOICE account="chamath" role="投资人" tweet_id="2138679545716932734">没有它，项目会拖好几年，预算翻好几倍，因为没人真正知道全貌。有了它，代理重写老代码才有把握。 ❤️ 155</VOICE>
+      <TAKE>企业买编程代理，卡的往往不是写得快，是改完老系统没人敢签字。证明若能变成交付物，预算会从“试试模型”挪到“敢上线”。模型公司若把这一步让出去，企业单的最后一公里就不在自己手里。</TAKE>
+      <WATCH>看证明能否让旧系统改造从拖年缩到按季度交付。</WATCH>
+    </THEME>
+  </THEMES>
+  <INVESTMENT_RADAR>
+    <ITEM company="Sourcerer" business="处理进口订单的人工智能代理" deal="种子轮 580 万美元，a16z speedrun 领投" valuation="未披露">押注代理替人办进口单据，顺着代理接手真实业务流程这条线。</ITEM>
+  </INVESTMENT_RADAR>
+  <RISK_CHINA_VIEW>
+    <ITEM category="中国 AI 评价">DeepSeek 开放权重模型在一项自动化渗透测试基准中得分 33/100，一次模拟突破的计算成本为 0.23 美元。</ITEM>
+    <ITEM category="中国 AI 评价">DeepSeek 的 V4.1 Flash 输入价于 12 月 30 日调至每百万 token 0.15 美元。</ITEM>
+    <ITEM category="中国 AI 评价">阿里巴巴 Qwen-Image-3.5 于 12 月 30 日开放图像接口，价格从每张 0.012 美元起。</ITEM>
+  </RISK_CHINA_VIEW>
+  <TOP_PICKS>
+    <TWEET account="garymarcus" role="人工智能研究者" tweet_id="2138634758619844811">造车、造火箭是工程。让人工智能理解世界，得靠还没被发现的科学。埃隆带工程队很强，带科学队不行，也常常看不出该补哪门新科学。所以他的车和火箭，比机器人和真正的无人驾驶更亮眼。 ❤️ 127</TWEET>
+    <TWEET account="bindureddy" role="人工智能公司创始人" tweet_id="2138457696663957934">他主张修宪法，让开源人工智能永远不能被禁。人人有权训练和使用开源模型，就像有权说话。他的票，投给承诺不禁开源的那一边。 ❤️ 358</TWEET>
+    <TWEET account="aravsrinivas" role="Perplexity 首席执行官" tweet_id="2138488237668934141">Computer 用虚幻引擎做了两分钟科幻片：宇航员降落外星，发现山其实是活的巨人。Astra 6.3 调度一组 Opus 5.6 画概念图，再把参考图转成高清三维模型。 ❤️ 356</TWEET>
+    <TWEET account="lexfridman" role="播客主持人" tweet_id="2138780127794209254">他和密码学家 Bruce Schneier 长谈，话题覆盖人工智能与加密、入侵、后门、监控和社交工程。他说 2027 年会是又可怕又兴奋的一年。 ❤️ 322</TWEET>
+    <TWEET account="tualatrix" role="独立开发者" tweet_id="2138437788265820403">针对 SpaceXSI 为训练 Grok 蒸馏 Claude，他说：蒸得好，多蒸，全人类都该来蒸。Anthropic 蒸馏了全人类，现在该反哺世界了。 ❤️ 93</TWEET>
+  </TOP_PICKS>
+</REPORT>
