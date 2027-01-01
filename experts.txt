@@ -1,52 +1,38 @@
-# T2 专家池 — 每日抓取，单页 (v17 推荐版, 07-01)
-# ═══ 研究者 / 技术大牛 ═══
+# 硅谷情报局动态专家名单 (v4 加权评分 + 45 天僵尸清理)
+_akhaliq
+_philschmid
+a16z
+aravsrinivas
+bindureddy
+c_valenzuelab
+chamath
+cohere
+dotey
+drjimfan
+dylan522p
+eladgil
+garymarcus
+hardmaru
+id_aa_carmack
 jeffdean
+kevinweil
+lexfridman
+lightspeedvp
+mistralai
+mranti
+nvidia
+op7418
+oran_ge
+packym
+paulg
+perplexity_ai
+rauchg
+runwayml
 simonw
 swyx
-_akhaliq
-lilianweng
-hardmaru
-DrJimFan
-jasonwei
-teknium1
-# ═══ 创始人 / CEO ═══
-bindureddy
-dotey
-aravsrinivas
-lexfridman
-ID_AA_Carmack
-rauchg
-kevinweil
-c_valenzuelab
-# ═══ VC / 投资人 ═══
-a16z
-eladgil
-chamath
-paulg
-natfriedman
-lightspeedvp
-sequoia
-packyM
-# ═══ 公司官号 ═══
-nvidia
-mistralai
-huggingface
-perplexity_ai
-aiatmeta
-runwayml
-vllm_project
-cohere
-togethercompute
-# ═══ HuggingFace / 部署侧 ═══
-_philschmid
-# ═══ 深度媒体 / 信息聚合 ═══
-theinformation
 techcrunch
-garymarcus
-dylan522p
-# ═══ 中文圈核心节点 ═══
-mranti
-oran_ge
-vista8
+theinformation
+togethercompute
 tualatrix
-op7418
+vista8
+vllm_project
