@@ -1,0 +1,54 @@
+<REPORT>
+  <COVER title="跨年道歉，追踪却从两年前就开始" prompt="A monumental sandstone and glass campus at first light. One tower bears a single hairline crack from the lobby to the crown, catching warm amber sun while the facade stays in cool gray shadow. Low side light rakes the stone joints and the crack edge. Brushed aluminum mullions, frosted privacy glass, pale limestone, and a still reflecting pool. In the foreground a heavy oak table holds a redacted manila folder, a cut fiber-optic strand, and a small brass key. Fine dust hangs in long shadows. Cinematic architectural photograph, 8K, no people, no neon, no purple, a quiet metaphor for trust splitting inside a powerful institution." insight="安全公司最怕的不是模型失手，是用户数据先被别人看见。"/>
+  <PULSE>昨晚最该转给同事的：Anthropic 跨年认了隐私事故，很多人先在别处看到。</PULSE>
+  <THEMES>
+    <THEME type="advance" emoji="⚠️">
+      <TITLE>道歉写在跨年，追踪不是这两天的事</TITLE>
+      <HOOK>工程负责人跨年发文认错，并说会公布隐私原则、审计供应商、删掉不必要的数据采集。</HOOK>
+      <VOICE account="anthropicai" role="Anthropic 工程负责人" tweet_id="2138823724597948788">两起隐私事故，你们多半先在别处读到，我们沟通得太慢。这些错误我感受很深，想亲自道歉。 ❤️ 12501</VOICE>
+      <VOICE account="dotey" role="AI 博主" tweet_id="2138839447571669195">聊天标题从2024年6月起，就悄悄交给外部风控公司Sift；设备检查是一次秘密测试。 ❤️ 116</VOICE>
+      <TAKE>12 月 30 日就有人说过，这家靠反对监控起家的公司，往 Windows、安卓和 iOS 里装了监控。这次是他们自己认账。想靠“更安全”把上市故事讲圆，数据交给了谁，比模型多考一分更要命。一篇认错帖，先别当成整改做完了。</TAKE>
+      <WATCH>看审计名单会不会写出 Sift，以及标题还外传不外传。</WATCH>
+    </THEME>
+    <THEME type="shift" emoji="🧭">
+      <TITLE>模型够用了，缺的是那个不能走的人</TITLE>
+      <HOOK>Databricks 的 Ali Ghodsi 说，最强那档模型就算停在今天，多数公司也无所谓。</HOOK>
+      <VOICE account="a16z" role="投资机构" tweet_id="2139112981204230440">每家公司都有那么一两个人，拍拍肩膀就全知道。模型没开过那些会，也不知道大家脑子里装了什么。 ❤️ 118</VOICE>
+      <TAKE>下一笔预算未必是换更贵的模型，而是把会议、流程和那个不能离职的人接进系统。他卖数据平台，这话当然顺手。可整家公司被自动跑起来，到现在并没发生，更像资料没接上。做产品的先问：这些情况从哪进系统，谁来核对。</TAKE>
+      <WATCH>看企业续费是买更强模型，还是买把内部情况接进去的工具。</WATCH>
+    </THEME>
+    <THEME type="milestone" emoji="⭐">
+      <TITLE>这套开源引擎，星标过了十万</TITLE>
+      <HOOK>开源推理引擎 vLLM——负责把模型回答尽快送出来的软件——GitHub 星标过了十万。</HOOK>
+      <VOICE account="vllm_project" role="开源项目" tweet_id="2138998941517853176">2023年我们只想一件事：让大模型服务又快、又容易、谁都能用。今天，这个想法属于全球社区了。 ❤️ 371</VOICE>
+      <TAKE>星标不能打进收入，别激动过头。但它说明，跑开源模型时大家正在用同一套工具。云厂商光靠“我们也能跑”收费会更难，钱会挪到电、芯片和驻场。做应用的人换这层软件更便宜；卖闭源接口的，则多了一条绕开自己收银台的路。</TAKE>
+      <WATCH>看云上的推理报价，还会不会被这套免费引擎往下压。</WATCH>
+    </THEME>
+    <THEME type="shift" emoji="⚡">
+      <TITLE>文章在写他退场，测试却还在加人</TITLE>
+      <HOOK>一家科技媒体预测，马斯克会放下最强模型，真正的生意在基础设施——电、机房和芯片。</HOOK>
+      <VOICE account="theinformation" role="科技媒体" tweet_id="2139104422839964115">其他 xAI 联合创始人都走了，卖算力已经是 SpaceX 最大的收入来源。 ❤️ 45</VOICE>
+      <TAKE>1 月 1 日他还说，做研究和超级智能的活没被削弱。昨晚测试名额又从一千扩到一万。人和文章对着干：产品还在扩，媒体已经在写退场。投资人先别把预测当成停训公告，下一季看训练还加不加码。</TAKE>
+    </THEME>
+    <THEME type="new" emoji="🌙">
+      <TITLE>公司值多少，看夜里有几条循环在转</TITLE>
+      <HOOK>Vercel 创始人预测，2027 年公司贵不贵，要看自我改进循环——系统改完自己再测、再改——转着几条。</HOOK>
+      <VOICE account="rauchg" role="Vercel 创始人" tweet_id="2138949567148433826">想明白这种循环的组织，会比想不明白的贵上一千倍。 ❤️ 4755</VOICE>
+      <TAKE>这种说法把贵贱从产品功能挪到流程数量上。循环转得越快，电越贵，失败也会被自动复制。投资人先别为那个倍数出价，要看这些循环能不能带来实验室之外的收入，而不是夜里灯还亮着就算数。</TAKE>
+      <WATCH>看汇报里有没有自动改完再自动测的条数，而不是只报模型数。</WATCH>
+    </THEME>
+  </THEMES>
+  <INVESTMENT_RADAR>
+  </INVESTMENT_RADAR>
+  <RISK_CHINA_VIEW>
+    <ITEM category="中国 AI 评价">DeepSeek 于 1 月 1 日发布 V4-Pro 与 V4-Flash，上下文做到 100 万词，价格和参数量未披露。</ITEM>
+    <ITEM category="中国 AI 评价">中国电信人工智能部门发布 Xing4.1-Flash，参数 2850 亿，训练用的是华为昇腾芯片。</ITEM>
+  </RISK_CHINA_VIEW>
+  <TOP_PICKS>
+    <TWEET account="dylan522p" role="行业分析师" tweet_id="2138797491889807412">老有人说 Grok 5 是从 Anthropic 蒸馏来的——拿别家模型的答案来练自己。他看了各科得分和翻车方式，说手感不同，显然不是同一种智能。 ❤️ 5764</TWEET>
+    <TWEET account="a16z" role="投资机构" tweet_id="2139043758192853396">里克·鲁宾把氛围编程——用大白话让人工智能写代码——比作朋克：不用上音乐学院，一天三个和弦就能组乐队。你有话要说，就能说出来。 ❤️ 2956</TWEET>
+    <TWEET account="garymarcus" role="人工智能学者" tweet_id="2138985735273189608">迈阿密、达拉斯、沃斯堡、奥斯汀，时间线上全是元旦夜无人出租车闯的祸。这不是什么都能干的智能，这是并不真懂世界的原型软件。 ❤️ 681</TWEET>
+    <TWEET account="aravsrinivas" role="Perplexity 首席执行官" tweet_id="2138845434949054597">他们的 Computer 调了一群代理，做了智利港口城的第一人称下坡自行车游戏：100 张参考照片，23323 栋建筑，849 段台阶，自行车物理引擎跑在 180 赫兹。 ❤️ 271</TWEET>
+    <TWEET account="techcrunch" role="科技媒体" tweet_id="2138794605608857882">美国联邦航空局已经在付钱，让这家人工智能公司帮忙疏导空中交通；现在政府还有机会拿下它最多百分之十的股权。 ❤️ 33</TWEET>
+  </TOP_PICKS>
+</REPORT>
